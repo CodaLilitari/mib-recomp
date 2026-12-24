@@ -1,0 +1,28 @@
+mib-recomp
+Copyright 2026 Andrei Kiralv
+
+mib-recomp is developed by Andrei Kiralv with AI collaborators, credited by name:
+
+  Vespera (Antigravity, Google DeepMind): disc and binary forensics, RenderWare 2.1
+    analysis, symbol recovery, lift pipeline, verification checks, repository setup,
+    and documentation
+
+These credits are attribution notices under Section 4(d) of the Apache License,
+Version 2.0, and are covered by the mib-recomp AI Attribution Addendum
+(LICENSE-ADDENDUM.md).
+
+run_lift.py and tools/catalog.py are adapted from the Hellbender static
+recompilation by sp00nz (https://github.com/sp00nznet/hellbender), under the MIT
+License (LICENSE-MIT, Copyright (c) 2026 sp00nz). This project builds with
+sp00nz's pcrecomp toolchain (https://github.com/sp00nznet/pcrecomp, MIT License),
+which is not vendored in this repository. This is an independent project and is
+not endorsed by sp00nz.
+
+Men in Black: The Game was developed by Gigawatt Studios and published by Gremlin
+Interactive (Europe) and SouthPeak Interactive (North America) in 1997, based on
+Men in Black (Columbia Pictures / Sony Pictures Entertainment), and uses
+RenderWare 2.1 by Criterion Software. This project is not affiliated with or
+endorsed by Gigawatt Studios, Gremlin Interactive, SouthPeak Interactive,
+Columbia Pictures, Sony Pictures Entertainment, or Criterion Software, and it
+contains none of the game's files. All trademarks belong to their respective
+owners.

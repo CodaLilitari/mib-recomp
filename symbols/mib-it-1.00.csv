@@ -1,0 +1,234 @@
+# Verified symbols in MiB.exe — Men in Black: The Game (1997), Italian retail 1.00 (Gremlin Interactive, SKU MIW1P2F0AAA2).
+# PE32 x86, 499,200 bytes, timestamp 1997-10-30 16:23:59 UTC, ImageBase 0x00400000, SHA-256 d13a6f64a8a670c5e38af49f33cdbf58a32e8a791a2e827b758b4df5f66e9731.
+# Recovered by static disassembly, string/API xrefs, and RWL21.DLL ordinal export resolution (Vespera, 24 December 2026).
+address,name,kind,confidence,comment
+0x00401480,MIB_OperatorNew,func,confirmed,Global operator new wrapper: calls CRT malloc (0x004440D0); on NULL loads RT_STRING ID 19 (out of memory) and calls FatalError
+0x00401570,MIB_OperatorDelete,func,confirmed,Global operator delete wrapper: forwards to CRT free (0x00444180)
+0x00402b90,CDROM_EnsurePresent,func,confirmed,"Checks g_Flags & 0x1000 bypass, calls CDROM_FindDiscDrive(""MiB"", ""Movies\Gigawatt.avi""); on failure loops RT_STRING ID 31 retry dialog"
+0x00402c40,CDROM_FindDiscDrive,func,confirmed,"Checks configured CDROM path then iterates GetLogicalDrives C..Z via GetDriveTypeA + GetVolumeInformationA(""MiB"") + FindFirstFileA(sentinel)"
+0x00402f30,CrashFilter_UnhandledException,func,confirmed,"Installed via SetUnhandledExceptionFilter in WinMain; formats exception code + "" Protection Fault"" and calls FatalError"
+0x00403020,WinMain,func,confirmed,"Called from WinMainCRTStartup (0x004455D9); installs crash filter, calls InitPathsAndRegistry, toggles Caps/NumLock via Get/SetKeyboardState, calls GameMain"
+0x00405d60,Shot_FormatDebugName,func,high,"References format string ""Shot %u"" (0x0045B8F4)"
+0x004060a0,Shot_Serialize,func,high,"References format string ""Shot %u"" (0x0045B8F4)"
+0x004066d0,WndProc,func,confirmed,"Window procedure registered by GameMgr_Init (0x00418860); handles WM_CLOSE/WM_DESTROY/WM_ACTIVATEAPP/WM_KEYDOWN, calls CheatHandler, GameMgr_Deactivate/Reactivate, DefWindowProcA"
+0x00406900,LoadResString,func,confirmed,"Loads localized string resource via LoadStringA; on failure formats ""Unable to load string resource (%u).  Try reinstalling."""
+0x00406ac0,DirectDrawMgr_ctor,func,confirmed,Constructs 0x1CB0-byte DirectDraw manager allocated in GameMgr_Init (stored in g_DirectDrawMgr 0x0045F51C)
+0x00406b10,DirectDrawMgr_dtor,func,confirmed,Releases DirectDraw surfaces/palette/device during GameMgr_Shutdown (0x004198BE)
+0x00406bc0,DirectDraw_Init,func,confirmed,"Calls DirectDrawCreate (thunk 0x00443AF2), DirectDraw_SetCoopLevel(DDSCL_EXCLUSIVE|DDSCL_FULLSCREEN), SetDisplayMode(640,480,8), DirectDraw_CreateSurfaces, CreatePalette(DDPCAPS_8BIT), and creates offscreen surface"
+0x00406fb0,DirectDraw_SuspendForGDI,func,confirmed,Called by MCIWnd_PlayAVI (0x004171DB) before MCIWndCreateA to prepare DirectDraw for GDI/MCI video playback
+0x004070d0,DirectDraw_SetCoopLevel,func,confirmed,Called by DirectDraw_Init (0x00406C3C) with DDSCL_EXCLUSIVE|DDSCL_FULLSCREEN (0x11); handles failure MessageBoxA
+0x004072d0,DirectDraw_CreateSurfaces,func,confirmed,Called by DirectDraw_Init (0x00406D3B) to create primary/back flipping DirectDraw surfaces
+0x00407510,DirectDraw_LockSurface,func,confirmed,Locks DirectDraw surface and returns pixel pointer; called by RenderWare_Init (0x0041DCCD) before RwCreateUserRaster
+0x00407610,DirectDraw_UnlockSurface,func,confirmed,Unlocks DirectDraw surface; paired with DirectDraw_LockSurface in RenderWare_Init (0x0041DD08)
+0x00407a10,DirectDraw_BitBltBitmap,func,confirmed,"Blits GDI bitmap onto DirectDraw surface DC using CreateCompatibleDC, SelectObject, GetObjectA, BitBlt, DeleteDC"
+0x00407be0,DirectDraw_LoadPaletteFromGDI,func,confirmed,Reads 256 palette entries via GDI GetPaletteEntries and applies them to DirectDraw palette; called in GameMgr_Init (0x00418BB5)
+0x00408060,SaveScreenshot_BMP,func,confirmed,"Writes indexed 8-bit screenshot formatted as ""MiB%05d.bmp"" (0x0045B940) using GetPaletteEntries"
+0x00408350,DisplayErrorMessageBox,func,confirmed,"Default error dialog callback stored in g_ErrorMsgBoxFn (0x0045B888); pumps PeekMessageA and displays MessageBoxA(""Men in Black"")"
+0x00408490,WinMM_Timer_Stop,func,confirmed,Stops multimedia timer via WINMM!timeKillEvent and updates timeGetTime state
+0x00408520,WinMM_Timer_dtor,func,confirmed,Multimedia timer destructor: calls WINMM!timeKillEvent and operator delete
+0x004085c0,WinMM_Timer_Start,func,confirmed,"Starts periodic timer via WINMM!timeSetEvent, then busy-waits 1000ms on timeGetTime() checking g_TimerCheck==0xFFFF (retries 10x before RT_STRING ID 30)"
+0x004086f0,WinMM_Timer_Kill,func,confirmed,Kills active multimedia timer via WINMM!timeKillEvent; called by SoundMgr_StopAll (0x0041EA80)
+0x0040ff50,Player_FormatDebugName,func,high,"References format string ""Player %s"" (0x0045BB78)"
+0x00410d40,Camera_ctor,func,confirmed,"Constructs 0x9C-byte CAMERA object (vtable 0x00454778) called by RenderWare_Init (0x0041DDCB) with name ""CAMERA"""
+0x00410f40,Camera_CreateRwCamera,func,confirmed,"Calls RwCreateCamera, RwSetCameraViewport, RwSetCameraViewwindow, RwSetCameraBackColor; called by RenderWare_Init (0x0041DDF5)"
+0x00411610,BinStream_ctor,func,confirmed,"Initializes binary asset stream reader/writer object used for MIB.bin, .mib levels, and savegames"
+0x004118a0,BinStream_Close,func,confirmed,Flushes/closes binary stream file handle
+0x004118f0,BinStream_WriteHeader,func,confirmed,"Creates directory if needed and writes ""\r\nGigawatt Studios\r\nMen in Black"" / ""%s v%u.%02u\r\n%s\r\n\r\n\x1a"" header (used for saves)"
+0x00411ac0,BinStream_OpenRead,func,confirmed,"Opens binary asset file (e.g. MIB.bin, Save*.MiB) and validates version header"
+0x00411eb0,MIB_Ini_Write,func,confirmed,"Writes ""EFFECTSVOL %d\n"" and ""MUSICVOL %d\n"" to ""MIB.ini"" (0x0045BC4C)"
+0x00412050,MIB_Ini_Load,func,confirmed,"Reads ""MIB.ini"" (0x0045BC4C) via sscanf(""EFFECTSVOL %d"" / ""MUSICVOL %d""); creates defaults via MIB_Ini_Write if absent"
+0x00412170,InitPathsAndRegistry,func,confirmed,"Checks exe basename==""MIBDEMO"" (sets g_Flags|=0x1000), reads HKLM\Software\Gigawatt Studios\<App>\PUBLISHER and Software\<Pub>\<App>\1.0 (CDROM,PATH,SETUP=1..4), calls CDROM_EnsurePresent"
+0x004129a0,Manager_CreateOrDispatch,func,high,"References manager identifiers ""SOUNDMGR"", ""GAMEMGR"", ""WORLDMGR"", ""SCENEMGR"", ""NONE"""
+0x00413410,AnimThread_Proc,func,confirmed,"Background animation thread loop: calls PeekMessageA, updates frame animation state and blits via 0x00407AD0"
+0x004134a0,AnimThread_Start,func,confirmed,"Initializes loading/background animation and spawns ""AnimThread"" worker via Thread_Create (0x0041D750)"
+0x00414610,FatalError,func,confirmed,"Formats fatal error text with RT_STRING ID 34 (Gremlin support template), invokes g_ErrorMsgBoxFn (0x0045B888), and terminates via CRT exit(0x00443F90)"
+0x00414720,Input_Init,func,confirmed,"Initializes keyboard/joystick input (vtable 0x00455130): calls GetKeyboardType, joyGetPos, joyGetDevCapsA, references ""Default.kbd"""
+0x004148f0,CheatHandler,func,confirmed,"Called from WndProc on WM_KEYDOWN; matches cheat strings (DOUGMATIC, KILLEM, GIVEME, LOADME, HEALME, PROTECTME, MOVEME, KNAACK, WILLIAMS)"
+0x00417140,MCIWnd_PlayAVI,func,confirmed,"Calls DirectDraw FlipToGDISurface + SuspendForGDI, opens <MOVIES\><file> via MSVFW32!MCIWndCreateA(0xC00A), sets 200% zoom (0x46C) & volume (0x46E), plays (0x806), polls mode (0x46A) & Spacebar skip"
+0x00417900,TargetSprite_Init,func,confirmed,"Loads ""TARGET.BMP"" + ""TARGETM.BMP"" via RwReadTexture/RwReadMaskRaster/RwMaskTexture and calls RwCreateSprite"
+0x00417af0,TargetSprite_Transform,func,confirmed,Updates 3D target reticle clump transform via RwPushScratchMatrix/RwScaleMatrix/RwTranslateMatrix/RwTransformClump/RwPopScratchMatrix
+0x00417b80,TargetSprite_Render,func,confirmed,Renders target reticle clump via RwRenderClump and advances frame with RwTextureNextFrame; called by RenderWare_RenderFrame (0x00440B91)
+0x00418150,Script_FormatDebugName,func,high,"References format string ""Script %s with %u commands"" (0x0045C08C)"
+0x004185b0,GameMgr_ctor_InitDefaults,func,confirmed,"Initializes GameMgr default level string ""NEWYORK"" and fields after vtable 0x00455200 is installed in GameMain"
+0x004187c0,GameMgr_Init,func,confirmed,"Checks desktop >=8bpp, registers ""Men in Black"" WndProc (0x004066D0), creates fullscreen window, initializes DirectDraw, intro AVIs, SoundMgr/DirectSound, Input, RenderWare, LOGO.BMP, and loads 9000.bin/9800.bin/9805.bin"
+0x00419660,GameMgr_Shutdown,func,confirmed,"Stops audio, plays ""CLOSE.AVI"", destroys RenderWare scene/device, releases DirectDraw, posts WM_QUIT, and calls UnregisterClassA(""Men in Black"")"
+0x00419980,GameMgr_Run,func,confirmed,"Main message/frame loop called by GameMain (0x0042EFE1): pumps PeekMessageA/TranslateMessage/DispatchMessageA, WaitMessage when inactive, drives menus and level loop"
+0x0041a7a0,GameMgr_DispatchEvent,func,high,"vtable slot 1 of GameMgr (0x00455200); references ""Credits.avi"" and ""MiBBug.exe \""%s\"""""
+0x0041b9d0,GameMgr_Deactivate,func,confirmed,Called from WndProc on focus loss (0x004067D9); pauses sound and tears down active RenderWare scene
+0x0041bb40,GameMgr_Reactivate,func,confirmed,"Called from WndProc on focus regain (0x004067CC); re-initializes DirectDraw, RenderWare palette, and recreates RenderWare scene"
+0x0041bdc0,GameMgr_LoadMibBin,func,confirmed,Deserializes MIB.bin Game Manager File into GameMgr; called by GameMain (0x0042EF6E)
+0x0041d750,Thread_Create,func,confirmed,"Constructs Thread object (vtable 0x004552A8), calls CreateThread + SetThreadPriority; on failure calls FatalError(""Unable to create %s thread."")"
+0x0041d880,Thread_dtor,func,confirmed,"Destroys Thread object: posts thread quit message, WaitForSingleObject, logs ""Thread [%s] failed to close [%d]"" on failure, CloseHandle"
+0x0041dba0,RenderWareMgr_ctor,func,confirmed,Constructs RenderWare manager allocated in GameMgr_Init (stored in g_RwMgr 0x004638E0)
+0x0041dbc0,RenderWareMgr_dtor,func,confirmed,Destroys RenderWare manager in GameMgr_Shutdown (0x004198E2)
+0x0041dc00,RenderWare_Init,func,confirmed,"Calls RwOpen(""MSWindows"", NULL), RwSetShapePath(""<ART\3D\>TEXTURES"",1), enables gamma/dithering, RwTextureDictBegin, locks DirectDraw surface for RwCreateUserRaster, constructs CAMERA"
+0x0041de30,RenderWare_Close,func,confirmed,"Tears down RenderWare: RwTextureDictEnd, frees textures via RwForAllNamedTextures, RwDestroyRaster, RwClose"
+0x0041deb0,RenderWare_DeviceControl_0F,func,confirmed,"Calls RwDeviceControl(0x0F, 0, 0, 0) during reactivation/palette sync"
+0x0041dec0,RenderWare_DeviceControl_Wrap,func,confirmed,Thin wrapper forwarding to RWL21!RwDeviceControl
+0x0041df10,RenderWare_CreateGdiPalette,func,confirmed,"Allocates LOGPALETTE via LocalAlloc, creates 256-color HPALETTE via GDI32!CreatePalette, frees temp buffer"
+0x0041df80,RenderWare_ApplyPalette,func,confirmed,Applies palette to GDI (UnrealizeObject/SetPaletteEntries/RealizePalette) and RenderWare (RwGetDeviceInfo/RwSetPaletteEntries/RwDeviceControl)
+0x0041e4f0,SoundMgr_ctor,func,confirmed,Constructs SoundMgr (vtable 0x004552E0) in GameMgr_Init (0x00418ACA)
+0x0041e700,DirectSound_Init,func,confirmed,"Calls DirectSoundCreate (thunk 0x004438F4), SetCooperativeLevel(DSSCL_EXCLUSIVE), creates primary buffer (22050Hz 16-bit mono), starts playing; prompts RT_STRING ID 32 to continue silent on failure"
+0x0041e8b0,SoundMgr_InitChannels,func,confirmed,Initializes streaming sound mixer channels and starts multimedia timer via WinMM_Timer_Start (0x004085C0)
+0x0041ea80,SoundMgr_StopAll,func,confirmed,Kills multimedia timer via WinMM_Timer_Kill (0x004086F0) and frees active sound channels
+0x0041ec30,SoundMgr_PauseForMovie,func,confirmed,Stops/pauses SoundMgr via SoundMgr_StopAll before MCIWnd AVI playback (called at 0x00417215)
+0x0041ff50,Ammo_FormatDebugName,func,high,"References format string ""Ammo %s"" (0x0045C388)"
+0x00426c10,Object_FormatDebugName,func,high,"References format string ""Object %s"" (0x0045C618)"
+0x00427f40,SaveLoad_InitScreen,func,confirmed,"Loads ""m920t000.bmp""..""m920t002.bmp"", ""SAVELOAD"", and enumerates ""Save%04d.MiB"" slots"
+0x004291f0,SaveLoad_Serialize,func,confirmed,"Handles SAVEGAME/LOADGAME actions: plays CLICK.WAV, verifies CD-ROM, writes/reads ""Save Game File"" via BinStream"
+0x0042d2e0,Actor_FormatDebugName,func,high,"References format string ""Actor %s"" (0x0045C934)"
+0x0042ee40,GameMain,func,confirmed,"Top-level game entry called by WinMain (0x0040312B): loads <PATH>\MIB.bin, constructs GameMgr (g_GameMgr), calls GameMgr_Init -> GameMgr_Run -> GameMgr_Shutdown"
+0x0042fea0,ExplosionMgr_ctor,func,confirmed,"Constructs ExplosionMgr referencing string ""ExplosionMgr"" (0x0045CA18)"
+0x00432340,Level_FormatDebugName,func,high,"References format string ""Level %s"" (0x0045CA34)"
+0x0043a1d0,Item_FormatDebugName,func,high,"References format string ""Item %s"" (0x0045CB40)"
+0x0043ee60,Creature_FormatDebugName,func,high,"References format string ""Creature %s"" (0x0045CCBC)"
+0x00440870,Scene_CreateRwScene,func,confirmed,Allocates RenderWare scene via RwCreateScene and initializes scene lights/clumps
+0x00440a40,RenderWare_RenderFrame,func,confirmed,"Per-frame 3D render: locks DirectDraw offscreen surface (DDLOCK_WAIT|SURFACEMEMORYPTR), RwSetUserRasterParameters(pitch,ptr), RwInvalidateCameraViewport, RwBeginCameraUpdate, RwRenderScene, TargetSprite_Render, RwEndCameraUpdate, unlocks surface"
+0x00442d80,Scene_FormatDebugName,func,high,"References format string ""Scene %u"" (0x0045CD34)"
+0x00443310,RenderWare_LoadClumpStream,func,confirmed,Loads 3D .cem/.rwx clump via RwOpenStream -> RwReadStreamChunkType -> RwReadStreamChunk -> RwCloseStream (handles RT_STRING ID 20/23 errors)
+0x004438ee,thunk_MSVFW32_MCIWndCreateA,thunk,confirmed,FF 25 [0x00466614] -> MSVFW32.dll!MCIWndCreateA
+0x004438f4,thunk_DSOUND_DirectSoundCreate,thunk,confirmed,FF 25 [0x00466484] -> DSOUND.dll!DirectSoundCreate
+0x004438fa,thunk_RWL21_RwCreateLight,thunk,confirmed,FF 25 [0x00466760] -> RWL21.DLL ord#40 (RwCreateLight)
+0x00443900,thunk_RWL21_RwPopScratchMatrix,thunk,confirmed,FF 25 [0x00466750] -> RWL21.DLL ord#308 (RwPopScratchMatrix)
+0x00443906,thunk_RWL21_RwTransformClump,thunk,confirmed,FF 25 [0x00466758] -> RWL21.DLL ord#509 (RwTransformClump)
+0x0044390c,thunk_RWL21_RwScratchMatrix,thunk,confirmed,FF 25 [0x00466754] -> RWL21.DLL ord#363 (RwScratchMatrix)
+0x00443912,thunk_RWL21_RwTranslateMatrix,thunk,confirmed,FF 25 [0x00466744] -> RWL21.DLL ord#518 (RwTranslateMatrix)
+0x00443918,thunk_RWL21_RwScaleMatrix,thunk,confirmed,FF 25 [0x0046674c] -> RWL21.DLL ord#361 (RwScaleMatrix)
+0x0044391e,thunk_RWL21_RwRotateMatrix,thunk,confirmed,FF 25 [0x00466748] -> RWL21.DLL ord#357 (RwRotateMatrix)
+0x00443924,thunk_RWL21_RwGetClumpLTM,thunk,confirmed,FF 25 [0x00466738] -> RWL21.DLL ord#154 (RwGetClumpLTM)
+0x0044392a,thunk_RWL21_RwPushScratchMatrix,thunk,confirmed,FF 25 [0x00466740] -> RWL21.DLL ord#314 (RwPushScratchMatrix)
+0x00443930,thunk_RWL21_RwSetClumpState,thunk,confirmed,FF 25 [0x0046673c] -> RWL21.DLL ord#389 (RwSetClumpState)
+0x00443936,thunk_RWL21_RwGetClumpState,thunk,confirmed,FF 25 [0x0046672c] -> RWL21.DLL ord#166 (RwGetClumpState)
+0x0044393c,thunk_RWL21_RwAddLightToScene,thunk,confirmed,FF 25 [0x00466734] -> RWL21.DLL ord#6 (RwAddLightToScene)
+0x00443942,thunk_RWL21_RwAddClumpToScene,thunk,confirmed,FF 25 [0x00466730] -> RWL21.DLL ord#3 (RwAddClumpToScene)
+0x00443948,thunk_RWL21_RwRemoveClumpFromScene,thunk,confirmed,FF 25 [0x00466720] -> RWL21.DLL ord#334 (RwRemoveClumpFromScene)
+0x0044394e,thunk_RWL21_RwDestroyCamera,thunk,confirmed,FF 25 [0x00466728] -> RWL21.DLL ord#57 (RwDestroyCamera)
+0x00443954,thunk_RWL21_RwPointCamera,thunk,confirmed,FF 25 [0x00466724] -> RWL21.DLL ord#304 (RwPointCamera)
+0x0044395a,thunk_RWL21_RwSetCameraLookUp,thunk,confirmed,FF 25 [0x00466714] -> RWL21.DLL ord#375 (RwSetCameraLookUp)
+0x00443960,thunk_RWL21_RwSetCameraPosition,thunk,confirmed,FF 25 [0x0046671c] -> RWL21.DLL ord#377 (RwSetCameraPosition)
+0x00443966,thunk_RWL21_RwSetCameraBackColor,thunk,confirmed,FF 25 [0x00466718] -> RWL21.DLL ord#366 (RwSetCameraBackColor)
+0x0044396c,thunk_RWL21_RwSetCameraViewwindow,thunk,confirmed,FF 25 [0x00466708] -> RWL21.DLL ord#381 (RwSetCameraViewwindow)
+0x00443972,thunk_RWL21_RwSetCameraViewport,thunk,confirmed,FF 25 [0x00466710] -> RWL21.DLL ord#380 (RwSetCameraViewport)
+0x00443978,thunk_RWL21_RwCreateCamera,thunk,confirmed,FF 25 [0x0046670c] -> RWL21.DLL ord#37 (RwCreateCamera)
+0x0044397e,thunk_RWL21_RwSetLightVector,thunk,confirmed,FF 25 [0x004666b4] -> RWL21.DLL ord#413 (RwSetLightVector)
+0x00443984,thunk_RWL21_RwDestroyTexture,thunk,confirmed,FF 25 [0x00466628] -> RWL21.DLL ord#68 (RwDestroyTexture)
+0x0044398a,thunk_RWL21_RwCreateSprite,thunk,confirmed,FF 25 [0x0046661c] -> RWL21.DLL ord#46 (RwCreateSprite)
+0x00443990,thunk_RWL21_RwDestroyRaster,thunk,confirmed,FF 25 [0x00466620] -> RWL21.DLL ord#64 (RwDestroyRaster)
+0x00443996,thunk_RWL21_RwMaskTexture,thunk,confirmed,FF 25 [0x00466624] -> RWL21.DLL ord#287 (RwMaskTexture)
+0x0044399c,thunk_RWL21_RwReadMaskRaster,thunk,confirmed,FF 25 [0x0046662c] -> RWL21.DLL ord#319 (RwReadMaskRaster)
+0x004439a2,thunk_RWL21_RwReadTexture,thunk,confirmed,FF 25 [0x00466630] -> RWL21.DLL ord#330 (RwReadTexture)
+0x004439a8,thunk_RWL21_RwTextureNextFrame,thunk,confirmed,FF 25 [0x00466634] -> RWL21.DLL ord#503 (RwTextureNextFrame)
+0x004439ae,thunk_RWL21_RwRenderClump,thunk,confirmed,FF 25 [0x00466638] -> RWL21.DLL ord#345 (RwRenderClump)
+0x004439b4,thunk_RWL21_RwCreateScene,thunk,confirmed,FF 25 [0x0046663c] -> RWL21.DLL ord#44 (RwCreateScene)
+0x004439ba,thunk_RWL21_RwDestroyScene,thunk,confirmed,FF 25 [0x00466640] -> RWL21.DLL ord#65 (RwDestroyScene)
+0x004439c0,thunk_RWL21_RwDestroyMatrix,thunk,confirmed,FF 25 [0x00466644] -> RWL21.DLL ord#62 (RwDestroyMatrix)
+0x004439c6,thunk_RWL21_RwSetMatrixElements,thunk,confirmed,FF 25 [0x00466648] -> RWL21.DLL ord#428 (RwSetMatrixElements)
+0x004439cc,thunk_RWL21_RwCreateMatrix,thunk,confirmed,FF 25 [0x0046664c] -> RWL21.DLL ord#42 (RwCreateMatrix)
+0x004439d2,thunk_RWL21_RwGetTextureName,thunk,confirmed,FF 25 [0x00466650] -> RWL21.DLL ord#259 (RwGetTextureName)
+0x004439d8,thunk_RWL21_RwCreateUserRaster,thunk,confirmed,FF 25 [0x00466654] -> RWL21.DLL ord#50 (RwCreateUserRaster)
+0x004439de,thunk_RWL21_RwTextureDictBegin,thunk,confirmed,FF 25 [0x00466658] -> RWL21.DLL ord#501 (RwTextureDictBegin)
+0x004439e4,thunk_RWL21_RwSetTextureDithering,thunk,confirmed,FF 25 [0x00466768] -> RWL21.DLL ord#472 (RwSetTextureDithering)
+0x004439ea,thunk_RWL21_RwSetTextureGammaCorrection,thunk,confirmed,FF 25 [0x0046665c] -> RWL21.DLL ord#475 (RwSetTextureGammaCorrection)
+0x004439f0,thunk_RWL21_RwSetShapePath,thunk,confirmed,FF 25 [0x00466660] -> RWL21.DLL ord#450 (RwSetShapePath)
+0x004439f6,thunk_RWL21_RwGetError,thunk,confirmed,FF 25 [0x00466664] -> RWL21.DLL ord#181 (RwGetError)
+0x004439fc,thunk_RWL21_RwOpen,thunk,confirmed,FF 25 [0x00466668] -> RWL21.DLL ord#295 (RwOpen)
+0x00443a02,thunk_RWL21_RwClose,thunk,confirmed,FF 25 [0x0046666c] -> RWL21.DLL ord#27 (RwClose)
+0x00443a08,thunk_RWL21_RwForAllNamedTextures,thunk,confirmed,FF 25 [0x00466670] -> RWL21.DLL ord#110 (RwForAllNamedTextures)
+0x00443a0e,thunk_RWL21_RwSetTextureDictSearchMode,thunk,confirmed,FF 25 [0x00466674] -> RWL21.DLL ord#471 (RwSetTextureDictSearchMode)
+0x00443a14,thunk_RWL21_RwTextureDictEnd,thunk,confirmed,FF 25 [0x00466678] -> RWL21.DLL ord#502 (RwTextureDictEnd)
+0x00443a1a,thunk_RWL21_RwDeviceControl,thunk,confirmed,FF 25 [0x0046667c] -> RWL21.DLL ord#70 (RwDeviceControl)
+0x00443a20,thunk_RWL21_RwGetDeviceInfo,thunk,confirmed,FF 25 [0x00466680] -> RWL21.DLL ord#179 (RwGetDeviceInfo)
+0x00443a26,thunk_RWL21_RwSetPaletteEntries,thunk,confirmed,FF 25 [0x00466684] -> RWL21.DLL ord#429 (RwSetPaletteEntries)
+0x00443a2c,thunk_RWL21_RwGetClumpOwner,thunk,confirmed,FF 25 [0x00466688] -> RWL21.DLL ord#163 (RwGetClumpOwner)
+0x00443a32,thunk_RWL21_RwForAllClumpsInHierarchyPointer,thunk,confirmed,FF 25 [0x0046668c] -> RWL21.DLL ord#98 (RwForAllClumpsInHierarchyPointer)
+0x00443a38,thunk_RWL21_RwGetClumpBBox,thunk,confirmed,FF 25 [0x00466690] -> RWL21.DLL ord#147 (RwGetClumpBBox)
+0x00443a3e,thunk_RWL21_RwForAllClumpsInHierarchy,thunk,confirmed,FF 25 [0x00466694] -> RWL21.DLL ord#95 (RwForAllClumpsInHierarchy)
+0x00443a44,thunk_RWL21_RwFindTaggedClump,thunk,confirmed,FF 25 [0x00466698] -> RWL21.DLL ord#93 (RwFindTaggedClump)
+0x00443a4a,thunk_RWL21_RwReadNamedTexture,thunk,confirmed,FF 25 [0x0046669c] -> RWL21.DLL ord#320 (RwReadNamedTexture)
+0x00443a50,thunk_RWL21_RwFindNamedTexture,thunk,confirmed,FF 25 [0x004666a0] -> RWL21.DLL ord#91 (RwFindNamedTexture)
+0x00443a56,thunk_RWL21_RwGetTextureFrame,thunk,confirmed,FF 25 [0x004666a4] -> RWL21.DLL ord#256 (RwGetTextureFrame)
+0x00443a5c,thunk_RWL21_RwSetTextureFrame,thunk,confirmed,FF 25 [0x004666a8] -> RWL21.DLL ord#473 (RwSetTextureFrame)
+0x00443a62,thunk_RWL21_RwAddChildToClump,thunk,confirmed,FF 25 [0x004666ac] -> RWL21.DLL ord#2 (RwAddChildToClump)
+0x00443a68,thunk_RWL21_RwForAllPolygonsInClumpPointer,thunk,confirmed,FF 25 [0x0046675c] -> RWL21.DLL ord#118 (RwForAllPolygonsInClumpPointer)
+0x00443a6e,thunk_RWL21_RwSetPolygonTexture,thunk,confirmed,FF 25 [0x00466764] -> RWL21.DLL ord#443 (RwSetPolygonTexture)
+0x00443a74,thunk_RWL21_RwGetPolygonTexture,thunk,confirmed,FF 25 [0x004666b0] -> RWL21.DLL ord#228 (RwGetPolygonTexture)
+0x00443a7a,thunk_RWL21_RwGetNextClump,thunk,confirmed,FF 25 [0x00466704] -> RWL21.DLL ord#210 (RwGetNextClump)
+0x00443a80,thunk_RWL21_RwCopyMatrix,thunk,confirmed,FF 25 [0x004666b8] -> RWL21.DLL ord#36 (RwCopyMatrix)
+0x00443a86,thunk_RWL21_RwRemoveChildFromClump,thunk,confirmed,FF 25 [0x004666bc] -> RWL21.DLL ord#333 (RwRemoveChildFromClump)
+0x00443a8c,thunk_RWL21_RwGetClumpOrigin,thunk,confirmed,FF 25 [0x004666c0] -> RWL21.DLL ord#162 (RwGetClumpOrigin)
+0x00443a92,thunk_RWL21_RwIdentityMatrix,thunk,confirmed,FF 25 [0x004666c4] -> RWL21.DLL ord#275 (RwIdentityMatrix)
+0x00443a98,thunk_RWL21_RwSetClumpTag,thunk,confirmed,FF 25 [0x004666c8] -> RWL21.DLL ord#390 (RwSetClumpTag)
+0x00443a9e,thunk_RWL21_RwDestroyLight,thunk,confirmed,FF 25 [0x004666cc] -> RWL21.DLL ord#60 (RwDestroyLight)
+0x00443aa4,thunk_RWL21_RwSetLightState,thunk,confirmed,FF 25 [0x004666d0] -> RWL21.DLL ord#412 (RwSetLightState)
+0x00443aaa,thunk_RWL21_RwRemoveLightFromScene,thunk,confirmed,FF 25 [0x004666d4] -> RWL21.DLL ord#337 (RwRemoveLightFromScene)
+0x00443ab0,thunk_RWL21_RwSetLightConeAngle,thunk,confirmed,FF 25 [0x004666d8] -> RWL21.DLL ord#408 (RwSetLightConeAngle)
+0x00443ab6,thunk_RWL21_RwEndCameraUpdate,thunk,confirmed,FF 25 [0x004666dc] -> RWL21.DLL ord#81 (RwEndCameraUpdate)
+0x00443abc,thunk_RWL21_RwRenderScene,thunk,confirmed,FF 25 [0x004666e0] -> RWL21.DLL ord#349 (RwRenderScene)
+0x00443ac2,thunk_RWL21_RwBeginCameraUpdate,thunk,confirmed,FF 25 [0x004666e4] -> RWL21.DLL ord#19 (RwBeginCameraUpdate)
+0x00443ac8,thunk_RWL21_RwInvalidateCameraViewport,thunk,confirmed,FF 25 [0x004666e8] -> RWL21.DLL ord#283 (RwInvalidateCameraViewport)
+0x00443ace,thunk_RWL21_RwSetUserRasterParameters,thunk,confirmed,FF 25 [0x004666ec] -> RWL21.DLL ord#487 (RwSetUserRasterParameters)
+0x00443ad4,thunk_RWL21_RwDestroyClump,thunk,confirmed,FF 25 [0x004666f0] -> RWL21.DLL ord#58 (RwDestroyClump)
+0x00443ada,thunk_RWL21_RwCloseStream,thunk,confirmed,FF 25 [0x004666f4] -> RWL21.DLL ord#30 (RwCloseStream)
+0x00443ae0,thunk_RWL21_RwReadStreamChunk,thunk,confirmed,FF 25 [0x004666f8] -> RWL21.DLL ord#324 (RwReadStreamChunk)
+0x00443ae6,thunk_RWL21_RwReadStreamChunkType,thunk,confirmed,FF 25 [0x004666fc] -> RWL21.DLL ord#326 (RwReadStreamChunkType)
+0x00443aec,thunk_RWL21_RwOpenStream,thunk,confirmed,FF 25 [0x00466700] -> RWL21.DLL ord#299 (RwOpenStream)
+0x00443af2,thunk_DDRAW_DirectDrawCreate,thunk,confirmed,FF 25 [0x0046647c] -> DDRAW.dll!DirectDrawCreate
+0x00443c40,__CxxFrameHandler,func,confirmed,MSVC 4.20 static CRT C++ EH frame handler (referenced by 290 C++ EH prologues across MiB.exe; 216 matched directly by eh32.frame())
+0x00443f60,_cinit,func,confirmed,MSVC 4.20 static CRT C/C++ global initializer called from WinMainCRTStartup (0x0044554E)
+0x00443f90,CRT_exit,func,confirmed,MSVC 4.20 static CRT exit(); called from WinMainCRTStartup (0x004455DF) and FatalError
+0x004440d0,CRT_malloc,func,confirmed,MSVC 4.20 static CRT malloc() called by MIB_OperatorNew (0x00401480)
+0x00444180,CRT_free,func,confirmed,MSVC 4.20 static CRT free() called by MIB_OperatorDelete (0x00401570)
+0x00444330,CRT_splitpath,func,confirmed,MSVC 4.20 static CRT _splitpath(); called by InitPathsAndRegistry (0x004121C6) and CDROM_FindDiscDrive (0x00402C8A)
+0x00444710,CRT_sprintf,func,confirmed,"MSVC 4.20 static CRT sprintf(); used for registry key, texture path, screenshot, and error formatting"
+0x00444800,CRT_sscanf,func,confirmed,MSVC 4.20 static CRT sscanf(); used by MIB_Ini_Load to parse EFFECTSVOL/MUSICVOL
+0x00444850,CRT_srand,func,confirmed,MSVC 4.20 static CRT srand(); seeded with CRT_time(0) in GameMgr_Init (0x004189DE)
+0x00444980,CRT_makepath,func,confirmed,MSVC 4.20 static CRT _makepath(); called by InitPathsAndRegistry (0x004121EA)
+0x00444cd0,CRT_vsprintf,func,confirmed,MSVC 4.20 static CRT vsprintf(); called by FatalError (0x0041463E)
+0x00444dc0,CRT_time,func,confirmed,"MSVC 4.20 static CRT time(); uses GetLocalTime/GetSystemTime/GetTimeZoneInformation, seeds srand in GameMgr_Init"
+0x00445480,WinMainCRTStartup,func,confirmed,PE32 AddressOfEntryPoint (RVA 0x00045480); standard MSVC 4.20 static multithreaded CRT startup calling WinMain (0x00403020)
+0x004456d0,CRT_CheckIsProcessorFeaturePresent,func,confirmed,MSVC 4.20 CRT helper probing KERNEL32!IsProcessorFeaturePresent via GetModuleHandleA+GetProcAddress
+0x0044752d,thunk_KERNEL32_GetOEMCP,thunk,confirmed,FF 25 [0x00466544] -> KERNEL32.dll!GetOEMCP
+0x00447542,thunk_KERNEL32_GetACP,thunk,confirmed,FF 25 [0x00466548] -> KERNEL32.dll!GetACP
+0x00447604,_except_handler3,func,confirmed,MSVC 4.20 static CRT SEH handler (used by 10 CRT functions including WinMainCRTStartup; 0 game functions; 5 matched directly by eh32.frame())
+0x004502a0,__crtMessageBoxA,func,confirmed,MSVC 4.20 CRT helper dynamically loading user32.dll via LoadLibraryA+GetProcAddress for runtime error dialogs
+0x00452190,CRT_stricmp,func,confirmed,"MSVC 4.20 static CRT _stricmp(); used for case-insensitive volume label ""MiB"" and ""MIBDEMO"" comparisons"
+0x00453080,thunk_KERNEL32_RtlUnwind,thunk,confirmed,FF 25 [0x00466600] -> KERNEL32.dll!RtlUnwind
+0x00454468,vtable_Ammo,vtable,high,33-slot vtable in .rdata; slot 2 = Ammo_FormatDebugName (0x0041FF50)
+0x004544f0,vtable_Player,vtable,high,59-slot vtable in .rdata; slot 2 = Player_FormatDebugName (0x0040FF50)
+0x00454778,vtable_Camera,vtable,confirmed,13-slot vtable in .rdata installed by Camera_ctor (0x00410D40)
+0x00454818,vtable_Level,vtable,high,15-slot vtable in .rdata for Level object
+0x00454980,vtable_Object,vtable,high,24-slot vtable in .rdata; slot 2 = Object_FormatDebugName (0x00426C10)
+0x00454a10,vtable_Scene,vtable,high,4-slot vtable in .rdata; slot 2 = Scene_FormatDebugName (0x00442D80)
+0x00455130,vtable_InputMgr,vtable,confirmed,12-slot vtable in .rdata installed by Input_Init (0x00414720)
+0x00455200,vtable_GameMgr,vtable,confirmed,4-slot vtable in .rdata installed for GameMgr in GameMain (0x0042EF5A)
+0x004552a8,vtable_Thread,vtable,confirmed,8-slot vtable in .rdata installed by Thread_Create (0x0041D803)
+0x004552e0,vtable_SoundMgr,vtable,confirmed,4-slot vtable in .rdata installed by SoundMgr_ctor (0x0041E4F0)
+0x0045b6e8,g_hWnd,data,confirmed,Main application HWND created by GameMgr_Init (0x00418942) and passed to DirectDraw/DirectSound/MCIWnd
+0x0045b888,g_ErrorMsgBoxFn,data,confirmed,"Function pointer to DisplayErrorMessageBox (0x00408350), invoked by FatalError, LoadResString, and CDROM_EnsurePresent"
+0x0045b954,g_ScreenWidth,data,confirmed,Render/framebuffer width (640) passed to RwCreateUserRaster (0x0041DCE2) and Camera_CreateRwCamera
+0x0045b958,g_ScreenHeight,data,confirmed,Render/framebuffer height (480) passed to RwCreateUserRaster (0x0041DCD7) and Camera_CreateRwCamera
+0x0045b95c,g_ScreenBpp,data,confirmed,Render/framebuffer color depth (8) passed to RwCreateUserRaster (0x0041DCDD)
+0x0045b960,g_DesktopBpp,data,confirmed,"Desktop BITSPIXEL queried via GetDeviceCaps(hdc, 12) in GameMgr_Init (0x00418800); must be >= 8"
+0x0045bc14,g_StartupMode,data,confirmed,Byte set to 2 at WinMain entry (0x00403031)
+0x0045bc18,g_Flags,data,confirmed,"Global engine status bitmask: bit 0x0004 = quitting, bit 0x1000 = MIBDEMO mode (bypasses CD-ROM check in 0x00402B90/0x00402C40)"
+0x0045bc24,g_RwActive,data,confirmed,Set to 1 after RenderWare_Init creates user raster (0x0041DD8C)
+0x0045c2fc,g_DirectSound,data,confirmed,LPDIRECTSOUND pointer created by DirectSoundCreate in DirectSound_Init (0x0041E731)
+0x0045c300,g_SoundMgr,data,confirmed,Active SoundMgr instance pointer; paused before MCIWnd_PlayAVI (0x0041720A)
+0x0045c308,g_SoundDisabled,data,confirmed,Set to 1 if user opts to continue without sound after DirectSoundCreate failure (0x0041E819)
+0x0045f4b0,g_hInstance,data,confirmed,"WinMain hInstance saved at 0x00403052; passed to LoadIconA, RegisterClassA, CreateWindowExA, MCIWndCreateA"
+0x0045f508,g_TimerCheck,data,confirmed,Initialized to 10 in WinMM_Timer_Start (0x004085EB); timer callback must set 0xFFFF within 1000ms spin or timer init retries/aborts
+0x0045f51c,g_DirectDrawMgr,data,confirmed,Active DirectDrawMgr instance pointer (0x1CB0 bytes); holds LPDIRECTDRAW at +0x1CA0 and offscreen surface at +0x101C
+0x00460110,g_SavesDir,data,confirmed,Resolved <PATH>\SAVES\ directory path buffer (populated by InitPathsAndRegistry at 0x00412505)
+0x00460200,g_Art3DDir,data,confirmed,"Resolved ART\3D\ directory path buffer (CDROM on SETUP=1, PATH on SETUP=2/3/4)"
+0x004603e8,g_DataDir,data,confirmed,"Resolved DATA\ directory path buffer (CDROM on SETUP=1, PATH on SETUP=2/3/4)"
+0x004604d8,g_PathDir,data,confirmed,Registry PATH install root directory buffer (loaded by InitPathsAndRegistry at 0x0041243A)
+0x004606c0,g_ArtDir,data,confirmed,"Resolved ART\ directory path buffer (CDROM on SETUP=1/2, PATH on SETUP=3/4)"
+0x004607b0,g_ArtDirCopy,data,confirmed,Copy of g_ArtDir initialized in WinMain (0x004030D0)
+0x004608b8,g_ArtCommonDir,data,confirmed,Resolved <g_ArtDir>COMMON\ directory path buffer initialized in WinMain (0x00403076)
+0x00461ee0,g_MoviesDir,data,confirmed,"Resolved MOVIES\ directory path buffer (CDROM on SETUP=1/2/3, PATH on undocumented SETUP=4; read by MCIWnd_PlayAVI at 0x0041717A)"
+0x004634f8,g_CdromDir,data,confirmed,Registry CDROM drive root buffer (loaded at 0x004123E3 and verified/updated by CDROM_EnsurePresent)
+0x004635d8,g_AudioDir,data,confirmed,"Resolved AUDIO\ directory path buffer (CDROM on SETUP=1/2, PATH on SETUP=3/4)"
+0x0046382c,g_TargetSpriteMgr,data,confirmed,TargetSprite manager pointer invoked by RenderWare_RenderFrame (0x00440A78 / 0x00440B8B)
+0x00463858,g_GameMgr,data,confirmed,Global GameMgr instance pointer allocated in GameMain (0x0042EF82)
+0x00463868,g_WorldMgr,data,confirmed,Global WorldMgr/level state pointer checked by RenderWare_RenderFrame (0x00440A58)
+0x004638e0,g_RwMgr,data,confirmed,Global RenderWareMgr instance pointer holding user raster (+0x0C) and camera (+0x10); read by RenderWare_RenderFrame (0x00440AC1)

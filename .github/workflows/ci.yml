@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Repository hygiene and toolkit selftests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Syntax-check Python entrypoints
+        run: python -m py_compile run_lift.py tools/*.py
+      - name: Run repository hygiene tests
+        run: python -B -m unittest discover -s tests -v
+      - name: Checkout pinned pcrecomp toolkit
+        run: |
+          python - <<'PY' > "$RUNNER_TEMP/toolkit"
+          import json
+          t = json.load(open("data/toolkit.json", encoding="utf-8"))
+          print(t["repo"], t["branch"], t["commit"])
+          PY
+          read -r repo branch commit < "$RUNNER_TEMP/toolkit"
+          git clone --branch "$branch" "$repo" "$RUNNER_TEMP/pcrecomp"
+          git -C "$RUNNER_TEMP/pcrecomp" checkout --detach "$commit"
+      - name: Run pcrecomp 32-bit disasm and audit selftests
+        run: |
+          python "$RUNNER_TEMP/pcrecomp/tools/audit_repo.py" --selftest
+          python "$RUNNER_TEMP/pcrecomp/tools/disasm/test_decode_cache.py"
+          python "$RUNNER_TEMP/pcrecomp/tools/disasm/test_loader_tables.py"
+      - name: Audit repository for game files and lifted code
+        run: python "$RUNNER_TEMP/pcrecomp/tools/audit_repo.py" .
