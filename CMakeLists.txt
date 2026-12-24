@@ -1,0 +1,105 @@
+# =============================================================================
+# Men in Black: The Game (1997) - static recompilation host
+#
+# Linux (64-bit win32hle, Phase 2 - playable):
+#   python3 run_lift.py --game-dir /path/to/mib
+#   cmake -S . -B build-cmake -DPCRECOMP=../pcrecomp
+#   cmake --build build-cmake -j
+#   ./build-cmake/mib-recomp --game-dir /path/to/mib
+#
+# Windows (32-bit native32 MSVC x86, planned for Milestone C):
+#   Structured below via ${PCRECOMP}/cmake/pcrecomp_gen.cmake.
+# =============================================================================
+cmake_minimum_required(VERSION 3.20)
+project(mib-recomp C)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE RelWithDebInfo)
+endif()
+
+set(PCRECOMP "${CMAKE_CURRENT_SOURCE_DIR}/../pcrecomp" CACHE PATH "Path to sp00nznet/pcrecomp checkout")
+if(NOT EXISTS "${PCRECOMP}/cmake/pcrecomp_gen.cmake")
+  message(FATAL_ERROR
+    "pcrecomp checkout not found at ${PCRECOMP}. "
+    "Pass -DPCRECOMP=/path/to/pcrecomp (or clone sibling ../pcrecomp).")
+endif()
+
+include("${PCRECOMP}/cmake/pcrecomp_gen.cmake")
+
+if(UNIX AND NOT APPLE)
+  # ---- Native Linux 64-bit HLE_BASED host (win32hle + SDL2 + optional FFmpeg) ----
+  find_package(PkgConfig REQUIRED)
+  pkg_check_modules(SDL2 REQUIRED IMPORTED_TARGET sdl2 SDL2_ttf)
+
+  option(MIB_WITH_FFMPEG "Enable FFmpeg AVI cutscene playback when dev libraries are present" ON)
+  set(MIB_FFMPEG_ENABLED OFF)
+  if(MIB_WITH_FFMPEG)
+    pkg_check_modules(FFMPEG IMPORTED_TARGET libavcodec libavformat libavutil libswscale libswresample)
+    if(FFMPEG_FOUND)
+      set(MIB_FFMPEG_ENABLED ON)
+      message(STATUS "mib-recomp: FFmpeg detected — AVI cutscene playback enabled")
+    else()
+      message(STATUS "mib-recomp: FFmpeg not found — falling back to AVI skip stub")
+    endif()
+  endif()
+
+  file(GLOB WIN32HLE_SOURCES CONFIGURE_DEPENDS "${PCRECOMP}/runtime/win32hle/*.c")
+  list(FILTER WIN32HLE_SOURCES EXCLUDE REGEX "(_selftest|/host|/d3d_vulkan)\\.c$")
+
+  add_executable(mib-recomp
+    src/runtime/mib_host.c
+    src/runtime/mib_avi.c
+    ${WIN32HLE_SOURCES}
+  )
+
+  # Compile generated lifted C cleanly (override with -DPCRECOMP_GEN_OPT=ON for optimized lift)
+  pcrecomp_gen_sources(mib-recomp DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/recomp/gen")
+
+  target_include_directories(mib-recomp PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/runtime"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/recomp/gen"
+    "${PCRECOMP}/runtime/recomp32"
+    "${PCRECOMP}/runtime/win32hle"
+    "${PCRECOMP}/runtime"
+  )
+
+  target_compile_definitions(mib-recomp PRIVATE
+    RECOMP_MEM_BASE=0x100000000000ull
+    RECOMP_LOCAL_REGS
+    RECOMP_RETADDR=0u
+  )
+
+  target_link_libraries(mib-recomp PRIVATE PkgConfig::SDL2 pthread m dl)
+  if(MIB_FFMPEG_ENABLED)
+    target_compile_definitions(mib-recomp PRIVATE MIB_WITH_FFMPEG)
+    target_link_libraries(mib-recomp PRIVATE PkgConfig::FFMPEG)
+  endif()
+
+  # Linker wrappers keep pcrecomp/runtime/win32hle completely unmodified
+  target_link_options(mib-recomp PRIVATE
+    -Wl,--wrap=hle_gdi_surface_dc
+    -Wl,--wrap=hle_gdi_release_dc
+    -Wl,--wrap=hle_gdi_make_dib
+    -Wl,--wrap=hle_dd_frame
+  )
+
+  set_source_files_properties(src/runtime/mib_host.c src/runtime/mib_avi.c
+    PROPERTIES COMPILE_OPTIONS "-Wall;-Wextra;-Wno-unused-function")
+  set_source_files_properties(${WIN32HLE_SOURCES}
+    PROPERTIES COMPILE_OPTIONS "-Wall;-Wno-unused-function;-Wno-unused-but-set-variable")
+
+elseif(WIN32)
+  # ---- Windows 32-bit native32 MSVC x86 host scaffold (Milestone C) ----
+  if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4 OR NOT MSVC)
+    message(FATAL_ERROR "Windows native32 target requires 32-bit MSVC x86 (vcvarsall x86).")
+  endif()
+  message(FATAL_ERROR
+    "The Windows 32-bit native32 host layer is planned for Milestone C. "
+    "The lifted C pipeline (run_lift.py + pcrecomp_gen.cmake) is ready; "
+    "see ROADMAP.md and docs/bringup.md for native32 bring-up details.")
+else()
+  message(FATAL_ERROR "Unsupported platform: configure on Linux (win32hle) or Windows x86 (Milestone C).")
+endif()

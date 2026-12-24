@@ -11,6 +11,7 @@
 /build-linux32/
 /build-*/
 /builds/
+/frames/
 /out/
 /analysis/
 /scratch/

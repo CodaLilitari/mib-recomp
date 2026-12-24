@@ -22,8 +22,10 @@ jobs:
           python-version: "3.12"
       - name: Install Python dependencies
         run: python -m pip install -r requirements.txt
-      - name: Syntax-check Python entrypoints
-        run: python -m py_compile run_lift.py tools/*.py
+      - name: Syntax-check Python entrypoints and Linux build script
+        run: |
+          python -m py_compile run_lift.py tools/*.py
+          bash -n build-linux.sh
       - name: Run repository hygiene tests
         run: python -B -m unittest discover -s tests -v
       - name: Checkout pinned pcrecomp toolkit
