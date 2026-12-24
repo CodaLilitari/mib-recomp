@@ -1,40 +1,49 @@
 # Men in Black: The Game — Static Recompilation
 
-Static recompilation of the **Windows PC version** of *Men in Black: The Game* (Gigawatt Studios / Gremlin Interactive / SouthPeak Interactive, 1997) from its shipping 32-bit binaries (`MiB.exe` + Criterion RenderWare 2.1 `RWL21.DLL` + `RWDL8D21.DLL`) to C, running natively on **64-bit Linux** via sp00nz's unmodified [pcrecomp](https://github.com/sp00nznet/pcrecomp) (`0498c7f`) `win32hle` runtime. This is an independent project, not affiliated with or endorsed by sp00nz or the original copyright holders.
+Static recompilation of the **Windows PC version** of *Men in Black: The Game* (Gigawatt Studios / Gremlin Interactive / SouthPeak Interactive, 1997) from its shipping 32-bit binaries (`MiB.exe` / `MIB.exe` + Criterion RenderWare 2.1 `RWL21.DLL` + `RWDL8D21.DLL`) to C, running natively on **64-bit Linux** (`win32hle`, `HLE_BASED`) and **32-bit Windows** (`native32`, MSVC x86) via sp00nz's unmodified [pcrecomp](https://github.com/sp00nznet/pcrecomp) (`0498c7f`) runtimes. This is an independent project, not affiliated with or endorsed by sp00nz or the original copyright holders.
 
 > [!NOTE]
-> **Playable on Linux (`win32hle`, 64-bit `HLE_BASED`).** All three core binaries lift with `0` errors and `0` unimplemented instructions (`8,948` dispatch entries), compile with `0` warnings via `./build-linux.sh` or `CMake + Ninja`, decode real MS Video 1 (`MSVC`) AVI cutscenes via optional FFmpeg, mix DirectSound + WinMM PCM audio, and run full-color 640×480 RenderWare 2.1 3D gameplay from the Main Menu into playable Level 1 (New York) with live keyboard movement. Full 8-level playthrough verification and the Windows 32-bit `native32` host are next — see [ROADMAP.md](ROADMAP.md).
+> **Playable on Linux (`win32hle`, 64-bit `HLE_BASED`) & Windows (`native32`, 32-bit MSVC)** across **all 8 levels** (`NewYork`, `HQ`, `Arctic`, `Amazon`, `Gallery`, `Frales`, `UnderGnd`, `Temple`), all playable agents (`AgentJ`, `AgentK`, `AgentL` + secret dev `AgentX`), combat/inventory, `SAVES/Save%04d.MiB` save/load round-trip, real FFmpeg MS Video 1 (`MSVC`) AVI cutscenes, DirectSound + WinMM PCM audio, multi-language `--lang <auto|en|it|de|fr|ru>`, and SDL2 GameController + aspect-correct / integer / sharp / smooth / CRT scaling. See [ROADMAP.md](ROADMAP.md) for open polish items.
 
 ## Screenshots
 
-Captured directly from our native 64-bit Linux `build-linux/mib-recomp` binary (Italian 1.00 PC CD-ROM, 640×480):
+Captured directly from our native 64-bit Linux `mib-recomp` build (640×480 own-build captures across verified UK/EU English and Italian 1.00 retail discs):
 
-| Main Menu (`9000.bin`) | Animated Loading Screen |
+| UK/EU English Main Menu (`9000.bin`) | MIB Headquarters — Shooting Gallery (English) |
 | --- | --- |
-| ![Main menu rendered by mib-recomp on Linux](docs/screenshots/01-main-menu.png) | ![Animated Italian loading screen rendered by mib-recomp](docs/screenshots/02-loading-screen.png) |
+| ![UK/EU English Main Menu rendered by mib-recomp](docs/screenshots/09-main-menu-en.png) | ![MIB Headquarters Shooting Gallery in English](docs/screenshots/10-mib-hq-en.png) |
 
-| Level 1: New York (3D RenderWare 2.1 Spawn) | Level 1: New York (Live Keyboard Walking) |
+| Level 1: New York (3D Elevator & Officer James) | Arctic Helipad — Agent K |
 | --- | --- |
-| ![Level 1 New York 3D character and elevator](docs/screenshots/03-level1-newyork-3d.png) | ![Officer James walking down New York corridor in 3D](docs/screenshots/04-level1-newyork-walking.png) |
+| ![Level 1 New York 3D elevator and Officer James](docs/screenshots/03-level1-newyork-3d.png) | ![Agent K at the Arctic Base Helipad](docs/screenshots/06-arctic-agentk.png) |
+
+| Amazon Compound Dock — Agent L | Arctic Underground — Biomechanical Alien Tunnel |
+| --- | --- |
+| ![Agent L on the moonlit Amazon compound dock](docs/screenshots/07-amazon-agentl.png) | ![Arctic Underground biomechanical alien tunnel in 3D](docs/screenshots/08-underground-alien-tunnel.png) |
+
+Additional Italian 1.00 edition 640×480 captures in `docs/screenshots/`: [01-main-menu.png](docs/screenshots/01-main-menu.png) (Italian Main Menu), [02-loading-screen.png](docs/screenshots/02-loading-screen.png) (Animated Loading Screen), [04-level1-newyork-walking.png](docs/screenshots/04-level1-newyork-walking.png) (Level 1 New York Walking), and [05-mib-hq-agentk.png](docs/screenshots/05-mib-hq-agentk.png) (MIB HQ — Agent K, Italian).
 
 ## Status
 
-| Stage | Measured receipt (Italian 1.00 PC CD-ROM, `MIW1P2F0AAA2`) |
+| Stage | Measured receipt |
 | --- | --- |
-| Retail binaries | `MiB.exe` (`1997-10-30 16:23:59 UTC`, `499,200` B, SHA-256 `d13a6f64...6e9731`, MSVC 4.20 static `LIBCMT`, intact `.reloc`, no DRM) + `RWL21.DLL` (`2.1.06 FCS`) + `RWDL8D21.DLL` (`2.1.06 FCS`). Fingerprinted in [data/known-builds.json](data/known-builds.json) (`--any-build` overrides). |
-| 3-module catalog & lift | `MiB.exe` (`0x00400000`, `4,875` funcs, `95.5%`) + `RWL21.DLL` (`0x10400000`, `2,304` funcs, `95.5%`) + `RWDL8D21.DLL` (`0x11000000`, `1,769` funcs, `97.6%`) = **`8,948` unique dispatch entries** (`5,428` bodies + `3,520` alias stubs), **`0` lift errors**, **`0` unimplemented instructions**, `24` chunks + `recomp_dispatch.c` (`921,019` lines in `16.7s`). |
-| Dual-arch compile check | **`25 / 25`** generated C units compile cleanly in both `flat32` (`gcc -m32`, `-DRECOMP_FLAT_MEMORY`) and `based64` (`gcc`, `-DRECOMP_MEM_BASE=0x100000000000ull`). |
-| Unicorn differential test | Default 3-module sweep (`seed 7`, `50` cases/fn): `mib` **`59 / 60`** (`1` known), `rwl21` **`36 / 40`** (`4` known CRT), `rwdl8d21` **`38 / 40`** (`2` known), **`0` unexpected diffs**. Exhaustive `mib` sweep (`419` leaves): **`393 / 419`** exact match, `23` documented CRT/harness diffs (`0` unexpected, `0` lifter bugs) ([bring-up](docs/bringup.md#3-module-lift-compile-and-differential-verification)). |
-| Native Linux host (`win32hle`) | **Playable (64-bit `HLE_BASED`)** with zero modifications to `sp00nznet/pcrecomp`: compiles with **`0` warnings** via `./build-linux.sh` (`LIFT_OPT=-O1` default `14 MB`, `-O0` `27 MB`, `WITH_FFMPEG=0` `27 MB`) and `CMake + Ninja` (`56/56` targets, `0` warnings). Relocates `RWL21.DLL` and `RWDL8D21.DLL` in memory via PE `.reloc`, binds all `373` imports (`0` unresolved). |
-| Video, audio & gameplay | Decodes real `320×240` MS Video 1 (`MSVC`) + `22050Hz` PCM AVI cutscenes (`PUB.AVI`, `TDL.AVI`, `GIGAWATT.AVI`, `NY_IJ.AVI`) via optional FFmpeg (or skips cleanly with `--skip-movies`), mixes DirectSound + WinMM PCM audio (`520,710 / 663,552` nonzero stereo frames, `peak=32768 @ 44100Hz`), and runs playable 640×480 RenderWare 2.1 Level 1 New York (`~16.9` FPS post-boot, WinMM timer-paced) ([bring-up](docs/bringup.md#native-linux-host-bring-up)). |
-| Verified symbols | **`230`** entries in [symbols/mib-it-1.00.csv](symbols/mib-it-1.00.csv) (`101` functions, `90` thunks incl. all `84` resolved `RWL21.DLL` ordinal imports, `10` vtables, `29` globals; `212` `confirmed`, `18` `high`). |
-| Windows `native32` host | Planned for Milestone C (`CMakeLists.txt` MSVC x86 scaffold in place; see [ROADMAP.md](ROADMAP.md)). |
+| Verified retail builds | **Two Gremlin Interactive EU 1.00 discs** fingerprinted in [data/known-builds.json](data/known-builds.json): **`retail-en-1.00`** (UK/EU English, `MIB.exe`, `1997-10-28 17:49:39 UTC`, `498,688` B, SHA-256 `165b799b...117aa7`) and **`retail-it-1.00`** (Italian, `MiB.exe`, `1997-10-30 16:23:59 UTC`, `499,200` B, SHA-256 `d13a6f64...6e9731`). Both share 100% SHA-256 byte-identical RenderWare 2.1 DLLs (`RWL21.DLL` + `RWDL8D21.DLL`, `2.1.06 FCS`), intact `.reloc`, and no DRM (`tools/fingerprint_build.py`, `--any-build`). |
+| 3-module catalog & lift | `retail-it-1.00` baseline: `MiB.exe` (`0x00400000`, `4,875` funcs) + `RWL21.DLL` (`0x10400000`, `2,304` funcs) + `RWDL8D21.DLL` (`0x11000000`, `1,769` funcs) = **`8,948` dispatch entries**, **`0` errors**, **`0` unimplemented**, `24` chunks (`921,019` lines in `16.7s`). `retail-en-1.00`: `4,868` EXE / **`8,941` combined dispatch entries**, **`0` errors**, **`0` unimplemented**. |
+| Dual-arch compile & Unicorn difftest | **`25 / 25`** generated C units compile cleanly in both `flat32` (`gcc -m32`) and `based64` (`HLE_BASED`). Default 3-module Unicorn sweep (`seed 7`, `50` cases/fn): `mib` **`59/60`**, `rwl21` **`36/40`**, `rwdl8d21` **`38/40`** (`0` unexpected diffs). Exhaustive EXE leaf sweep (`419` leaves): **`393 / 419`** exact match on both `retail-it-1.00` and `retail-en-1.00` (**`0` unexpected diffs**) ([bring-up](docs/bringup.md#3-module-lift-compile-and-differential-verification)). |
+| Native Linux host (`win32hle`) | **Playable (64-bit `HLE_BASED`)** with zero modifications to `pcrecomp`: `./build-linux.sh` (`LIFT_OPT=-O1` `14 MB`, `0` warnings) & `CMake + Ninja` (`56/56`, `0` warnings). In-memory PE32 `.reloc` loading (`373` bound imports, `0` unresolved), all 8 levels + agents `J`/`K`/`L`/`X`, combat/inventory, `--save-dir` `Save%04d.MiB` save/load round-trip, FFmpeg MS Video 1 AVIs + `CREDITS.AVI`, DirectSound + WinMM PCM audio, `--lang <auto|en|it|de|fr|ru>`, SDL2 GameController + WINMM joystick (`--test-gamepad` PASS), and modern display scaling (`--scale`, `--integer-scale`, `--scale-mode`, `--aspect`, `--bars`). Automated regression suite `tools/smoke_levels.py`: **`7/7` PASS** ([bring-up](docs/bringup.md#stage-3-all-8-levels-agents-combat-saveload-and-smoke-suite)). |
+| Native Windows host (`native32`) | **Built & live-booted (32-bit MSVC x86)** via `build.cmd` (`amd64_x86` + Ninja, `31/31` targets, `0` warnings, MSVC 19.51 on Windows 11). Live headless boot: **`BOOT_RC=0`**, `0` unresolved across `373` IAT slots, `82` flips, **`307,200 / 307,200` pixel parity (`0` diffs)** against Linux `win32hle`. Built-in 8-bit `softdd` + `--native-ddraw`, lifted or `--native-rw` RenderWare, private `reg32`, `--lang`, and `--demo`. MinGW-w64 `win32hle` CMake target wired (`25/25` lifted C verified) ([bring-up](docs/bringup.md#stage-4-windows-32-bit-native32-host-and-mingw-check)). |
+| Verified symbols | **`671`** verified symbols each in [symbols/mib-en-1.00.csv](symbols/mib-en-1.00.csv) and [symbols/mib-it-1.00.csv](symbols/mib-it-1.00.csv) (`454` functions, `98` vtables, `90` thunks incl. all `84` resolved `RWL21.DLL` ordinal imports, `29` globals; `670` `confirmed`, `1` `high`), recovered via retail leftover `Data/MiBd.exe`. |
 
 ## Supported builds
 
-The first verified retail build is the **Italian 1.00 PC CD-ROM** (`MIW1P2F0AAA2`, published by Gremlin Interactive Ltd., `MiB.exe` PE timestamp `1997-10-30 16:23:59 UTC`, `499,200` bytes, SHA-256 `d13a6f64a8a670c5e38af49f33cdbf58a32e8a791a2e827b758b4df5f66e9731`).
+Two retail European PC CD-ROM releases are verified and registered in [data/known-builds.json](data/known-builds.json):
 
-`MiB.exe` ships with a 5-language `RT_STRING` resource table (`DE`, `EN`, `FR`, `IT`, `RU`), while disc assets (README, installer, menu bitmaps) are regionalized. Other regional PC releases (such as the US SouthPeak Interactive release or German, French, and Russian editions) can be tested with `run_lift.py --any-build` and registered in [data/known-builds.json](data/known-builds.json) once fingerprinted.
+| Build ID | Edition / Publisher | SKU / `setup.lid` | Executable | PE Timestamp (UTC) | SHA-256 | Symbol Map |
+| --- | --- | --- | --- | --- | --- | --- |
+| `retail-en-1.00` | English UK/EU PC CD-ROM (Gremlin Interactive) | `MIW1P2A0AAA2` / `0009` | `MIB.exe` (`498,688` B) | `1997-10-28 17:49:39` | `165b799badb9ee48a9d6454cd2471deb92860656d4b0e410f93bd5fcfe117aa7` | [symbols/mib-en-1.00.csv](symbols/mib-en-1.00.csv) (`671`) |
+| `retail-it-1.00` | Italian EU PC CD-ROM (Gremlin Interactive) | `MIW1P2F0AAA2` / `0010` | `MiB.exe` (`499,200` B) | `1997-10-30 16:23:59` | `d13a6f64a8a670c5e38af49f33cdbf58a32e8a791a2e827b758b4df5f66e9731` | [symbols/mib-it-1.00.csv](symbols/mib-it-1.00.csv) (`671`) |
+
+Every verified executable embeds a 5-language `RT_STRING` resource table (`de`, `en`, `fr`, `it`, `ru`) selectable at runtime with `--lang <auto|en|it|de|fr|ru>`, while menu art, voices, and dubbed cutscenes come from your own regional disc assets. Other regional PC releases (US SouthPeak Interactive, German, French, Russian, or `MIBDEMO.EXE`) can be inspected with `tools/fingerprint_build.py` and lifted with `run_lift.py --any-build` — see [docs/editions.md](docs/editions.md).
 
 ## Quickstart (Linux)
 
@@ -44,37 +53,65 @@ git -C pcrecomp checkout 0498c7fa5c2ddfbdca7243185c75f9be851d62bd
 git clone https://github.com/CodaLilitari/mib-recomp
 cd mib-recomp
 python3 -m pip install -r requirements.txt
-python3 -m pip install unicorn  # required for Unicorn differential tests in check_lift.py
+python3 -m pip install unicorn  # optional: required for Unicorn difftest in check_lift.py
 
-# Copy your own legally obtained retail files (MiB.exe, RWL21.DLL, RWDL8D21.DLL, Art/, Audio/, Data/, etc.) into ./game (see docs/building.md)
+# Copy your own legally obtained retail files (MiB.exe / MIB.exe, RWL21.DLL, RWDL8D21.DLL, Art/, Audio/, Data/, etc.) into ./game
+python3 tools/fingerprint_build.py --game-dir ./game
 python3 tools/catalog.py --game-dir ./game
 python3 run_lift.py --game-dir ./game
-python3 tools/check_lift.py --game-dir ./game --check-baseline
+python3 tools/check_lift.py --game-dir ./game --check-baseline  # omit --check-baseline on non-IT builds
 
 # Build the native 64-bit Linux host (or use cmake -S . -B build-cmake -G Ninja -DPCRECOMP=../pcrecomp && cmake --build build-cmake -j)
 ./build-linux.sh
 
-# Play (pass --cd-dir /path/to/disc if Movies/ is on disc rather than inside ./game, or --skip-movies to jump straight to the menu)
-./build-linux/mib-recomp --game-dir ./game
+# Play (pass --cd-dir /path/to/disc if Movies/ is on disc, --save-dir ./saves to keep ./game clean, --lang en for English HUD strings)
+./build-linux/mib-recomp --game-dir ./game --save-dir ./saves
+
+# Optional: run the automated 7-check multi-level, save/load, --lang, AVI & gamepad regression suite
+python3 tools/smoke_levels.py --game-dir ./game --cd-dir /path/to/disc
+```
+
+## Quickstart (Windows — 32-bit `native32` MSVC)
+
+Requires Visual Studio 2022/2026 (or Build Tools) with **C++ x86/x64 build tools**, CMake, Ninja, and Python 3.10+:
+
+```bat
+git clone https://github.com/sp00nznet/pcrecomp pcrecomp
+git -C pcrecomp checkout 0498c7fa5c2ddfbdca7243185c75f9be851d62bd
+git clone https://github.com/CodaLilitari/mib-recomp
+cd mib-recomp
+py -3 -m pip install -r requirements.txt
+
+rem Copy your legally obtained retail installation into .\game
+py -3 tools\catalog.py --game-dir game
+py -3 run_lift.py --game-dir game
+
+rem Configure and build 32-bit x86 mib-recomp.exe using the 64-bit-hosted MSVC cross compiler (amd64_x86)
+build.cmd
+
+rem Play windowed via built-in 8-bit softdd (add --cd-dir <disc> if Movies\ is on disc, or --native-ddraw for system ddraw.dll)
+build-win32\mib-recomp.exe --game-dir game --lang en
 ```
 
 ## Documentation
 
-- [docs/building.md](docs/building.md): prerequisites, `game/` layout from your own CD-ROM, 3-module lift flags, `./build-linux.sh` / CMake options, and all runtime CLI flags
-- [docs/bringup.md](docs/bringup.md): PE profile, boot trace, RenderWare 2.1 multi-module receipts, solved Linux bring-up hurdles, and `-O0`/`-O1`/AVI/audio benchmarks
-- [ROADMAP.md](ROADMAP.md): five-stage path from static lift to full 8-level parity, Windows `native32`, and modern comfort
-- [CHANGELOG.md](CHANGELOG.md)
+- [docs/building.md](docs/building.md): Linux (`./build-linux.sh` / CMake) and Windows (`build.cmd` MSVC `native32` / MinGW `win32hle`) build instructions, `game/` layout, and complete CLI & env reference
+- [docs/bringup.md](docs/bringup.md): PE profile, boot trace, `671`-symbol recovery, RenderWare 2.1 multi-module receipts, Stage 3 (all 8 levels + save/load), Stage 4 (Windows 11 `native32` pixel parity), and Stage 5 (scaling, gamepad & 16-bit/hi-res evaluation)
+- [docs/editions.md](docs/editions.md): verified `retail-en-1.00` & `retail-it-1.00` comparison, 3-day executable lineage, VA shift table, 5-language `RT_STRING` audit, `--lang`, `MIBDEMO.EXE`, and build fingerprinting
+- [docs/dev-leftovers.md](docs/dev-leftovers.md): clean-room retail disc forensic audit (`AgentX`, `733` uncompiled plain-text scripts, leftover `Data/MiBd.exe` & `Data/MiB.exe`, `.RWX`/`.RWV`/`.RWH` sources, `Audio/BBBBBB.wav`, `RWDL6DHW.DLL` NB09 overlay, and EN vs IT diff)
+- [ROADMAP.md](ROADMAP.md): five completed bring-up stages and open polish items
+- [CHANGELOG.md](CHANGELOG.md): release history (`0.3.0`, `0.2.0`, `0.1.0`)
 - [AGENTS.md](AGENTS.md): contributor and AI agent rules
 
 ## Bring your own copy (zero game files)
 
-This repository contains **no retail game files and no lifted C** (lifted C is a derivative work of the original binaries). Supply your own legally obtained CD-ROM or installation of *Men in Black: The Game*. `game/`, `work/`, `src/recomp/`, `build-linux/`, `build-cmake/`, and `frames/` remain local and gitignored, enforced by [tests/test_repo.py](tests/test_repo.py) and `pcrecomp/tools/audit_repo.py` in CI.
+This repository contains **no retail game files and no lifted C** (lifted C is a derivative work of the original binaries). Supply your own legally obtained CD-ROM or installation of *Men in Black: The Game*. `game/`, `work/`, `src/recomp/`, `build-linux/`, `build-cmake/`, `build-win32/`, `build-win64/`, and `frames/` remain local and gitignored, enforced by [tests/test_repo.py](tests/test_repo.py) and `pcrecomp/tools/audit_repo.py` in CI.
 
 ## Credits
 
 - **Andrei Kiralv**: project lead
-- **Vespera** (Antigravity, Google DeepMind): disc and binary forensics, RenderWare 2.1 analysis, symbol recovery, multi-module lift pipeline, native Linux `win32hle` host and AVI playback, verification checks, and documentation
-- **sp00nz** and the contributors to [pcrecomp](https://github.com/sp00nznet/pcrecomp): the static recompilation toolchain and `win32hle` runtime. `run_lift.py` and `tools/catalog.py` are adapted from sp00nz's [Hellbender](https://github.com/sp00nznet/hellbender) project under [LICENSE-MIT](LICENSE-MIT).
+- **Vespera** (Antigravity, Google DeepMind): disc and binary forensics, RenderWare 2.1 analysis, `671`-symbol recovery, multi-module lift pipeline, native Linux `win32hle` host (AVI, audio, scaling, SDL2 gamepad), Windows 32-bit `native32` host, multi-edition tooling, verification checks, and documentation
+- **sp00nz** and the contributors to [pcrecomp](https://github.com/sp00nznet/pcrecomp): the static recompilation toolchain, `win32hle`, and `native32` runtimes. `run_lift.py` and `tools/catalog.py` are adapted from sp00nz's [Hellbender](https://github.com/sp00nznet/hellbender) project under [LICENSE-MIT](LICENSE-MIT).
 
 ## License
 

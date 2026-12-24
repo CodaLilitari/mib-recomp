@@ -5,7 +5,8 @@ mib-recomp is developed by Andrei Kiralv with AI collaborators, credited by name
 
   Vespera (Antigravity, Google DeepMind): disc and binary forensics, RenderWare 2.1
     analysis, symbol recovery, multi-module lift pipeline, native Linux win32hle
-    host and AVI playback, verification checks, repository setup, and documentation
+    host (AVI playback, scaling, SDL2 gamepad), Windows 32-bit native32 host,
+    multi-edition tooling, verification checks, repository setup, and documentation
 
 These credits are attribution notices under Section 4(d) of the Apache License,
 Version 2.0, and are covered by the mib-recomp AI Attribution Addendum

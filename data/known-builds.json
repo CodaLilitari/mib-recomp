@@ -3,7 +3,14 @@
     "name": "retail-it-1.00",
     "title": "Men in Black: The Game",
     "edition": "Italian PC CD-ROM (0010, Gremlin Interactive, SKU MIW1P2F0AAA2)",
+    "publisher": "Gremlin Interactive",
+    "developer": "Gigawatt Studios",
+    "region": "EU-IT",
+    "sku": "MIW1P2F0AAA2",
+    "installshield_lid": "0010",
+    "default_asset_language": "it",
     "version": "1.00",
+    "file_version_fixed": "1.0.0.36",
     "file": "MiB.exe",
     "size": 499200,
     "md5": "8cf1ae64944479b51ad4b1f6d418e936",
@@ -16,6 +23,125 @@
     "winmain": "0x00403020",
     "code_start": "0x00401000",
     "code_end": "0x00453200",
+    "rt_string_lcids": [
+      "0x0407",
+      "0x0409",
+      "0x040C",
+      "0x0410",
+      "0x0419"
+    ],
+    "rt_string_count": 46,
+    "demo_supported": true,
+    "support_contact": "help@Gremlin.co.uk",
+    "companion_dlls": {
+      "RWL21.DLL": {
+        "sha256": "6fb3b52f1482b8e14d7f624b8fb18fbf383a189e4855bc73ac525fbc94ef90d3",
+        "size": 389120,
+        "pe_timestamp": "1997-05-12T18:22:59Z",
+        "image_base": "0x10000000",
+        "entry_point": "0x10045BB0",
+        "rw_version": "2.1.06 FCS",
+        "role": "Core RenderWare 2.1 runtime library (577 exports; 84 imported by ordinal)"
+      },
+      "RWDL8D21.DLL": {
+        "sha256": "0a3a9a9b6fc2decbad7db00e5ccfd1f6b2a50f012462fcb172e96e1f5aa1079c",
+        "size": 560128,
+        "pe_timestamp": "1997-05-12T18:27:38Z",
+        "image_base": "0x10000000",
+        "entry_point": "0x100597F0",
+        "rw_version": "2.1.06 FCS",
+        "role": "8-bit DirectDraw software rasterizer"
+      },
+      "RWDL8B21.DLL": {
+        "sha256": "340342c1bc02b73eb0cdbeca2862e502e58649debdb1a9d72989d8a06c128154",
+        "size": 558080,
+        "pe_timestamp": "1997-04-15T12:38:01Z",
+        "image_base": "0x10000000",
+        "entry_point": "0x10059120",
+        "rw_version": "2.1.04 RC2",
+        "role": "8-bit GDI/DIB software rasterizer"
+      },
+      "RWDL6D21.DLL": {
+        "sha256": "35a1305f0e171d673eb8f236f5e3b7dba3ca4504859227a9526216736919a965",
+        "size": 578560,
+        "pe_timestamp": "1997-05-12T18:42:53Z",
+        "image_base": "0x10000000",
+        "entry_point": "0x10060120",
+        "rw_version": "2.1.06 FCS",
+        "role": "16-bit DirectDraw software rasterizer"
+      },
+      "RWDL6B21.DLL": {
+        "sha256": "a8bbfa87d8f4bb351fb4df26a40bcf045f37848021eec2abc74a3a771e897a57",
+        "size": 576000,
+        "pe_timestamp": "1997-04-15T12:45:07Z",
+        "image_base": "0x10000000",
+        "entry_point": "0x1005FA20",
+        "rw_version": "2.1.04 RC2",
+        "role": "16-bit GDI/DIB software rasterizer"
+      },
+      "RWDLMD21.DLL": {
+        "sha256": "94b08a08766565690376c47aca4d145727ef583b19c612b57f6d2442b7911518",
+        "size": 653312,
+        "pe_timestamp": "1997-05-12T18:56:25Z",
+        "image_base": "0x10000000",
+        "entry_point": "0x10060C70",
+        "rw_version": "2.1.06 FCS",
+        "role": "MMX DirectDraw software rasterizer"
+      },
+      "RWDLMB21.DLL": {
+        "sha256": "a7ef47c8d63b7a2d59fa1c26c6db80a8488eef5b06dfbfdcf5e14e6b229d416b",
+        "size": 621056,
+        "pe_timestamp": "1997-04-15T12:51:32Z",
+        "image_base": "0x10000000",
+        "entry_point": "0x1005D950",
+        "rw_version": "2.1.04 RC2",
+        "role": "MMX GDI/DIB software rasterizer"
+      },
+      "RWDL6DHW.DLL": {
+        "sha256": "6f6d0c93731e8db94a066363d6eb505eaf0ee34361ffbf2347193973976ce463",
+        "size": 544724,
+        "pe_timestamp": "1996-07-22T17:43:10Z",
+        "image_base": "0x10000000",
+        "entry_point": "0x1004BB20",
+        "rw_version": "2.01 MR1",
+        "role": "Legacy S3 ViRGE hardware rasterizer (S3DTKW.dll)"
+      }
+    }
+  },
+  "165b799badb9ee48a9d6454cd2471deb92860656d4b0e410f93bd5fcfe117aa7": {
+    "name": "retail-en-1.00",
+    "title": "Men in Black: The Game",
+    "edition": "English UK/EU PC CD-ROM (0009, Gremlin Interactive, SKU MIW1P2A0AAA2)",
+    "publisher": "Gremlin Interactive",
+    "developer": "Gigawatt Studios",
+    "region": "EU-UK",
+    "sku": "MIW1P2A0AAA2",
+    "installshield_lid": "0009",
+    "default_asset_language": "en",
+    "version": "1.00",
+    "file_version_fixed": "1.0.0.36",
+    "file": "MIB.exe",
+    "size": 498688,
+    "md5": "63b38d4c647c04f2803ab30d0b34ce00",
+    "sha1": "30174ffcb5bd4679112d723b33014e9c881741c0",
+    "pe_timestamp": "1997-10-28T17:49:39Z",
+    "pe_timestamp_raw": "0x345625B3",
+    "compiler": "MSVC 4.20 (static LIBCMT, no RTTI, intact .reloc)",
+    "image_base": "0x00400000",
+    "entry_point": "0x00445390",
+    "winmain": "0x00403020",
+    "code_start": "0x00401000",
+    "code_end": "0x00453000",
+    "rt_string_lcids": [
+      "0x0407",
+      "0x0409",
+      "0x040C",
+      "0x0410",
+      "0x0419"
+    ],
+    "rt_string_count": 46,
+    "demo_supported": true,
+    "support_contact": "help@Gremlin.co.uk",
     "companion_dlls": {
       "RWL21.DLL": {
         "sha256": "6fb3b52f1482b8e14d7f624b8fb18fbf383a189e4855bc73ac525fbc94ef90d3",

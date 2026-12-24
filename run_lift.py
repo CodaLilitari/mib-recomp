@@ -172,22 +172,24 @@ def main(argv=None):
         mid, fname = mod['id'], mod['file']
         src = find_module_file(game_dir, fname, exe_override=a.exe)
         if not src:
-            sys.exit('no %s found in %s (or %s/Program DLLs)' % (fname, game_dir, game_dir))
+            sys.exit('no %s found in %s (or Program DLLs / Shared DLLs)' % (fname, game_dir))
         src_paths[mid] = src
         src_hashes[mid] = sha256_file(src)
 
     exe_path = src_paths.get('mib') or find_module_file(game_dir, 'MiB.exe', exe_override=a.exe)
+    exe_name = os.path.basename(exe_path) if exe_path else 'MiB.exe'
     exe_digest = src_hashes.get('mib') or (sha256_file(exe_path) if exe_path else None)
     build = known.get(exe_digest) if exe_digest else None
     if build:
         print('build: %s (%s)' % (build['name'], build.get('edition', exe_digest[:12])))
     elif not a.any_build:
         sys.exit(
-            'MiB.exe (SHA-256 %s) is not in data/known-builds.json (docs/building.md).\n'
-            'Pass --any-build to lift it anyway.' % (exe_digest or 'missing')
+            '%s (SHA-256 %s) is not in data/known-builds.json (docs/editions.md).\n'
+            'Run `python3 tools/fingerprint_build.py --game-dir %s` to inspect/contribute it,\n'
+            'or pass --any-build to lift it anyway.' % (exe_name, exe_digest or 'missing', game_dir)
         )
     else:
-        print('build: unknown (%s, continuing due to --any-build)' % ((exe_digest or '?')[:12]))
+        print('build: unknown %s (%s, continuing due to --any-build)' % (exe_name, (exe_digest or '?')[:12]))
 
     if build and not a.any_build:
         companions = build.get('companion_dlls', {})

@@ -25,6 +25,9 @@ PCR = os.environ.get('PCRECOMP', os.path.join(ROOT, '..', 'pcrecomp'))
 WORK = os.path.join(ROOT, 'work')
 REBASED = os.path.join(WORK, 'rebased')
 
+EXE_CANDIDATES = ('MiB.exe', 'MIBDEMO.EXE')
+DLL_SUBDIRS = ('program dlls', 'shared dlls')
+
 MODULES = (
     {'id': 'mib', 'file': 'MiB.exe', 'base': 0x00400000, 'use_seeds': False},
     {'id': 'rwl21', 'file': 'RWL21.DLL', 'base': 0x10400000, 'use_seeds': True},
@@ -58,16 +61,27 @@ def find_in_dir_ci(directory, filename):
     return None
 
 
-def find_module_file(game_dir, filename, exe_override=None):
-    """Locate filename in game_dir or game_dir/Program DLLs (case-insensitive)."""
-    if exe_override and filename.lower() == 'mib.exe':
+def find_exe_file(game_dir, exe_override=None):
+    """Locate MiB.exe or MIBDEMO.EXE inside game_dir (case-insensitive)."""
+    if exe_override:
         return exe_override if os.path.isfile(exe_override) else None
+    for cand in EXE_CANDIDATES:
+        hit = find_in_dir_ci(game_dir, cand)
+        if hit:
+            return hit
+    return None
+
+
+def find_module_file(game_dir, filename, exe_override=None):
+    """Locate filename in game_dir, Program DLLs/, or Shared DLLs/ (case-insensitive)."""
+    if filename.lower() == 'mib.exe':
+        return find_exe_file(game_dir, exe_override=exe_override)
     hit = find_in_dir_ci(game_dir, filename)
     if hit:
         return hit
     if os.path.isdir(game_dir):
-        for entry in os.listdir(game_dir):
-            if entry.lower() == 'program dlls':
+        for entry in sorted(os.listdir(game_dir)):
+            if entry.lower() in DLL_SUBDIRS:
                 sub = os.path.join(game_dir, entry)
                 hit = find_in_dir_ci(sub, filename)
                 if hit:
@@ -194,8 +208,8 @@ def main(argv=None):
         src = find_module_file(game_dir, fname, exe_override=a.exe)
         if not src:
             sys.exit(
-                'no %s found in %s (or %s/Program DLLs): copy your own game folder to game/ (docs/building.md)'
-                % (fname, game_dir, game_dir)
+                'no %s found in %s (or Program DLLs / Shared DLLs): copy your own game folder to game/ (docs/building.md)'
+                % (fname, game_dir)
             )
 
         rebased_pe = os.path.join(REBASED, fname)
@@ -205,7 +219,9 @@ def main(argv=None):
         if a.force or not os.path.exists(rebased_pe):
             size, linked = rebase_module(src, rebased_pe, base)
             note = '' if base == linked else ' (linked 0x%08X)' % linked
-            print('[rebase] %-14s 0x%08X-0x%08X%s' % (fname, base, base + size, note))
+            src_name = os.path.basename(src)
+            alias = '' if src_name.lower() == fname.lower() else ' (from %s)' % src_name
+            print('[rebase] %-14s 0x%08X-0x%08X%s%s' % (fname, base, base + size, note, alias))
         layout[fname] = '0x%08X' % base
 
         if os.path.exists(cat) and not a.force:

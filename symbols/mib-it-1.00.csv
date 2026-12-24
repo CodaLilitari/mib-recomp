@@ -1,17 +1,65 @@
 # Verified symbols in MiB.exe — Men in Black: The Game (1997), Italian retail 1.00 (Gremlin Interactive, SKU MIW1P2F0AAA2).
 # PE32 x86, 499,200 bytes, timestamp 1997-10-30 16:23:59 UTC, ImageBase 0x00400000, SHA-256 d13a6f64a8a670c5e38af49f33cdbf58a32e8a791a2e827b758b4df5f66e9731.
-# Recovered by static disassembly, string/API xrefs, and RWL21.DLL ordinal export resolution (Vespera, 24 December 2026).
+# Recovered by static disassembly, string/API xrefs, RWL21.DLL ordinal export resolution, and 1-to-1 cross-matching against retail leftover Data/MiBd.exe (Vespera, 24 December 2026).
 address,name,kind,confidence,comment
+0x00401000,CmdDebugText_Execute,func,confirmed,vtable_CmdDebugText (0x004556E8) slot 1: executes script command (Data/MiBd.exe CmdDebugText.cpp)
+0x00401010,CmdDebugText_Read,func,confirmed,vtable_CmdDebugText (0x004556E8) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdDebugText.cpp)
+0x00401050,CmdDebugText_Write,func,confirmed,vtable_CmdDebugText (0x004556E8) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdDebugText.cpp)
+0x00401130,CmdAbortIf_dtor_scalar,func,confirmed,vtable_CmdAbortIf (0x00454010) slot 0: scalar deleting destructor (Data/MiBd.exe CmdAbortIf.cpp)
+0x004011c0,CmdAbortIf_Execute,func,confirmed,vtable_CmdAbortIf (0x00454010) slot 1: executes script command (Data/MiBd.exe CmdAbortIf.cpp)
+0x004011e0,CmdAbortIf_Read,func,confirmed,vtable_CmdAbortIf (0x00454010) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdAbortIf.cpp)
+0x00401310,Named_dtor_scalar,func,confirmed,vtable_Named (0x00454020) slot 0: scalar deleting destructor (Data/MiBd.exe Named.cpp)
+0x00401380,iBase_dtor_scalar,func,confirmed,vtable_iBase (0x00454030) slot 0: scalar deleting destructor (Data/MiBd.exe Base.cpp)
+0x004013a0,CmdAbortIf_Write,func,confirmed,vtable_CmdAbortIf (0x00454010) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdAbortIf.cpp)
+0x00401430,Command_dtor_scalar,func,confirmed,vtable_Command (0x00454040) slot 0: scalar deleting destructor (Data/MiBd.exe Command.cpp)
+0x00401450,Command_Execute,func,confirmed,vtable_Command (0x00454040) slot 1: executes script command (Data/MiBd.exe Command.cpp)
+0x00401470,iBase_HandleMessage_Noop,func,confirmed,vtable_iBase (0x00454030) slot 1: default no-op HandleMessage inherited by non-dispatching iBase subclasses (Data/MiBd.exe Base.cpp)
 0x00401480,MIB_OperatorNew,func,confirmed,Global operator new wrapper: calls CRT malloc (0x004440D0); on NULL loads RT_STRING ID 19 (out of memory) and calls FatalError
 0x00401570,MIB_OperatorDelete,func,confirmed,Global operator delete wrapper: forwards to CRT free (0x00444180)
+0x00401730,SoundStreamJob_dtor_scalar,func,confirmed,vtable_SoundStreamJob (0x00454050) slot 0: scalar deleting destructor (Data/MiBd.exe SoundStreamJob.cpp)
+0x00401750,Sound_dtor_scalar,func,confirmed,vtable_Sound (0x00454078) slot 0: scalar deleting destructor (Data/MiBd.exe Sound.cpp)
+0x00401a60,SoundStreamJob_Init,func,confirmed,vtable_SoundStreamJob (0x00454050) slot 4: constructs streaming sound playback job (Data/MiBd.exe SoundStreamJob.cpp)
+0x004022f0,SoundStreamJob_HandleMessage,func,confirmed,vtable_SoundStreamJob (0x00454050) slot 1: virtual message handler (Data/MiBd.exe SoundStreamJob.cpp)
+0x00402400,SoundStreamJob_Read,func,confirmed,vtable_SoundStreamJob (0x00454050) slot 2: binary deserializer (Data/MiBd.exe SoundStreamJob.cpp)
+0x00402510,SoundStreamJob_Write,func,confirmed,vtable_SoundStreamJob (0x00454050) slot 3: binary serializer (Data/MiBd.exe SoundStreamJob.cpp)
+0x004026a0,CmdHold_Execute,func,confirmed,vtable_CmdHold (0x00455678) slot 1: executes script command (Data/MiBd.exe CmdHold.cpp)
+0x00402730,CmdHold_Read,func,confirmed,vtable_CmdHold (0x00455678) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdHold.cpp)
+0x00402770,CmdHold_Write,func,confirmed,vtable_CmdHold (0x00455678) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdHold.cpp)
+0x004027b0,SoundStream_dtor_scalar,func,confirmed,vtable_SoundStream (0x004540B0) slot 0: scalar deleting destructor (Data/MiBd.exe SoundStream.cpp)
+0x00402910,SoundStream_HandleMessage,func,confirmed,vtable_SoundStream (0x004540B0) slot 1: virtual message handler (Data/MiBd.exe SoundStream.cpp)
+0x004029d0,SoundStream_Read,func,confirmed,vtable_SoundStream (0x004540B0) slot 2: binary deserializer (Data/MiBd.exe SoundStream.cpp)
+0x00402a30,SoundStream_Write,func,confirmed,vtable_SoundStream (0x004540B0) slot 3: binary serializer (Data/MiBd.exe SoundStream.cpp)
+0x00402a90,String_dtor_scalar,func,confirmed,vtable_String (0x004540D8) slot 0: scalar deleting destructor (Data/MiBd.exe String.cpp)
 0x00402b90,CDROM_EnsurePresent,func,confirmed,"Checks g_Flags & 0x1000 bypass, calls CDROM_FindDiscDrive(""MiB"", ""Movies\Gigawatt.avi""); on failure loops RT_STRING ID 31 retry dialog"
 0x00402c40,CDROM_FindDiscDrive,func,confirmed,"Checks configured CDROM path then iterates GetLogicalDrives C..Z via GetDriveTypeA + GetVolumeInformationA(""MiB"") + FindFirstFileA(sentinel)"
 0x00402f30,CrashFilter_UnhandledException,func,confirmed,"Installed via SetUnhandledExceptionFilter in WinMain; formats exception code + "" Protection Fault"" and calls FatalError"
 0x00403020,WinMain,func,confirmed,"Called from WinMainCRTStartup (0x004455D9); installs crash filter, calls InitPathsAndRegistry, toggles Caps/NumLock via Get/SetKeyboardState, calls GameMain"
-0x00405d60,Shot_FormatDebugName,func,high,"References format string ""Shot %u"" (0x0045B8F4)"
-0x004060a0,Shot_Serialize,func,high,"References format string ""Shot %u"" (0x0045B8F4)"
+0x00403410,MsgQueue_dtor_scalar,func,confirmed,vtable_MsgQueue (0x004540F0) slot 0: scalar deleting destructor (Data/MiBd.exe MsgQueue.cpp)
+0x00403430,Numbered_dtor_scalar,func,confirmed,vtable_Numbered (0x00454100) slot 0: scalar deleting destructor (Data/MiBd.exe Numbered.cpp)
+0x00403740,Event_Process,func,confirmed,Handles script trigger/event dispatch (references NOTHING; MiBd.exe Event.cpp)
+0x00403ea0,CmdResistance_dtor_scalar,func,confirmed,vtable_CmdResistance (0x00454130) slot 0: scalar deleting destructor (Data/MiBd.exe CmdResistance.cpp)
+0x00403f30,CmdResistance_Execute,func,confirmed,vtable_CmdResistance (0x00454130) slot 1: executes script command (Data/MiBd.exe CmdResistance.cpp)
+0x00403f70,CmdResistance_Read,func,confirmed,vtable_CmdResistance (0x00454130) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdResistance.cpp)
+0x00403fb0,CmdResistance_Write,func,confirmed,vtable_CmdResistance (0x00454130) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdResistance.cpp)
+0x004041e0,Game_dtor_scalar,func,confirmed,vtable_Game (0x00454150) slot 0: scalar deleting destructor (Data/MiBd.exe Game.cpp)
+0x004042c0,Game_LoadLevel,func,confirmed,Loads level .MiB binary for active Game (MiBd.exe Game.cpp)
+0x004046d0,Game_HandleMessage,func,confirmed,vtable_Game (0x00454150) slot 1: virtual message handler (Data/MiBd.exe Game.cpp)
+0x004046e0,Game_Read,func,confirmed,vtable_Game (0x00454150) slot 2: binary deserializer (Data/MiBd.exe Game.cpp)
+0x00404a50,Level_dtor_scalar,func,confirmed,vtable_Level (0x00454160) slot 0: scalar deleting destructor (Data/MiBd.exe Level.cpp)
+0x00404ae0,Game_Write,func,confirmed,vtable_Game (0x00454150) slot 3: binary serializer (Data/MiBd.exe Game.cpp)
+0x00404d70,Shot_dtor_scalar,func,confirmed,vtable_Shot (0x00454188) slot 0: scalar deleting destructor (Data/MiBd.exe Shot.cpp)
+0x00405d40,Shot_HandleMessage,func,confirmed,vtable_Shot (0x00454188) slot 1: virtual message handler (Data/MiBd.exe Shot.cpp)
+0x00405d60,Shot_Read,func,confirmed,"vtable_Shot (0x00454188) slot 2: binary deserializer reading ""Shot %u"" block (confirmed via Data/MiBd.exe Shot.cpp)"
+0x00406080,Brain_dtor_scalar,func,confirmed,vtable_Brain (0x004541E0) slot 0: scalar deleting destructor (Data/MiBd.exe Brain.cpp)
+0x004060a0,Shot_Write,func,confirmed,"vtable_Shot (0x00454188) slot 3: binary serializer writing ""Shot %u"" block (confirmed via Data/MiBd.exe Shot.cpp)"
+0x00406200,FuncDistance_dtor_scalar,func,confirmed,vtable_FuncDistance (0x00454200) slot 0: scalar deleting destructor (Data/MiBd.exe FuncDistance.cpp)
+0x00406290,FuncDistance_Evaluate,func,confirmed,vtable_FuncDistance (0x00454200) slot 1: evaluates script expression/function (Data/MiBd.exe FuncDistance.cpp)
+0x004063c0,FuncDistance_SetValue,func,confirmed,vtable_FuncDistance (0x00454200) slot 2: assigns value (or rejects assignment on read-only Func*; Data/MiBd.exe FuncDistance.cpp)
+0x00406450,FuncDistance_Read,func,confirmed,vtable_FuncDistance (0x00454200) slot 3: deserializes expression/function from FileBin (Data/MiBd.exe FuncDistance.cpp)
+0x00406630,FuncDistance_Write,func,confirmed,vtable_FuncDistance (0x00454200) slot 4: serializes expression/function to FileBin (Data/MiBd.exe FuncDistance.cpp)
 0x004066d0,WndProc,func,confirmed,"Window procedure registered by GameMgr_Init (0x00418860); handles WM_CLOSE/WM_DESTROY/WM_ACTIVATEAPP/WM_KEYDOWN, calls CheatHandler, GameMgr_Deactivate/Reactivate, DefWindowProcA"
 0x00406900,LoadResString,func,confirmed,"Loads localized string resource via LoadStringA; on failure formats ""Unable to load string resource (%u).  Try reinstalling."""
+0x00406a50,StrRes_dtor_scalar,func,confirmed,vtable_StrRes (0x00454224) slot 0: scalar deleting destructor (Data/MiBd.exe StrRes.cpp)
 0x00406ac0,DirectDrawMgr_ctor,func,confirmed,Constructs 0x1CB0-byte DirectDraw manager allocated in GameMgr_Init (stored in g_DirectDrawMgr 0x0045F51C)
 0x00406b10,DirectDrawMgr_dtor,func,confirmed,Releases DirectDraw surfaces/palette/device during GameMgr_Shutdown (0x004198BE)
 0x00406bc0,DirectDraw_Init,func,confirmed,"Calls DirectDrawCreate (thunk 0x00443AF2), DirectDraw_SetCoopLevel(DDSCL_EXCLUSIVE|DDSCL_FULLSCREEN), SetDisplayMode(640,480,8), DirectDraw_CreateSurfaces, CreatePalette(DDPCAPS_8BIT), and creates offscreen surface"
@@ -22,16 +70,84 @@ address,name,kind,confidence,comment
 0x00407610,DirectDraw_UnlockSurface,func,confirmed,Unlocks DirectDraw surface; paired with DirectDraw_LockSurface in RenderWare_Init (0x0041DD08)
 0x00407a10,DirectDraw_BitBltBitmap,func,confirmed,"Blits GDI bitmap onto DirectDraw surface DC using CreateCompatibleDC, SelectObject, GetObjectA, BitBlt, DeleteDC"
 0x00407be0,DirectDraw_LoadPaletteFromGDI,func,confirmed,Reads 256 palette entries via GDI GetPaletteEntries and applies them to DirectDraw palette; called in GameMgr_Init (0x00418BB5)
+0x00407f20,Palette_dtor_scalar,func,confirmed,vtable_Palette (0x00454240) slot 0: scalar deleting destructor (Data/MiBd.exe Palette.cpp)
 0x00408060,SaveScreenshot_BMP,func,confirmed,"Writes indexed 8-bit screenshot formatted as ""MiB%05d.bmp"" (0x0045B940) using GetPaletteEntries"
 0x00408350,DisplayErrorMessageBox,func,confirmed,"Default error dialog callback stored in g_ErrorMsgBoxFn (0x0045B888); pumps PeekMessageA and displays MessageBoxA(""Men in Black"")"
 0x00408490,WinMM_Timer_Stop,func,confirmed,Stops multimedia timer via WINMM!timeKillEvent and updates timeGetTime state
 0x00408520,WinMM_Timer_dtor,func,confirmed,Multimedia timer destructor: calls WINMM!timeKillEvent and operator delete
 0x004085c0,WinMM_Timer_Start,func,confirmed,"Starts periodic timer via WINMM!timeSetEvent, then busy-waits 1000ms on timeGetTime() checking g_TimerCheck==0xFFFF (retries 10x before RT_STRING ID 30)"
 0x004086f0,WinMM_Timer_Kill,func,confirmed,Kills active multimedia timer via WINMM!timeKillEvent; called by SoundMgr_StopAll (0x0041EA80)
-0x0040ff50,Player_FormatDebugName,func,high,"References format string ""Player %s"" (0x0045BB78)"
+0x00408780,CmdAnimate_dtor_scalar,func,confirmed,vtable_CmdAnimate (0x00454270) slot 0: scalar deleting destructor (Data/MiBd.exe CmdAnimate.cpp)
+0x00408820,CmdAnimate_Execute,func,confirmed,vtable_CmdAnimate (0x00454270) slot 1: executes script command (Data/MiBd.exe CmdAnimate.cpp)
+0x00408920,CmdAnimate_Read,func,confirmed,vtable_CmdAnimate (0x00454270) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdAnimate.cpp)
+0x004089a0,CmdAnimate_Write,func,confirmed,vtable_CmdAnimate (0x00454270) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdAnimate.cpp)
+0x00408a20,PlayerMovie_Read,func,confirmed,vtable_PlayerMovie (0x004547F0) slot 2: binary deserializer (Data/MiBd.exe PlayerMovie.cpp)
+0x00408a50,PlayerMovie_Write,func,confirmed,vtable_PlayerMovie (0x004547F0) slot 3: binary serializer (Data/MiBd.exe PlayerMovie.cpp)
+0x00408a80,Frame2D_dtor_scalar,func,confirmed,vtable_Frame2D (0x00454280) slot 0: scalar deleting destructor (Data/MiBd.exe Frame2D.cpp)
+0x00408b60,Frame2D_Read,func,confirmed,vtable_Frame2D (0x00454280) slot 2: binary deserializer (Data/MiBd.exe Frame2D.cpp)
+0x00408dc0,Script_dtor_scalar,func,confirmed,vtable_Script (0x00454290) slot 0: scalar deleting destructor (Data/MiBd.exe Script.cpp)
+0x00408de0,Frame2D_Write,func,confirmed,vtable_Frame2D (0x00454280) slot 3: binary serializer (Data/MiBd.exe Frame2D.cpp)
+0x00408f40,iBase_Read,func,confirmed,vtable_iBase (0x00454030) slot 2: default Read stub (asserts 'Attempted to read an iBase' in Data/MiBd.exe Base.cpp)
+0x00408f50,iBase_Write,func,confirmed,vtable_iBase (0x00454030) slot 3: default Write stub (asserts 'Attempted to write an iBase' in Data/MiBd.exe Base.cpp)
+0x0040a620,Object2D_dtor_scalar,func,confirmed,vtable_Object2D (0x00454880) slot 0: scalar deleting destructor (Data/MiBd.exe Object2D.cpp)
+0x0040a640,Player_dtor_scalar,func,confirmed,vtable_Player (0x004544F0) slot 0: scalar deleting destructor (Data/MiBd.exe Player.cpp)
+0x0040a740,Actor_dtor_scalar,func,confirmed,vtable_Actor (0x00454650) slot 0: scalar deleting destructor (Data/MiBd.exe Actor.cpp)
+0x0040a760,Weapon_dtor_scalar,func,confirmed,vtable_Weapon (0x004542B8) slot 0: scalar deleting destructor (Data/MiBd.exe Weapon.cpp)
+0x0040a780,SoundStatic_dtor_scalar,func,confirmed,vtable_SoundStatic (0x004544C8) slot 0: scalar deleting destructor (Data/MiBd.exe SoundStatic.cpp)
+0x0040a7a0,Health_dtor_scalar,func,confirmed,vtable_Health (0x00454318) slot 0: scalar deleting destructor (Data/MiBd.exe Health.cpp)
+0x0040a810,Ammo_dtor_scalar,func,confirmed,vtable_Ammo (0x00454468) slot 0: scalar deleting destructor (Data/MiBd.exe Ammo.cpp)
+0x0040a830,Item_dtor_scalar,func,confirmed,vtable_Item (0x004545F0) slot 0: scalar deleting destructor (Data/MiBd.exe Item.cpp)
+0x0040a850,Cel2D_dtor_scalar,func,confirmed,vtable_Cel2D (0x004547B0) slot 0: scalar deleting destructor (Data/MiBd.exe Cel2D.cpp)
+0x0040a8f0,Anim2D_dtor_scalar,func,confirmed,vtable_Anim2D (0x00454798) slot 0: scalar deleting destructor (Data/MiBd.exe Anim2D.cpp)
+0x0040a910,Sprite2D_dtor_scalar,func,confirmed,vtable_Sprite2D (0x00454750) slot 0: scalar deleting destructor (Data/MiBd.exe Sprite2D.cpp)
+0x0040a9b0,PlayerMovie_dtor_scalar,func,confirmed,vtable_PlayerMovie (0x004547F0) slot 0: scalar deleting destructor (Data/MiBd.exe PlayerMovie.cpp)
+0x0040aa70,Movie_dtor_scalar,func,confirmed,vtable_Movie (0x00454840) slot 0: scalar deleting destructor (Data/MiBd.exe Movie.cpp)
+0x0040aae0,LightCon_dtor_scalar,func,confirmed,vtable_LightCon (0x004547D8) slot 0: scalar deleting destructor (Data/MiBd.exe LightCon.cpp)
+0x0040aba0,LightDir_dtor_scalar,func,confirmed,vtable_LightDir (0x00454800) slot 0: scalar deleting destructor (Data/MiBd.exe LightDir.cpp)
+0x0040ac10,Light_dtor_scalar,func,confirmed,vtable_Light (0x00454858) slot 0: scalar deleting destructor (Data/MiBd.exe Light.cpp)
+0x0040ac90,Camera_dtor_scalar,func,confirmed,vtable_Camera (0x00454778) slot 0: scalar deleting destructor (Data/MiBd.exe Camera.cpp)
+0x0040acb0,Model_dtor_scalar,func,confirmed,vtable_Model (0x00454788) slot 0: scalar deleting destructor (Data/MiBd.exe Model.cpp)
+0x0040acd0,ScrptObj_dtor_scalar,func,confirmed,vtable_ScrptObj (0x00454760) slot 0: scalar deleting destructor (Data/MiBd.exe ScrptObj.cpp)
+0x0040acf0,Variable_dtor_scalar,func,confirmed,vtable_Variable (0x004545E0) slot 0: scalar deleting destructor (Data/MiBd.exe Variable.cpp)
+0x0040ad60,SceneTransform_dtor_scalar,func,confirmed,vtable_SceneTransform (0x00454738) slot 0: scalar deleting destructor (Data/MiBd.exe SceneTransform.cpp)
+0x0040add0,Control_dtor_scalar,func,confirmed,vtable_Control (0x00454870) slot 0: scalar deleting destructor (Data/MiBd.exe Control.cpp)
+0x0040adf0,Font_dtor_scalar,func,confirmed,vtable_Font (0x004547C8) slot 0: scalar deleting destructor (Data/MiBd.exe Font.cpp)
+0x0040ae90,Raster_dtor_scalar,func,confirmed,vtable_Raster (0x00454850) slot 0: scalar deleting destructor (Data/MiBd.exe Raster.cpp)
+0x0040aeb0,SoundStaticJob_dtor_scalar,func,confirmed,vtable_SoundStaticJob (0x00454818) slot 0: scalar deleting destructor (Data/MiBd.exe SoundStaticJob.cpp)
+0x0040aed0,Platform_dtor_scalar,func,confirmed,vtable_Platform (0x00454388) slot 0: scalar deleting destructor (Data/MiBd.exe Platform.cpp)
+0x0040afe0,Element_dtor_scalar,func,confirmed,vtable_Element (0x00454378) slot 0: scalar deleting destructor (Data/MiBd.exe Element.cpp)
+0x0040b4a0,Creature_dtor_scalar,func,confirmed,vtable_Creature (0x004548A0) slot 0: scalar deleting destructor (Data/MiBd.exe Creature.cpp)
+0x0040b510,Object_dtor_scalar,func,confirmed,vtable_Object (0x00454980) slot 0: scalar deleting destructor (Data/MiBd.exe Object.cpp)
+0x0040c560,TextBox_dtor_scalar,func,confirmed,vtable_TextBox (0x004549E8) slot 0: scalar deleting destructor (Data/MiBd.exe TextBox.cpp)
+0x0040c9d0,Trigger_dtor_scalar,func,confirmed,vtable_Trigger (0x004549F8) slot 0: scalar deleting destructor (Data/MiBd.exe Trigger.cpp)
+0x0040d220,Scene_dtor_scalar,func,confirmed,vtable_Scene (0x00454A10) slot 0: scalar deleting destructor (Data/MiBd.exe Scene.cpp)
+0x0040f340,Player_LoadTagFile,func,confirmed,vtable_Player (0x004544F0) slot 4: parses .RWH #DEFINE TAG_* clump tags (Data/MiBd.exe Player.cpp)
+0x0040f580,Player_HandleMessage,func,confirmed,vtable_Player (0x004544F0) slot 1: virtual message handler (Data/MiBd.exe Player.cpp)
+0x0040fd60,Player_OnDead,func,confirmed,Handles player death state and PLAYERDEAD trigger (MiBd.exe Player.cpp)
+0x0040ff50,Player_Read,func,confirmed,"vtable_Player (0x004544F0) slot 2: binary deserializer reading ""Player %s"" block (confirmed via Data/MiBd.exe Player.cpp)"
+0x00410000,Player_Write,func,confirmed,vtable_Player (0x004544F0) slot 3: binary serializer (Data/MiBd.exe Player.cpp)
+0x00410100,FuncRandom_dtor_scalar,func,confirmed,vtable_FuncRandom (0x00455058) slot 0: scalar deleting destructor (Data/MiBd.exe FuncRandom.cpp)
+0x00410190,FuncRandom_Evaluate,func,confirmed,vtable_FuncRandom (0x00455058) slot 1: evaluates script expression/function (Data/MiBd.exe FuncRandom.cpp)
+0x004101e0,FuncRandom_SetValue,func,confirmed,vtable_FuncRandom (0x00455058) slot 2: assigns value (or rejects assignment on read-only Func*; Data/MiBd.exe FuncRandom.cpp)
+0x004101f0,FuncRandom_Read,func,confirmed,vtable_FuncRandom (0x00455058) slot 3: deserializes expression/function from FileBin (Data/MiBd.exe FuncRandom.cpp)
+0x00410230,FuncRandom_Write,func,confirmed,vtable_FuncRandom (0x00455058) slot 4: serializes expression/function to FileBin (Data/MiBd.exe FuncRandom.cpp)
+0x00410320,Palette_Read,func,confirmed,vtable_Palette (0x00454240) slot 2: binary deserializer (Data/MiBd.exe Palette.cpp)
+0x00410380,Palette_Write,func,confirmed,vtable_Palette (0x00454240) slot 3: binary serializer (Data/MiBd.exe Palette.cpp)
+0x004104e0,CmdMoveTo_dtor_scalar,func,confirmed,vtable_CmdMoveTo (0x00455080) slot 0: scalar deleting destructor (Data/MiBd.exe CmdMoveTo.cpp)
+0x00410500,CmdMoveTo_Execute,func,confirmed,vtable_CmdMoveTo (0x00455080) slot 1: executes script command (Data/MiBd.exe CmdMoveTo.cpp)
+0x004108b0,CmdMoveTo_Read,func,confirmed,vtable_CmdMoveTo (0x00455080) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdMoveTo.cpp)
+0x00410a20,CmdMoveTo_Write,func,confirmed,vtable_CmdMoveTo (0x00455080) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdMoveTo.cpp)
+0x00410bb0,Health_Read,func,confirmed,vtable_Health (0x00454318) slot 2: binary deserializer (Data/MiBd.exe Health.cpp)
+0x00410bf0,Health_Write,func,confirmed,vtable_Health (0x00454318) slot 3: binary serializer (Data/MiBd.exe Health.cpp)
 0x00410d40,Camera_ctor,func,confirmed,"Constructs 0x9C-byte CAMERA object (vtable 0x00454778) called by RenderWare_Init (0x0041DDCB) with name ""CAMERA"""
 0x00410f40,Camera_CreateRwCamera,func,confirmed,"Calls RwCreateCamera, RwSetCameraViewport, RwSetCameraViewwindow, RwSetCameraBackColor; called by RenderWare_Init (0x0041DDF5)"
+0x004112f0,Camera_HandleMessage,func,confirmed,vtable_Camera (0x00454778) slot 1: virtual message handler (Data/MiBd.exe Camera.cpp)
+0x00411300,Camera_Read,func,confirmed,vtable_Camera (0x00454778) slot 2: binary deserializer (Data/MiBd.exe Camera.cpp)
+0x004113c0,Camera_Write,func,confirmed,vtable_Camera (0x00454778) slot 3: binary serializer (Data/MiBd.exe Camera.cpp)
+0x004114e0,Numbered_Read,func,confirmed,vtable_Numbered (0x00454100) slot 2: binary deserializer (Data/MiBd.exe Numbered.cpp)
+0x00411510,Numbered_Write,func,confirmed,vtable_Numbered (0x00454100) slot 3: binary serializer (Data/MiBd.exe Numbered.cpp)
 0x00411610,BinStream_ctor,func,confirmed,"Initializes binary asset stream reader/writer object used for MIB.bin, .mib levels, and savegames"
+0x004116a0,FileBin_dtor_scalar,func,confirmed,vtable_FileBin (0x004550F0) slot 0: scalar deleting destructor (Data/MiBd.exe FileBin.cpp)
 0x004118a0,BinStream_Close,func,confirmed,Flushes/closes binary stream file handle
 0x004118f0,BinStream_WriteHeader,func,confirmed,"Creates directory if needed and writes ""\r\nGigawatt Studios\r\nMen in Black"" / ""%s v%u.%02u\r\n%s\r\n\r\n\x1a"" header (used for saves)"
 0x00411ac0,BinStream_OpenRead,func,confirmed,"Opens binary asset file (e.g. MIB.bin, Save*.MiB) and validates version header"
@@ -41,24 +157,78 @@ address,name,kind,confidence,comment
 0x004129a0,Manager_CreateOrDispatch,func,high,"References manager identifiers ""SOUNDMGR"", ""GAMEMGR"", ""WORLDMGR"", ""SCENEMGR"", ""NONE"""
 0x00413410,AnimThread_Proc,func,confirmed,"Background animation thread loop: calls PeekMessageA, updates frame animation state and blits via 0x00407AD0"
 0x004134a0,AnimThread_Start,func,confirmed,"Initializes loading/background animation and spawns ""AnimThread"" worker via Thread_Create (0x0041D750)"
+0x00413980,File_dtor_scalar,func,confirmed,vtable_File (0x00455118) slot 0: scalar deleting destructor (Data/MiBd.exe File.cpp)
 0x00414610,FatalError,func,confirmed,"Formats fatal error text with RT_STRING ID 34 (Gremlin support template), invokes g_ErrorMsgBoxFn (0x0045B888), and terminates via CRT exit(0x00443F90)"
 0x00414720,Input_Init,func,confirmed,"Initializes keyboard/joystick input (vtable 0x00455130): calls GetKeyboardType, joyGetPos, joyGetDevCapsA, references ""Default.kbd"""
+0x00414880,InputMgr_dtor_scalar,func,confirmed,vtable_InputMgr (0x00455130) slot 0: scalar deleting destructor (Data/MiBd.exe InputMgr.cpp)
 0x004148f0,CheatHandler,func,confirmed,"Called from WndProc on WM_KEYDOWN; matches cheat strings (DOUGMATIC, KILLEM, GIVEME, LOADME, HEALME, PROTECTME, MOVEME, KNAACK, WILLIAMS)"
+0x00416550,Anim_dtor_scalar,func,confirmed,vtable_Anim (0x00455140) slot 0: scalar deleting destructor (Data/MiBd.exe Anim.cpp)
+0x00416810,Anim_Read,func,confirmed,vtable_Anim (0x00455140) slot 2: binary deserializer (Data/MiBd.exe Anim.cpp)
+0x00416950,Anim_Write,func,confirmed,vtable_Anim (0x00455140) slot 3: binary serializer (Data/MiBd.exe Anim.cpp)
+0x00416a50,CmdSet_dtor_scalar,func,confirmed,vtable_CmdSet (0x00455150) slot 0: scalar deleting destructor (Data/MiBd.exe CmdSet.cpp)
+0x00416ad0,CmdSet_Execute,func,confirmed,vtable_CmdSet (0x00455150) slot 1: executes script command (Data/MiBd.exe CmdSet.cpp)
+0x00416af0,CmdSet_Read,func,confirmed,vtable_CmdSet (0x00455150) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdSet.cpp)
+0x00416b20,CmdSet_Write,func,confirmed,vtable_CmdSet (0x00455150) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdSet.cpp)
+0x00416bf0,LightDir_Read,func,confirmed,vtable_LightDir (0x00454800) slot 2: binary deserializer (Data/MiBd.exe LightDir.cpp)
+0x00416c20,LightDir_Write,func,confirmed,vtable_LightDir (0x00454800) slot 3: binary serializer (Data/MiBd.exe LightDir.cpp)
+0x00416c50,CmdPlaySound_Execute,func,confirmed,vtable_CmdPlaySound (0x004556C8) slot 1: executes script command (Data/MiBd.exe CmdPlaySound.cpp)
+0x00416d00,CmdPlaySound_Read,func,confirmed,vtable_CmdPlaySound (0x004556C8) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdPlaySound.cpp)
+0x00416d70,CmdPlaySound_Write,func,confirmed,vtable_CmdPlaySound (0x004556C8) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdPlaySound.cpp)
+0x00416e40,CmdAttribute_dtor_scalar,func,confirmed,vtable_CmdAttribute (0x00455180) slot 0: scalar deleting destructor (Data/MiBd.exe CmdAttribute.cpp)
+0x00416ed0,CmdAttribute_Execute,func,confirmed,vtable_CmdAttribute (0x00455180) slot 1: executes script command (Data/MiBd.exe CmdAttribute.cpp)
+0x00416f10,CmdAttribute_Read,func,confirmed,vtable_CmdAttribute (0x00455180) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdAttribute.cpp)
+0x00416f50,CmdAttribute_Write,func,confirmed,vtable_CmdAttribute (0x00455180) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdAttribute.cpp)
 0x00417140,MCIWnd_PlayAVI,func,confirmed,"Calls DirectDraw FlipToGDISurface + SuspendForGDI, opens <MOVIES\><file> via MSVFW32!MCIWndCreateA(0xC00A), sets 200% zoom (0x46C) & volume (0x46E), plays (0x806), polls mode (0x46A) & Spacebar skip"
-0x00417900,TargetSprite_Init,func,confirmed,"Loads ""TARGET.BMP"" + ""TARGETM.BMP"" via RwReadTexture/RwReadMaskRaster/RwMaskTexture and calls RwCreateSprite"
+0x00417330,Movie_Read,func,confirmed,vtable_Movie (0x00454840) slot 2: binary deserializer (Data/MiBd.exe Movie.cpp)
+0x00417390,Movie_Write,func,confirmed,vtable_Movie (0x00454840) slot 3: binary serializer (Data/MiBd.exe Movie.cpp)
+0x00417900,TargetSprite_Init,func,confirmed,OverlayMgr::InitTargetSprite: loads TARGET.BMP + TARGETM.BMP via RwReadTexture/RwReadMaskRaster/RwMaskTexture and calls RwCreateSprite (Data/MiBd.exe OverlayMgr.cpp)
 0x00417af0,TargetSprite_Transform,func,confirmed,Updates 3D target reticle clump transform via RwPushScratchMatrix/RwScaleMatrix/RwTranslateMatrix/RwTransformClump/RwPopScratchMatrix
 0x00417b80,TargetSprite_Render,func,confirmed,Renders target reticle clump via RwRenderClump and advances frame with RwTextureNextFrame; called by RenderWare_RenderFrame (0x00440B91)
-0x00418150,Script_FormatDebugName,func,high,"References format string ""Script %s with %u commands"" (0x0045C08C)"
+0x00417d40,OverlayMgr_InitHealthBars,func,confirmed,"Loads HUD bar.bmp, bartrgt.bmp, barr2.bmp, barg2.bmp overlays (MiBd.exe OverlayMgr.cpp)"
+0x00418150,Script_Read,func,confirmed,"vtable_Script (0x00454290) slot 2: binary deserializer reading ""Script %s with %u commands"" block (confirmed via Data/MiBd.exe Script.cpp)"
+0x004181e0,Script_Write,func,confirmed,vtable_Script (0x00454290) slot 3: binary serializer (Data/MiBd.exe Script.cpp)
+0x00418270,Cel2D_Read,func,confirmed,vtable_Cel2D (0x004547B0) slot 2: binary deserializer (Data/MiBd.exe Cel2D.cpp)
+0x004182a0,Cel2D_Write,func,confirmed,vtable_Cel2D (0x004547B0) slot 3: binary serializer (Data/MiBd.exe Cel2D.cpp)
+0x00418330,SceneTransform_Read,func,confirmed,vtable_SceneTransform (0x00454738) slot 2: binary deserializer (Data/MiBd.exe SceneTransform.cpp)
+0x00418370,SceneTransform_Write,func,confirmed,vtable_SceneTransform (0x00454738) slot 3: binary serializer (Data/MiBd.exe SceneTransform.cpp)
+0x00418430,CmdPrint_dtor_scalar,func,confirmed,vtable_CmdPrint (0x004551E0) slot 0: scalar deleting destructor (Data/MiBd.exe CmdPrint.cpp)
+0x004184c0,CmdPrint_Execute,func,confirmed,vtable_CmdPrint (0x004551E0) slot 1: executes script command (Data/MiBd.exe CmdPrint.cpp)
+0x004184d0,CmdPrint_Read,func,confirmed,vtable_CmdPrint (0x004551E0) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdPrint.cpp)
+0x00418510,CmdPrint_Write,func,confirmed,vtable_CmdPrint (0x004551E0) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdPrint.cpp)
 0x004185b0,GameMgr_ctor_InitDefaults,func,confirmed,"Initializes GameMgr default level string ""NEWYORK"" and fields after vtable 0x00455200 is installed in GameMain"
+0x00418610,GameMgr_dtor_scalar,func,confirmed,vtable_GameMgr (0x00455200) slot 0: scalar deleting destructor (Data/MiBd.exe GameMgr.cpp)
 0x004187c0,GameMgr_Init,func,confirmed,"Checks desktop >=8bpp, registers ""Men in Black"" WndProc (0x004066D0), creates fullscreen window, initializes DirectDraw, intro AVIs, SoundMgr/DirectSound, Input, RenderWare, LOGO.BMP, and loads 9000.bin/9800.bin/9805.bin"
 0x00419660,GameMgr_Shutdown,func,confirmed,"Stops audio, plays ""CLOSE.AVI"", destroys RenderWare scene/device, releases DirectDraw, posts WM_QUIT, and calls UnregisterClassA(""Men in Black"")"
 0x00419980,GameMgr_Run,func,confirmed,"Main message/frame loop called by GameMain (0x0042EFE1): pumps PeekMessageA/TranslateMessage/DispatchMessageA, WaitMessage when inactive, drives menus and level loop"
-0x0041a7a0,GameMgr_DispatchEvent,func,high,"vtable slot 1 of GameMgr (0x00455200); references ""Credits.avi"" and ""MiBBug.exe \""%s\"""""
+0x0041a7a0,GameMgr_HandleMessage,func,confirmed,vtable_GameMgr (0x00455200) slot 1: message dispatcher; handles Credits.avi and MiBBug.exe (confirmed via Data/MiBd.exe GameMgr.cpp)
 0x0041b9d0,GameMgr_Deactivate,func,confirmed,Called from WndProc on focus loss (0x004067D9); pauses sound and tears down active RenderWare scene
 0x0041bb40,GameMgr_Reactivate,func,confirmed,"Called from WndProc on focus regain (0x004067CC); re-initializes DirectDraw, RenderWare palette, and recreates RenderWare scene"
 0x0041bdc0,GameMgr_LoadMibBin,func,confirmed,Deserializes MIB.bin Game Manager File into GameMgr; called by GameMain (0x0042EF6E)
+0x0041bfb0,GameMgr_Write,func,confirmed,vtable_GameMgr (0x00455200) slot 3: binary serializer (Data/MiBd.exe GameMgr.cpp)
+0x0041ca80,CmdEndSelectBlock_Execute,func,confirmed,vtable_CmdEndSelectBlock (0x00455638) slot 1: executes script command (Data/MiBd.exe CmdEndSelectBlock.cpp)
+0x0041cae0,CmdEndSelectBlock_Read,func,confirmed,vtable_CmdEndSelectBlock (0x00455638) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdEndSelectBlock.cpp)
+0x0041cb00,CmdEndSelectBlock_Write,func,confirmed,vtable_CmdEndSelectBlock (0x00455638) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdEndSelectBlock.cpp)
+0x0041cc10,Event_OnLightUp,func,confirmed,Dispatches LIGHTUP UI/control event (MiBd.exe Event.cpp)
+0x0041cc60,Event_OnClick,func,confirmed,Dispatches CLICK UI/control event (MiBd.exe Event.cpp)
+0x0041cda0,Control_Read,func,confirmed,vtable_Control (0x00454870) slot 2: binary deserializer (Data/MiBd.exe Control.cpp)
+0x0041ce40,Control_Write,func,confirmed,vtable_Control (0x00454870) slot 3: binary serializer (Data/MiBd.exe Control.cpp)
+0x0041cf30,CmdIf_dtor_scalar,func,confirmed,vtable_CmdIf (0x00455260) slot 0: scalar deleting destructor (Data/MiBd.exe CmdIf.cpp)
+0x0041cfb0,CmdIf_Execute,func,confirmed,vtable_CmdIf (0x00455260) slot 1: executes script command (Data/MiBd.exe CmdIf.cpp)
+0x0041d110,CmdIf_Read,func,confirmed,vtable_CmdIf (0x00455260) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdIf.cpp)
+0x0041d140,CmdIf_Write,func,confirmed,vtable_CmdIf (0x00455260) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdIf.cpp)
+0x0041d1d0,CmdAction_dtor_scalar,func,confirmed,vtable_CmdAction (0x00455280) slot 0: scalar deleting destructor (Data/MiBd.exe CmdAction.cpp)
+0x0041d260,CmdAction_Execute,func,confirmed,vtable_CmdAction (0x00455280) slot 1: executes script command (Data/MiBd.exe CmdAction.cpp)
+0x0041d300,CmdAction_Read,func,confirmed,vtable_CmdAction (0x00455280) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdAction.cpp)
+0x0041d370,CmdAction_Write,func,confirmed,vtable_CmdAction (0x00455280) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdAction.cpp)
+0x0041d510,Element_HandleMessage,func,confirmed,vtable_Element (0x00454378) slot 1: virtual message handler (Data/MiBd.exe Element.cpp)
+0x0041d670,Element_Read,func,confirmed,vtable_Element (0x00454378) slot 2: binary deserializer (Data/MiBd.exe Element.cpp)
+0x0041d6e0,Element_Write,func,confirmed,vtable_Element (0x00454378) slot 3: binary serializer (Data/MiBd.exe Element.cpp)
 0x0041d750,Thread_Create,func,confirmed,"Constructs Thread object (vtable 0x004552A8), calls CreateThread + SetThreadPriority; on failure calls FatalError(""Unable to create %s thread."")"
 0x0041d880,Thread_dtor,func,confirmed,"Destroys Thread object: posts thread quit message, WaitForSingleObject, logs ""Thread [%s] failed to close [%d]"" on failure, CloseHandle"
+0x0041d950,CmdMessage_dtor_scalar,func,confirmed,vtable_CmdMessage (0x004552B8) slot 0: scalar deleting destructor (Data/MiBd.exe CmdMessage.cpp)
+0x0041d9d0,CmdMessage_Execute,func,confirmed,vtable_CmdMessage (0x004552B8) slot 1: executes script command (Data/MiBd.exe CmdMessage.cpp)
+0x0041da00,CmdMessage_Read,func,confirmed,vtable_CmdMessage (0x004552B8) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdMessage.cpp)
+0x0041dab0,CmdMessage_Write,func,confirmed,vtable_CmdMessage (0x004552B8) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdMessage.cpp)
 0x0041dba0,RenderWareMgr_ctor,func,confirmed,Constructs RenderWare manager allocated in GameMgr_Init (stored in g_RwMgr 0x004638E0)
 0x0041dbc0,RenderWareMgr_dtor,func,confirmed,Destroys RenderWare manager in GameMgr_Shutdown (0x004198E2)
 0x0041dc00,RenderWare_Init,func,confirmed,"Calls RwOpen(""MSWindows"", NULL), RwSetShapePath(""<ART\3D\>TEXTURES"",1), enables gamma/dithering, RwTextureDictBegin, locks DirectDraw surface for RwCreateUserRaster, constructs CAMERA"
@@ -68,24 +238,206 @@ address,name,kind,confidence,comment
 0x0041df10,RenderWare_CreateGdiPalette,func,confirmed,"Allocates LOGPALETTE via LocalAlloc, creates 256-color HPALETTE via GDI32!CreatePalette, frees temp buffer"
 0x0041df80,RenderWare_ApplyPalette,func,confirmed,Applies palette to GDI (UnrealizeObject/SetPaletteEntries/RealizePalette) and RenderWare (RwGetDeviceInfo/RwSetPaletteEntries/RwDeviceControl)
 0x0041e4f0,SoundMgr_ctor,func,confirmed,Constructs SoundMgr (vtable 0x004552E0) in GameMgr_Init (0x00418ACA)
+0x0041e650,SoundMgr_dtor_scalar,func,confirmed,vtable_SoundMgr (0x004552E0) slot 0: scalar deleting destructor (Data/MiBd.exe SoundMgr.cpp)
 0x0041e700,DirectSound_Init,func,confirmed,"Calls DirectSoundCreate (thunk 0x004438F4), SetCooperativeLevel(DSSCL_EXCLUSIVE), creates primary buffer (22050Hz 16-bit mono), starts playing; prompts RT_STRING ID 32 to continue silent on failure"
 0x0041e8b0,SoundMgr_InitChannels,func,confirmed,Initializes streaming sound mixer channels and starts multimedia timer via WinMM_Timer_Start (0x004085C0)
 0x0041ea80,SoundMgr_StopAll,func,confirmed,Kills multimedia timer via WinMM_Timer_Kill (0x004086F0) and frees active sound channels
 0x0041ec30,SoundMgr_PauseForMovie,func,confirmed,Stops/pauses SoundMgr via SoundMgr_StopAll before MCIWnd AVI playback (called at 0x00417215)
-0x0041ff50,Ammo_FormatDebugName,func,high,"References format string ""Ammo %s"" (0x0045C388)"
-0x00426c10,Object_FormatDebugName,func,high,"References format string ""Object %s"" (0x0045C618)"
+0x0041f030,SoundMgr_HandleMessage,func,confirmed,vtable_SoundMgr (0x004552E0) slot 1: virtual message handler (Data/MiBd.exe SoundMgr.cpp)
+0x0041f4c0,SoundMgr_Read,func,confirmed,vtable_SoundMgr (0x004552E0) slot 2: binary deserializer (Data/MiBd.exe SoundMgr.cpp)
+0x0041f4f0,SoundMgr_Write,func,confirmed,vtable_SoundMgr (0x004552E0) slot 3: binary serializer (Data/MiBd.exe SoundMgr.cpp)
+0x0041fb50,Brain_Read,func,confirmed,vtable_Brain (0x004541E0) slot 2: binary deserializer (Data/MiBd.exe Brain.cpp)
+0x0041fd70,Brain_Write,func,confirmed,vtable_Brain (0x004541E0) slot 3: binary serializer (Data/MiBd.exe Brain.cpp)
+0x0041ff50,Ammo_Read,func,confirmed,"vtable_Ammo (0x00454468) slot 2: binary deserializer reading ""Ammo %s"" block (confirmed via Data/MiBd.exe Ammo.cpp)"
+0x0041ffa0,Ammo_Write,func,confirmed,vtable_Ammo (0x00454468) slot 3: binary serializer (Data/MiBd.exe Ammo.cpp)
+0x00420c30,CmdSelect_dtor_scalar,func,confirmed,vtable_CmdSelect (0x00455358) slot 0: scalar deleting destructor (Data/MiBd.exe CmdSelect.cpp)
+0x00420cb0,CmdSelect_Execute,func,confirmed,vtable_CmdSelect (0x00455358) slot 1: executes script command (Data/MiBd.exe CmdSelect.cpp)
+0x00420d20,CmdSelect_Read,func,confirmed,vtable_CmdSelect (0x00455358) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdSelect.cpp)
+0x00420d50,CmdSelect_Write,func,confirmed,vtable_CmdSelect (0x00455358) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdSelect.cpp)
+0x00420fb0,Model_Read,func,confirmed,vtable_Model (0x00454788) slot 2: binary deserializer (Data/MiBd.exe Model.cpp)
+0x00420fe0,Model_Write,func,confirmed,vtable_Model (0x00454788) slot 3: binary serializer (Data/MiBd.exe Model.cpp)
+0x00421fe0,Trigger_Read,func,confirmed,vtable_Trigger (0x004549F8) slot 2: binary deserializer (Data/MiBd.exe Trigger.cpp)
+0x004220c0,Trigger_Write,func,confirmed,vtable_Trigger (0x004549F8) slot 3: binary serializer (Data/MiBd.exe Trigger.cpp)
+0x00422db0,Object_HandleMessage,func,confirmed,vtable_Object (0x00454980) slot 1: virtual message handler (Data/MiBd.exe Object.cpp)
+0x004230f0,Object_LoadTagFile,func,confirmed,vtable_Object (0x00454980) slot 4: parses .RWH #DEFINE TAG_* clump tags (Data/MiBd.exe Object.cpp)
+0x004235d0,Object_SetupTexMaps,func,confirmed,Binds model TexMap textures/masks via RwFindNamedTexture/RwReadNamedTexture/RwMaskTexture/RwSetTextureFrame (patched +0x10 B on 1997-10-30 vs Data/MiB.exe)
+0x004245f0,Object_OnGotShot,func,confirmed,Handles GOTSHOT damage/hit response on Object (MiBd.exe Object.cpp)
+0x004249d0,Object_SpawnExplosion,func,confirmed,Triggers BLOWUP explosion effect via ExplosionMgr (MiBd.exe Object.cpp)
+0x00425450,Object_OnFallDeath,func,confirmed,Triggers fatal fall movie D_GFALL.AVI on Object (MiBd.exe Object.cpp)
+0x00425b00,Object_OnDestruct,func,confirmed,Handles DEAD/DESTRUCT object teardown event (MiBd.exe Object.cpp)
+0x00426c10,Object_Read,func,confirmed,"vtable_Object (0x00454980) slot 2: binary deserializer reading ""Object %s"" block (confirmed via Data/MiBd.exe Object.cpp)"
+0x00427320,Object_Write,func,confirmed,vtable_Object (0x00454980) slot 3: binary serializer (Data/MiBd.exe Object.cpp)
+0x00427e60,Platform_Read,func,confirmed,vtable_Platform (0x00454388) slot 2: binary deserializer (Data/MiBd.exe Platform.cpp)
+0x00427e90,Platform_Write,func,confirmed,vtable_Platform (0x00454388) slot 3: binary serializer (Data/MiBd.exe Platform.cpp)
 0x00427f40,SaveLoad_InitScreen,func,confirmed,"Loads ""m920t000.bmp""..""m920t002.bmp"", ""SAVELOAD"", and enumerates ""Save%04d.MiB"" slots"
 0x004291f0,SaveLoad_Serialize,func,confirmed,"Handles SAVEGAME/LOADGAME actions: plays CLICK.WAV, verifies CD-ROM, writes/reads ""Save Game File"" via BinStream"
-0x0042d2e0,Actor_FormatDebugName,func,high,"References format string ""Actor %s"" (0x0045C934)"
+0x00429400,SaveLoad_LoadGame,func,confirmed,Handles LOADGAME action and restores saved game state (MiBd.exe SaveLoad.cpp)
+0x0042a140,ScrptObj_Read,func,confirmed,vtable_ScrptObj (0x00454760) slot 2: binary deserializer (Data/MiBd.exe ScrptObj.cpp)
+0x0042a1b0,ScrptObj_Write,func,confirmed,vtable_ScrptObj (0x00454760) slot 3: binary serializer (Data/MiBd.exe ScrptObj.cpp)
+0x0042a420,Actor_HandleMessage,func,confirmed,vtable_Actor (0x00454650) slot 1: virtual message handler (Data/MiBd.exe Actor.cpp)
+0x0042aba0,Actor_LoadTagFile,func,confirmed,vtable_Actor (0x00454650) slot 4: parses .RWH #DEFINE TAG_* clump tags (Data/MiBd.exe Actor.cpp)
+0x0042d2e0,Actor_Read,func,confirmed,"vtable_Actor (0x00454650) slot 2: binary deserializer reading ""Actor %s"" block (confirmed via Data/MiBd.exe Actor.cpp)"
+0x0042d360,Actor_Write,func,confirmed,vtable_Actor (0x00454650) slot 3: binary serializer (Data/MiBd.exe Actor.cpp)
+0x0042d460,FuncActionOf_dtor_scalar,func,confirmed,vtable_FuncActionOf (0x00455498) slot 0: scalar deleting destructor (Data/MiBd.exe FuncActionOf.cpp)
+0x0042d4f0,FuncActionOf_Evaluate,func,confirmed,vtable_FuncActionOf (0x00455498) slot 1: evaluates script expression/function (Data/MiBd.exe FuncActionOf.cpp)
+0x0042d550,FuncActionOf_SetValue,func,confirmed,vtable_FuncActionOf (0x00455498) slot 2: assigns value (or rejects assignment on read-only Func*; Data/MiBd.exe FuncActionOf.cpp)
+0x0042d560,FuncActionOf_Read,func,confirmed,vtable_FuncActionOf (0x00455498) slot 3: deserializes expression/function from FileBin (Data/MiBd.exe FuncActionOf.cpp)
+0x0042d690,FuncActionOf_Write,func,confirmed,vtable_FuncActionOf (0x00455498) slot 4: serializes expression/function to FileBin (Data/MiBd.exe FuncActionOf.cpp)
+0x0042d760,CmdTurnTo_dtor_scalar,func,confirmed,vtable_CmdTurnTo (0x004554C0) slot 0: scalar deleting destructor (Data/MiBd.exe CmdTurnTo.cpp)
+0x0042d7f0,CmdTurnTo_Execute,func,confirmed,vtable_CmdTurnTo (0x004554C0) slot 1: executes script command (Data/MiBd.exe CmdTurnTo.cpp)
+0x0042d980,CmdTurnTo_Read,func,confirmed,vtable_CmdTurnTo (0x004554C0) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdTurnTo.cpp)
+0x0042dad0,CmdTurnTo_Write,func,confirmed,vtable_CmdTurnTo (0x004554C0) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdTurnTo.cpp)
+0x0042eda0,Light_Read,func,confirmed,vtable_Light (0x00454858) slot 2: binary deserializer (Data/MiBd.exe Light.cpp)
+0x0042edf0,Light_Write,func,confirmed,vtable_Light (0x00454858) slot 3: binary serializer (Data/MiBd.exe Light.cpp)
 0x0042ee40,GameMain,func,confirmed,"Top-level game entry called by WinMain (0x0040312B): loads <PATH>\MIB.bin, constructs GameMgr (g_GameMgr), calls GameMgr_Init -> GameMgr_Run -> GameMgr_Shutdown"
+0x0042f440,CmdPrintText_Execute,func,confirmed,vtable_CmdPrintText (0x004556D8) slot 1: executes script command (Data/MiBd.exe CmdPrintText.cpp)
+0x0042f480,CmdPrintText_Read,func,confirmed,vtable_CmdPrintText (0x004556D8) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdPrintText.cpp)
+0x0042f4c0,CmdPrintText_Write,func,confirmed,vtable_CmdPrintText (0x004556D8) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdPrintText.cpp)
+0x0042f9f0,Weapon_LoadTagFile,func,confirmed,vtable_Weapon (0x004542B8) slot 4: parses .RWH #DEFINE TAG_* clump tags (Data/MiBd.exe Weapon.cpp)
+0x0042fb60,Weapon_Read,func,confirmed,vtable_Weapon (0x004542B8) slot 2: binary deserializer (Data/MiBd.exe Weapon.cpp)
+0x0042fc60,Weapon_Write,func,confirmed,vtable_Weapon (0x004542B8) slot 3: binary serializer (Data/MiBd.exe Weapon.cpp)
 0x0042fea0,ExplosionMgr_ctor,func,confirmed,"Constructs ExplosionMgr referencing string ""ExplosionMgr"" (0x0045CA18)"
-0x00432340,Level_FormatDebugName,func,high,"References format string ""Level %s"" (0x0045CA34)"
-0x0043a1d0,Item_FormatDebugName,func,high,"References format string ""Item %s"" (0x0045CB40)"
-0x0043ee60,Creature_FormatDebugName,func,high,"References format string ""Creature %s"" (0x0045CCBC)"
+0x0042ff80,CmdEndIfBlock_Read,func,confirmed,vtable_CmdEndIfBlock (0x00455648) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdEndIfBlock.cpp)
+0x0042ffa0,CmdEndIfBlock_Write,func,confirmed,vtable_CmdEndIfBlock (0x00455648) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdEndIfBlock.cpp)
+0x0042ffc0,CmdEndIfBlock_Execute,func,confirmed,vtable_CmdEndIfBlock (0x00455648) slot 1: executes script command (Data/MiBd.exe CmdEndIfBlock.cpp)
+0x00430e20,Level_HandleMessage,func,confirmed,vtable_Level (0x00454160) slot 1: virtual message handler (Data/MiBd.exe Level.cpp)
+0x00432340,Level_Read,func,confirmed,"vtable_Level (0x00454160) slot 2: binary deserializer reading ""Level %s"" block (confirmed via Data/MiBd.exe Level.cpp)"
+0x004325e0,Level_Write,func,confirmed,vtable_Level (0x00454160) slot 3: binary serializer (Data/MiBd.exe Level.cpp)
+0x00432c00,SoundStaticJob_LoadWav,func,confirmed,vtable_SoundStaticJob (0x00454818) slot 6: loads WAV file into static job DirectSound buffer (Data/MiBd.exe SoundStaticJob.cpp)
+0x00432f50,SoundStaticJob_HandleMessage,func,confirmed,vtable_SoundStaticJob (0x00454818) slot 1: virtual message handler (Data/MiBd.exe SoundStaticJob.cpp)
+0x00433060,SoundStaticJob_Read,func,confirmed,vtable_SoundStaticJob (0x00454818) slot 2: binary deserializer (Data/MiBd.exe SoundStaticJob.cpp)
+0x004330f0,SoundStaticJob_Write,func,confirmed,vtable_SoundStaticJob (0x00454818) slot 3: binary serializer (Data/MiBd.exe SoundStaticJob.cpp)
+0x004331b0,CmdSetPosition_Execute,func,confirmed,vtable_CmdSetPosition (0x004556F8) slot 1: executes script command (Data/MiBd.exe CmdSetPosition.cpp)
+0x004332f0,CmdSetPosition_Read,func,confirmed,vtable_CmdSetPosition (0x004556F8) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdSetPosition.cpp)
+0x00433330,CmdSetPosition_Write,func,confirmed,vtable_CmdSetPosition (0x004556F8) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdSetPosition.cpp)
+0x00433410,CmdIdle_dtor_scalar,func,confirmed,vtable_CmdIdle (0x00455578) slot 0: scalar deleting destructor (Data/MiBd.exe CmdIdle.cpp)
+0x00433490,CmdIdle_Execute,func,confirmed,vtable_CmdIdle (0x00455578) slot 1: executes script command (Data/MiBd.exe CmdIdle.cpp)
+0x00433500,CmdIdle_Read,func,confirmed,vtable_CmdIdle (0x00455578) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdIdle.cpp)
+0x00433540,CmdIdle_Write,func,confirmed,vtable_CmdIdle (0x00455578) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdIdle.cpp)
+0x004336c0,Sound_Read,func,confirmed,vtable_Sound (0x00454078) slot 2: binary deserializer (Data/MiBd.exe Sound.cpp)
+0x00433710,Sound_Write,func,confirmed,vtable_Sound (0x00454078) slot 3: binary serializer (Data/MiBd.exe Sound.cpp)
+0x00433750,CmdDebugValue_dtor_scalar,func,confirmed,vtable_CmdDebugValue (0x00455588) slot 0: scalar deleting destructor (Data/MiBd.exe CmdDebugValue.cpp)
+0x004337d0,CmdDebugValue_Execute,func,confirmed,vtable_CmdDebugValue (0x00455588) slot 1: executes script command (Data/MiBd.exe CmdDebugValue.cpp)
+0x00433810,CmdDebugValue_Read,func,confirmed,vtable_CmdDebugValue (0x00455588) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdDebugValue.cpp)
+0x00433840,CmdDebugValue_Write,func,confirmed,vtable_CmdDebugValue (0x00455588) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdDebugValue.cpp)
+0x004339f0,TextBox_OnLightUp,func,confirmed,Handles LightUp hover state on TextBox (MiBd.exe TextBox.cpp)
+0x00433df0,TextBox_Write,func,confirmed,vtable_TextBox (0x004549E8) slot 3: binary serializer (Data/MiBd.exe TextBox.cpp)
+0x00433f10,TextBox_Read,func,confirmed,vtable_TextBox (0x004549E8) slot 2: binary deserializer (Data/MiBd.exe TextBox.cpp)
+0x00434070,CmdWait_dtor_scalar,func,confirmed,vtable_CmdWait (0x004555A8) slot 0: scalar deleting destructor (Data/MiBd.exe CmdWait.cpp)
+0x004340f0,CmdWait_Execute,func,confirmed,vtable_CmdWait (0x004555A8) slot 1: executes script command (Data/MiBd.exe CmdWait.cpp)
+0x00434140,CmdWait_Read,func,confirmed,vtable_CmdWait (0x004555A8) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdWait.cpp)
+0x00434180,CmdWait_Write,func,confirmed,vtable_CmdWait (0x004555A8) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdWait.cpp)
+0x00434220,CmdExecute_Execute,func,confirmed,vtable_CmdExecute (0x00455618) slot 1: executes script command (Data/MiBd.exe CmdExecute.cpp)
+0x004342b0,CmdExecute_Read,func,confirmed,vtable_CmdExecute (0x00455618) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdExecute.cpp)
+0x004342f0,CmdExecute_Write,func,confirmed,vtable_CmdExecute (0x00455618) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdExecute.cpp)
+0x00434390,CmdVisible_dtor_scalar,func,confirmed,vtable_CmdVisible (0x004555D8) slot 0: scalar deleting destructor (Data/MiBd.exe CmdVisible.cpp)
+0x00434410,CmdVisible_Execute,func,confirmed,vtable_CmdVisible (0x004555D8) slot 1: executes script command (Data/MiBd.exe CmdVisible.cpp)
+0x00434430,CmdVisible_Read,func,confirmed,vtable_CmdVisible (0x004555D8) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdVisible.cpp)
+0x00434460,CmdVisible_Write,func,confirmed,vtable_CmdVisible (0x004555D8) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdVisible.cpp)
+0x004344f0,CmdSetYaw_dtor_scalar,func,confirmed,vtable_CmdSetYaw (0x004555F8) slot 0: scalar deleting destructor (Data/MiBd.exe CmdSetYaw.cpp)
+0x00434570,CmdSetYaw_Execute,func,confirmed,vtable_CmdSetYaw (0x004555F8) slot 1: executes script command (Data/MiBd.exe CmdSetYaw.cpp)
+0x00434600,CmdSetYaw_Read,func,confirmed,vtable_CmdSetYaw (0x004555F8) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdSetYaw.cpp)
+0x00434640,CmdSetYaw_Write,func,confirmed,vtable_CmdSetYaw (0x004555F8) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdSetYaw.cpp)
+0x004346e0,Command_Read,func,confirmed,vtable_Command (0x00454040) slot 2: deserializes script command from FileBin (Data/MiBd.exe Command.cpp)
+0x00434700,Command_Write,func,confirmed,vtable_Command (0x00454040) slot 3: serializes script command to FileBin (Data/MiBd.exe Command.cpp)
+0x00434730,Command_CreateFromFile,func,confirmed,Factory switch instantiating all 32 Cmd* script command subclasses from binary stream (MiBd.exe Command.cpp)
+0x00435570,CmdSetPoint_dtor_scalar,func,confirmed,vtable_CmdSetPoint (0x00455658) slot 0: scalar deleting destructor (Data/MiBd.exe CmdSetPoint.cpp)
+0x00435590,CmdSetHealth_dtor_scalar,func,confirmed,vtable_CmdSetHealth (0x00455668) slot 0: scalar deleting destructor (Data/MiBd.exe CmdSetHealth.cpp)
+0x00435600,CmdPrintValue_dtor_scalar,func,confirmed,vtable_CmdPrintValue (0x004556A8) slot 0: scalar deleting destructor (Data/MiBd.exe CmdPrintValue.cpp)
+0x00435620,CmdPrintText_dtor_scalar,func,confirmed,vtable_CmdPrintText (0x004556D8) slot 0: scalar deleting destructor (Data/MiBd.exe CmdPrintText.cpp)
+0x00435690,CmdPlaySound_dtor_scalar,func,confirmed,vtable_CmdPlaySound (0x004556C8) slot 0: scalar deleting destructor (Data/MiBd.exe CmdPlaySound.cpp)
+0x00435700,CmdHold_dtor_scalar,func,confirmed,vtable_CmdHold (0x00455678) slot 0: scalar deleting destructor (Data/MiBd.exe CmdHold.cpp)
+0x00435770,CmdExecute_dtor_scalar,func,confirmed,vtable_CmdExecute (0x00455618) slot 0: scalar deleting destructor (Data/MiBd.exe CmdExecute.cpp)
+0x004357e0,CmdEndSelectBlock_dtor_scalar,func,confirmed,vtable_CmdEndSelectBlock (0x00455638) slot 0: scalar deleting destructor (Data/MiBd.exe CmdEndSelectBlock.cpp)
+0x00435850,CmdEndIfBlock_dtor_scalar,func,confirmed,vtable_CmdEndIfBlock (0x00455648) slot 0: scalar deleting destructor (Data/MiBd.exe CmdEndIfBlock.cpp)
+0x004358c0,CmdElse_dtor_scalar,func,confirmed,vtable_CmdElse (0x00455698) slot 0: scalar deleting destructor (Data/MiBd.exe CmdElse.cpp)
+0x00435930,CmdDestruct_dtor_scalar,func,confirmed,vtable_CmdDestruct (0x004556B8) slot 0: scalar deleting destructor (Data/MiBd.exe CmdDestruct.cpp)
+0x004359a0,CmdDebugText_dtor_scalar,func,confirmed,vtable_CmdDebugText (0x004556E8) slot 0: scalar deleting destructor (Data/MiBd.exe CmdDebugText.cpp)
+0x00435a10,CmdDead_dtor_scalar,func,confirmed,vtable_CmdDead (0x00455628) slot 0: scalar deleting destructor (Data/MiBd.exe CmdDead.cpp)
+0x00435a80,CmdAmmo_dtor_scalar,func,confirmed,vtable_CmdAmmo (0x00455688) slot 0: scalar deleting destructor (Data/MiBd.exe CmdAmmo.cpp)
+0x00435b70,CmdSetPosition_dtor_scalar,func,confirmed,vtable_CmdSetPosition (0x004556F8) slot 0: scalar deleting destructor (Data/MiBd.exe CmdSetPosition.cpp)
+0x00436010,Anim2D_Read,func,confirmed,vtable_Anim2D (0x00454798) slot 2: binary deserializer (Data/MiBd.exe Anim2D.cpp)
+0x00436080,Anim2D_Write,func,confirmed,vtable_Anim2D (0x00454798) slot 3: binary serializer (Data/MiBd.exe Anim2D.cpp)
+0x00436430,SoundStatic_LoadWav,func,confirmed,vtable_SoundStatic (0x004544C8) slot 6: loads WAV file into DirectSound buffer (Data/MiBd.exe SoundStatic.cpp)
+0x004366f0,SoundStatic_HandleMessage,func,confirmed,vtable_SoundStatic (0x004544C8) slot 1: virtual message handler (Data/MiBd.exe SoundStatic.cpp)
+0x00436800,SoundStatic_Read,func,confirmed,vtable_SoundStatic (0x004544C8) slot 2: binary deserializer (Data/MiBd.exe SoundStatic.cpp)
+0x00436850,SoundStatic_Write,func,confirmed,vtable_SoundStatic (0x004544C8) slot 3: binary serializer (Data/MiBd.exe SoundStatic.cpp)
+0x004368f0,FuncFacing_dtor_scalar,func,confirmed,vtable_FuncFacing (0x00455718) slot 0: scalar deleting destructor (Data/MiBd.exe FuncFacing.cpp)
+0x00436980,FuncFacing_Evaluate,func,confirmed,vtable_FuncFacing (0x00455718) slot 1: evaluates script expression/function (Data/MiBd.exe FuncFacing.cpp)
+0x00436a30,FuncFacing_SetValue,func,confirmed,vtable_FuncFacing (0x00455718) slot 2: assigns value (or rejects assignment on read-only Func*; Data/MiBd.exe FuncFacing.cpp)
+0x00436a40,FuncFacing_Read,func,confirmed,vtable_FuncFacing (0x00455718) slot 3: deserializes expression/function from FileBin (Data/MiBd.exe FuncFacing.cpp)
+0x00436c20,FuncFacing_Write,func,confirmed,vtable_FuncFacing (0x00455718) slot 4: serializes expression/function to FileBin (Data/MiBd.exe FuncFacing.cpp)
+0x00438870,LightCon_Read,func,confirmed,vtable_LightCon (0x004547D8) slot 2: binary deserializer (Data/MiBd.exe LightCon.cpp)
+0x004388a0,LightCon_Write,func,confirmed,vtable_LightCon (0x004547D8) slot 3: binary serializer (Data/MiBd.exe LightCon.cpp)
+0x00438be0,CmdPrintValue_Execute,func,confirmed,vtable_CmdPrintValue (0x004556A8) slot 1: executes script command (Data/MiBd.exe CmdPrintValue.cpp)
+0x00438c50,CmdPrintValue_Read,func,confirmed,vtable_CmdPrintValue (0x004556A8) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdPrintValue.cpp)
+0x00438c80,CmdPrintValue_Write,func,confirmed,vtable_CmdPrintValue (0x004556A8) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdPrintValue.cpp)
+0x00438d10,Expression_dtor_scalar,func,confirmed,vtable_Expression (0x00455760) slot 0: scalar deleting destructor (Data/MiBd.exe Expression.cpp)
+0x00438da0,Expression_Evaluate,func,confirmed,vtable_Expression (0x00455760) slot 1: evaluates script expression/function (Data/MiBd.exe Expression.cpp)
+0x00438fe0,Expression_SetValue,func,confirmed,vtable_Expression (0x00455760) slot 2: assigns value (or rejects assignment on read-only Func*; Data/MiBd.exe Expression.cpp)
+0x00438ff0,Expression_Read,func,confirmed,vtable_Expression (0x00455760) slot 3: deserializes expression/function from FileBin (Data/MiBd.exe Expression.cpp)
+0x004390c0,Expression_Write,func,confirmed,vtable_Expression (0x00455760) slot 4: serializes expression/function to FileBin (Data/MiBd.exe Expression.cpp)
+0x00439190,Expression_CreateFromFile,func,confirmed,Factory switch instantiating Expression and all 8 Func* subclasses from binary stream (MiBd.exe Expression.cpp)
+0x004395f0,FuncOutOfAmmo_dtor_scalar,func,confirmed,vtable_FuncOutOfAmmo (0x004557A8) slot 0: scalar deleting destructor (Data/MiBd.exe FuncOutOfAmmo.cpp)
+0x00439660,FuncIsHolding_dtor_scalar,func,confirmed,vtable_FuncIsHolding (0x004557C0) slot 0: scalar deleting destructor (Data/MiBd.exe FuncIsHolding.cpp)
+0x00439680,FuncInInventory_dtor_scalar,func,confirmed,vtable_FuncInInventory (0x00455778) slot 0: scalar deleting destructor (Data/MiBd.exe FuncInInventory.cpp)
+0x004396a0,FuncHealth_dtor_scalar,func,confirmed,vtable_FuncHealth (0x00455790) slot 0: scalar deleting destructor (Data/MiBd.exe FuncHealth.cpp)
+0x004396c0,FuncOutOfAmmo_SetValue,func,confirmed,vtable_FuncOutOfAmmo (0x004557A8) slot 2: assigns value (or rejects assignment on read-only Func*; Data/MiBd.exe FuncOutOfAmmo.cpp)
+0x004396d0,FuncIsHolding_SetValue,func,confirmed,vtable_FuncIsHolding (0x004557C0) slot 2: assigns value (or rejects assignment on read-only Func*; Data/MiBd.exe FuncIsHolding.cpp)
+0x004396e0,FuncInInventory_SetValue,func,confirmed,vtable_FuncInInventory (0x00455778) slot 2: assigns value (or rejects assignment on read-only Func*; Data/MiBd.exe FuncInInventory.cpp)
+0x004396f0,FuncHealth_SetValue,func,confirmed,vtable_FuncHealth (0x00455790) slot 2: assigns value (or rejects assignment on read-only Func*; Data/MiBd.exe FuncHealth.cpp)
+0x00439ec0,Object2D_HandleMessage,func,confirmed,vtable_Object2D (0x00454880) slot 1: virtual message handler (Data/MiBd.exe Object2D.cpp)
+0x00439ef0,Object2D_Read,func,confirmed,vtable_Object2D (0x00454880) slot 2: binary deserializer (Data/MiBd.exe Object2D.cpp)
+0x00439f40,Object2D_Write,func,confirmed,vtable_Object2D (0x00454880) slot 3: binary serializer (Data/MiBd.exe Object2D.cpp)
+0x0043a1d0,Item_Read,func,confirmed,"vtable_Item (0x004545F0) slot 2: binary deserializer reading ""Item %s"" block (confirmed via Data/MiBd.exe Item.cpp)"
+0x0043a240,Item_Write,func,confirmed,vtable_Item (0x004545F0) slot 3: binary serializer (Data/MiBd.exe Item.cpp)
+0x0043a370,FuncIsHolding_Evaluate,func,confirmed,vtable_FuncIsHolding (0x004557C0) slot 1: evaluates script expression/function (Data/MiBd.exe FuncIsHolding.cpp)
+0x0043a3a0,FuncIsHolding_Read,func,confirmed,vtable_FuncIsHolding (0x004557C0) slot 3: deserializes expression/function from FileBin (Data/MiBd.exe FuncIsHolding.cpp)
+0x0043a4c0,FuncIsHolding_Write,func,confirmed,vtable_FuncIsHolding (0x004557C0) slot 4: serializes expression/function to FileBin (Data/MiBd.exe FuncIsHolding.cpp)
+0x0043a600,FuncHealth_Evaluate,func,confirmed,vtable_FuncHealth (0x00455790) slot 1: evaluates script expression/function (Data/MiBd.exe FuncHealth.cpp)
+0x0043a660,FuncHealth_Read,func,confirmed,vtable_FuncHealth (0x00455790) slot 3: deserializes expression/function from FileBin (Data/MiBd.exe FuncHealth.cpp)
+0x0043a780,FuncHealth_Write,func,confirmed,vtable_FuncHealth (0x00455790) slot 4: serializes expression/function to FileBin (Data/MiBd.exe FuncHealth.cpp)
+0x0043a8b0,Creature_HandleMessage,func,confirmed,vtable_Creature (0x004548A0) slot 1: virtual message handler (Data/MiBd.exe Creature.cpp)
+0x0043ee60,Creature_Read,func,confirmed,"vtable_Creature (0x004548A0) slot 2: binary deserializer reading ""Creature %s"" block (confirmed via Data/MiBd.exe Creature.cpp)"
+0x0043efa0,Creature_Write,func,confirmed,vtable_Creature (0x004548A0) slot 3: binary serializer (Data/MiBd.exe Creature.cpp)
+0x0043f180,CmdSetHealth_Execute,func,confirmed,vtable_CmdSetHealth (0x00455668) slot 1: executes script command (Data/MiBd.exe CmdSetHealth.cpp)
+0x0043f1c0,CmdSetHealth_Read,func,confirmed,vtable_CmdSetHealth (0x00455668) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdSetHealth.cpp)
+0x0043f1f0,CmdSetHealth_Write,func,confirmed,vtable_CmdSetHealth (0x00455668) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdSetHealth.cpp)
+0x0043f220,Variable_Read,func,confirmed,vtable_Variable (0x004545E0) slot 2: binary deserializer (Data/MiBd.exe Variable.cpp)
+0x0043f260,Variable_Write,func,confirmed,vtable_Variable (0x004545E0) slot 3: binary serializer (Data/MiBd.exe Variable.cpp)
+0x0043f400,CmdDestruct_Execute,func,confirmed,vtable_CmdDestruct (0x004556B8) slot 1: executes script command (Data/MiBd.exe CmdDestruct.cpp)
+0x0043f420,CmdDestruct_Read,func,confirmed,vtable_CmdDestruct (0x004556B8) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdDestruct.cpp)
+0x0043f440,CmdDestruct_Write,func,confirmed,vtable_CmdDestruct (0x004556B8) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdDestruct.cpp)
+0x0043f7b0,Font_Read,func,confirmed,vtable_Font (0x004547C8) slot 2: binary deserializer (Data/MiBd.exe Font.cpp)
+0x0043f7f0,Font_Write,func,confirmed,vtable_Font (0x004547C8) slot 3: binary serializer (Data/MiBd.exe Font.cpp)
+0x0043f880,FuncOutOfAmmo_Evaluate,func,confirmed,vtable_FuncOutOfAmmo (0x004557A8) slot 1: evaluates script expression/function (Data/MiBd.exe FuncOutOfAmmo.cpp)
+0x0043f8b0,FuncOutOfAmmo_Read,func,confirmed,vtable_FuncOutOfAmmo (0x004557A8) slot 3: deserializes expression/function from FileBin (Data/MiBd.exe FuncOutOfAmmo.cpp)
+0x0043f8d0,FuncOutOfAmmo_Write,func,confirmed,vtable_FuncOutOfAmmo (0x004557A8) slot 4: serializes expression/function to FileBin (Data/MiBd.exe FuncOutOfAmmo.cpp)
+0x0043fb60,Sprite2D_Read,func,confirmed,vtable_Sprite2D (0x00454750) slot 2: binary deserializer (Data/MiBd.exe Sprite2D.cpp)
+0x0043fbb0,Sprite2D_Write,func,confirmed,vtable_Sprite2D (0x00454750) slot 3: binary serializer (Data/MiBd.exe Sprite2D.cpp)
+0x0043fc60,Named_Read,func,confirmed,vtable_Named (0x00454020) slot 2: binary deserializer (Data/MiBd.exe Named.cpp)
+0x0043fc90,Named_Write,func,confirmed,vtable_Named (0x00454020) slot 3: binary serializer (Data/MiBd.exe Named.cpp)
+0x0043fd90,CmdDead_Execute,func,confirmed,vtable_CmdDead (0x00455628) slot 1: executes script command (Data/MiBd.exe CmdDead.cpp)
+0x0043fdb0,CmdDead_Read,func,confirmed,vtable_CmdDead (0x00455628) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdDead.cpp)
+0x0043fdd0,CmdDead_Write,func,confirmed,vtable_CmdDead (0x00455628) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdDead.cpp)
 0x00440870,Scene_CreateRwScene,func,confirmed,Allocates RenderWare scene via RwCreateScene and initializes scene lights/clumps
 0x00440a40,RenderWare_RenderFrame,func,confirmed,"Per-frame 3D render: locks DirectDraw offscreen surface (DDLOCK_WAIT|SURFACEMEMORYPTR), RwSetUserRasterParameters(pitch,ptr), RwInvalidateCameraViewport, RwBeginCameraUpdate, RwRenderScene, TargetSprite_Render, RwEndCameraUpdate, unlocks surface"
-0x00442d80,Scene_FormatDebugName,func,high,"References format string ""Scene %u"" (0x0045CD34)"
+0x00442ad0,Scene_ZapVillains,func,confirmed,Triggers ZAPPED villain clear in Scene (MiBd.exe Scene.cpp: Zap Villians)
+0x00442d80,Scene_Read,func,confirmed,"vtable_Scene (0x00454A10) slot 2: binary deserializer reading ""Scene %u"" block (confirmed via Data/MiBd.exe Scene.cpp)"
+0x00442e30,Scene_Write,func,confirmed,vtable_Scene (0x00454A10) slot 3: binary serializer (Data/MiBd.exe Scene.cpp)
+0x00442fc0,CmdSetPoint_Execute,func,confirmed,vtable_CmdSetPoint (0x00455658) slot 1: executes script command (Data/MiBd.exe CmdSetPoint.cpp)
+0x004430b0,CmdSetPoint_Read,func,confirmed,vtable_CmdSetPoint (0x00455658) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdSetPoint.cpp)
+0x00443100,CmdSetPoint_Write,func,confirmed,vtable_CmdSetPoint (0x00455658) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdSetPoint.cpp)
+0x004431c0,CmdAmmo_Execute,func,confirmed,vtable_CmdAmmo (0x00455688) slot 1: executes script command (Data/MiBd.exe CmdAmmo.cpp)
+0x00443290,CmdAmmo_Read,func,confirmed,vtable_CmdAmmo (0x00455688) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdAmmo.cpp)
+0x004432d0,CmdAmmo_Write,func,confirmed,vtable_CmdAmmo (0x00455688) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdAmmo.cpp)
 0x00443310,RenderWare_LoadClumpStream,func,confirmed,Loads 3D .cem/.rwx clump via RwOpenStream -> RwReadStreamChunkType -> RwReadStreamChunk -> RwCloseStream (handles RT_STRING ID 20/23 errors)
+0x00443540,FuncInInventory_Evaluate,func,confirmed,vtable_FuncInInventory (0x00455778) slot 1: evaluates script expression/function (Data/MiBd.exe FuncInInventory.cpp)
+0x00443570,FuncInInventory_Read,func,confirmed,vtable_FuncInInventory (0x00455778) slot 3: deserializes expression/function from FileBin (Data/MiBd.exe FuncInInventory.cpp)
+0x00443690,FuncInInventory_Write,func,confirmed,vtable_FuncInInventory (0x00455778) slot 4: serializes expression/function to FileBin (Data/MiBd.exe FuncInInventory.cpp)
+0x00443760,CmdElse_Execute,func,confirmed,vtable_CmdElse (0x00455698) slot 1: executes script command (Data/MiBd.exe CmdElse.cpp)
+0x004438b0,CmdElse_Read,func,confirmed,vtable_CmdElse (0x00455698) slot 2: deserializes script command from FileBin (Data/MiBd.exe CmdElse.cpp)
+0x004438d0,CmdElse_Write,func,confirmed,vtable_CmdElse (0x00455698) slot 3: serializes script command to FileBin (Data/MiBd.exe CmdElse.cpp)
 0x004438ee,thunk_MSVFW32_MCIWndCreateA,thunk,confirmed,FF 25 [0x00466614] -> MSVFW32.dll!MCIWndCreateA
 0x004438f4,thunk_DSOUND_DirectSoundCreate,thunk,confirmed,FF 25 [0x00466484] -> DSOUND.dll!DirectSoundCreate
 0x004438fa,thunk_RWL21_RwCreateLight,thunk,confirmed,FF 25 [0x00466760] -> RWL21.DLL ord#40 (RwCreateLight)
@@ -178,6 +530,7 @@ address,name,kind,confidence,comment
 0x00443f90,CRT_exit,func,confirmed,MSVC 4.20 static CRT exit(); called from WinMainCRTStartup (0x004455DF) and FatalError
 0x004440d0,CRT_malloc,func,confirmed,MSVC 4.20 static CRT malloc() called by MIB_OperatorNew (0x00401480)
 0x00444180,CRT_free,func,confirmed,MSVC 4.20 static CRT free() called by MIB_OperatorDelete (0x00401570)
+0x004441f0,CRT_purecall,func,confirmed,MSVC 4.20 static CRT _purecall handler (R6025 pure virtual call; referenced by abstract Sound vtable 0x00454078 slots 4..8)
 0x00444330,CRT_splitpath,func,confirmed,MSVC 4.20 static CRT _splitpath(); called by InitPathsAndRegistry (0x004121C6) and CDROM_FindDiscDrive (0x00402C8A)
 0x00444710,CRT_sprintf,func,confirmed,"MSVC 4.20 static CRT sprintf(); used for registry key, texture path, screenshot, and error formatting"
 0x00444800,CRT_sscanf,func,confirmed,MSVC 4.20 static CRT sscanf(); used by MIB_Ini_Load to parse EFFECTSVOL/MUSICVOL
@@ -193,16 +546,104 @@ address,name,kind,confidence,comment
 0x004502a0,__crtMessageBoxA,func,confirmed,MSVC 4.20 CRT helper dynamically loading user32.dll via LoadLibraryA+GetProcAddress for runtime error dialogs
 0x00452190,CRT_stricmp,func,confirmed,"MSVC 4.20 static CRT _stricmp(); used for case-insensitive volume label ""MiB"" and ""MIBDEMO"" comparisons"
 0x00453080,thunk_KERNEL32_RtlUnwind,thunk,confirmed,FF 25 [0x00466600] -> KERNEL32.dll!RtlUnwind
-0x00454468,vtable_Ammo,vtable,high,33-slot vtable in .rdata; slot 2 = Ammo_FormatDebugName (0x0041FF50)
-0x004544f0,vtable_Player,vtable,high,59-slot vtable in .rdata; slot 2 = Player_FormatDebugName (0x0040FF50)
-0x00454778,vtable_Camera,vtable,confirmed,13-slot vtable in .rdata installed by Camera_ctor (0x00410D40)
-0x00454818,vtable_Level,vtable,high,15-slot vtable in .rdata for Level object
-0x00454980,vtable_Object,vtable,high,24-slot vtable in .rdata; slot 2 = Object_FormatDebugName (0x00426C10)
-0x00454a10,vtable_Scene,vtable,high,4-slot vtable in .rdata; slot 2 = Scene_FormatDebugName (0x00442D80)
-0x00455130,vtable_InputMgr,vtable,confirmed,12-slot vtable in .rdata installed by Input_Init (0x00414720)
-0x00455200,vtable_GameMgr,vtable,confirmed,4-slot vtable in .rdata installed for GameMgr in GameMain (0x0042EF5A)
-0x004552a8,vtable_Thread,vtable,confirmed,8-slot vtable in .rdata installed by Thread_Create (0x0041D803)
-0x004552e0,vtable_SoundMgr,vtable,confirmed,4-slot vtable in .rdata installed by SoundMgr_ctor (0x0041E4F0)
+0x00454010,vtable_CmdAbortIf,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdAbortIf.cpp)"
+0x00454020,vtable_Named,vtable,confirmed,4-slot vtable in .rdata: iBase subclass with string name (Data/MiBd.exe Named.cpp)
+0x00454030,vtable_iBase,vtable,confirmed,"4-slot root vtable in .rdata for iBase (dtor, HandleMessage, Read, Write; Data/MiBd.exe Base.cpp)"
+0x00454040,vtable_Command,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe Command.cpp)"
+0x00454050,vtable_SoundStreamJob,vtable,confirmed,10-slot vtable in .rdata: Active streaming sound playback job (Data/MiBd.exe SoundStreamJob.cpp)
+0x00454078,vtable_Sound,vtable,confirmed,9-slot vtable in .rdata: Abstract base sound class (slots 4..8 = CRT_purecall 0x004441F0) (Data/MiBd.exe Sound.cpp)
+0x004540b0,vtable_SoundStream,vtable,confirmed,10-slot vtable in .rdata: Streaming WAV sound (Sound subclass) (Data/MiBd.exe SoundStream.cpp)
+0x004540d8,vtable_String,vtable,confirmed,1-slot vtable in .rdata for String (char* buffer at +0xC; Data/MiBd.exe String.cpp)
+0x004540f0,vtable_MsgQueue,vtable,confirmed,4-slot vtable in .rdata: Numbered subclass (m_TypeId=0x25) for engine message queue (Data/MiBd.exe MsgQueue.cpp)
+0x00454100,vtable_Numbered,vtable,confirmed,4-slot vtable in .rdata: iBase subclass with integer ID (Data/MiBd.exe Numbered.cpp)
+0x00454130,vtable_CmdResistance,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdResistance.cpp)"
+0x00454150,vtable_Game,vtable,confirmed,4-slot vtable in .rdata: Top-level active game state (Data/MiBd.exe Game.cpp)
+0x00454160,vtable_Level,vtable,confirmed,4-slot vtable in .rdata: Compiled .mib level container; slot 2 = Level_Read (0x00432340) (Data/MiBd.exe Level.cpp)
+0x00454188,vtable_Shot,vtable,confirmed,4-slot vtable in .rdata: Camera shot / trigger room definition (Data/MiBd.exe Shot.cpp)
+0x004541e0,vtable_Brain,vtable,confirmed,4-slot vtable in .rdata: AI state machine container (Data/MiBd.exe Brain.cpp)
+0x00454200,vtable_FuncDistance,vtable,confirmed,"5-slot script expression vtable in .rdata (dtor, Evaluate, SetValue, Read, Write; Data/MiBd.exe FuncDistance.cpp)"
+0x00454224,vtable_StrRes,vtable,confirmed,1-slot vtable in .rdata for StrRes localized string resource wrapper used by LoadResString (Data/MiBd.exe StrRes.cpp)
+0x00454240,vtable_Palette,vtable,confirmed,4-slot vtable in .rdata: 256-color palette object (Data/MiBd.exe Palette.cpp)
+0x00454250,vtable_Timer,vtable,confirmed,4-slot vtable in .rdata: Numbered subclass wrapping WinMM periodic timer (Data/MiBd.exe Timer.cpp)
+0x00454270,vtable_CmdAnimate,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdAnimate.cpp)"
+0x00454280,vtable_Frame2D,vtable,confirmed,4-slot vtable in .rdata: Single 2D animation frame (Data/MiBd.exe Frame2D.cpp)
+0x00454290,vtable_Script,vtable,confirmed,5-slot vtable in .rdata: Compiled script command list (Data/MiBd.exe Script.cpp)
+0x004542b8,vtable_Weapon,vtable,confirmed,24-slot vtable in .rdata: Equippable weapon (Object subclass) (Data/MiBd.exe Weapon.cpp)
+0x00454318,vtable_Health,vtable,confirmed,24-slot vtable in .rdata: Health pickup (Object subclass) (Data/MiBd.exe Health.cpp)
+0x00454378,vtable_Element,vtable,confirmed,4-slot vtable in .rdata: Scene element / interactive hotspot (Data/MiBd.exe Element.cpp)
+0x00454388,vtable_Platform,vtable,confirmed,55-slot vtable in .rdata: Moving 3D platform (Creature subclass) (Data/MiBd.exe Platform.cpp)
+0x00454468,vtable_Ammo,vtable,confirmed,24-slot vtable in .rdata (Object subclass); slot 2 = Ammo_Read (0x0041FF50) (confirmed via Data/MiBd.exe Ammo.cpp)
+0x004544c8,vtable_SoundStatic,vtable,confirmed,9-slot vtable in .rdata: Static in-memory DirectSound buffer (Sound subclass) (Data/MiBd.exe SoundStatic.cpp)
+0x004544f0,vtable_Player,vtable,confirmed,59-slot vtable in .rdata (Actor subclass); slot 2 = Player_Read (0x0040FF50) (confirmed via Data/MiBd.exe Player.cpp)
+0x004545e0,vtable_Variable,vtable,confirmed,4-slot vtable in .rdata: Script variable (Data/MiBd.exe Variable.cpp)
+0x004545f0,vtable_Item,vtable,confirmed,24-slot vtable in .rdata: Inventory item (Object subclass) (Data/MiBd.exe Item.cpp)
+0x00454650,vtable_Actor,vtable,confirmed,58-slot vtable in .rdata: Armed actor with inventory/weapons (Creature subclass) (Data/MiBd.exe Actor.cpp)
+0x00454738,vtable_SceneTransform,vtable,confirmed,4-slot vtable in .rdata: 3D scene transform entry (Data/MiBd.exe SceneTransform.cpp)
+0x00454750,vtable_Sprite2D,vtable,confirmed,4-slot vtable in .rdata: 2D sprite overlay (Data/MiBd.exe Sprite2D.cpp)
+0x00454760,vtable_ScrptObj,vtable,confirmed,5-slot vtable in .rdata: Object-bound script runner (Script subclass) (Data/MiBd.exe ScrptObj.cpp)
+0x00454778,vtable_Camera,vtable,confirmed,4-slot vtable in .rdata installed by Camera_ctor (0x00410D40); slot 2 = Camera_Read (0x00411300) (confirmed via Data/MiBd.exe Camera.cpp)
+0x00454788,vtable_Model,vtable,confirmed,4-slot vtable in .rdata: 3D .cem model wrapper (Data/MiBd.exe Model.cpp)
+0x00454798,vtable_Anim2D,vtable,confirmed,4-slot vtable in .rdata: 2D frame animation sequence (Data/MiBd.exe Anim2D.cpp)
+0x004547b0,vtable_Cel2D,vtable,confirmed,4-slot vtable in .rdata: 2D cel bitmap (Data/MiBd.exe Cel2D.cpp)
+0x004547c8,vtable_Font,vtable,confirmed,4-slot vtable in .rdata: Bitmap font object (Data/MiBd.exe Font.cpp)
+0x004547d8,vtable_LightCon,vtable,confirmed,5-slot vtable in .rdata: Conical spotlight (Light subclass) (Data/MiBd.exe LightCon.cpp)
+0x004547f0,vtable_PlayerMovie,vtable,confirmed,4-slot vtable in .rdata: Per-agent intro/outro AVI mapping (Data/MiBd.exe PlayerMovie.cpp)
+0x00454800,vtable_LightDir,vtable,confirmed,5-slot vtable in .rdata: Directional 3D light (Light subclass) (Data/MiBd.exe LightDir.cpp)
+0x00454818,vtable_SoundStaticJob,vtable,confirmed,10-slot vtable in .rdata for static DirectSound playback job; slot 2 = SoundStaticJob_Read (0x00433060) (corrected from vtable_Level via Data/MiBd.exe SoundStaticJob.cpp; true vtable_Level is 0x00454160)
+0x00454840,vtable_Movie,vtable,confirmed,4-slot vtable in .rdata: AVI movie descriptor (Data/MiBd.exe Movie.cpp)
+0x00454850,vtable_Raster,vtable,confirmed,1-slot vtable in .rdata for Raster 2D image base class inherited by Sprite2D/Cel2D/Font (Data/MiBd.exe Raster.cpp)
+0x00454858,vtable_Light,vtable,confirmed,5-slot vtable in .rdata: Base 3D RenderWare light (Data/MiBd.exe Light.cpp)
+0x00454870,vtable_Control,vtable,confirmed,4-slot vtable in .rdata: UI menu control (Data/MiBd.exe Control.cpp)
+0x00454880,vtable_Object2D,vtable,confirmed,4-slot vtable in .rdata: 2D backdrop/foredrop overlay object (Data/MiBd.exe Object2D.cpp)
+0x004548a0,vtable_Creature,vtable,confirmed,55-slot vtable in .rdata: Animated creature/NPC (Object subclass) (Data/MiBd.exe Creature.cpp)
+0x00454980,vtable_Object,vtable,confirmed,24-slot vtable in .rdata for base Object class; slot 2 = Object_Read (0x00426C10) (confirmed via Data/MiBd.exe Object.cpp)
+0x004549e8,vtable_TextBox,vtable,confirmed,4-slot vtable in .rdata: UI text box / clickable label (Data/MiBd.exe TextBox.cpp)
+0x004549f8,vtable_Trigger,vtable,confirmed,4-slot vtable in .rdata: Spatial / script trigger region (Data/MiBd.exe Trigger.cpp)
+0x00454a10,vtable_Scene,vtable,confirmed,"4-slot vtable in .rdata; slot 2 = Scene_Read (0x00442D80), slot 3 = Scene_Write (0x00442E30) (confirmed via Data/MiBd.exe Scene.cpp)"
+0x00455058,vtable_FuncRandom,vtable,confirmed,"5-slot script expression vtable in .rdata (dtor, Evaluate, SetValue, Read, Write; Data/MiBd.exe FuncRandom.cpp)"
+0x00455080,vtable_CmdMoveTo,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdMoveTo.cpp)"
+0x004550f0,vtable_FileBin,vtable,confirmed,1-slot vtable in .rdata for FileBin binary asset stream (Data/MiBd.exe FileBin.cpp)
+0x00455118,vtable_File,vtable,confirmed,1-slot vtable in .rdata for File Win32 file handle wrapper (Data/MiBd.exe File.cpp)
+0x00455130,vtable_InputMgr,vtable,confirmed,4-slot vtable in .rdata installed by Input_Init (0x00414720) (confirmed via Data/MiBd.exe InputMgr.cpp)
+0x00455140,vtable_Anim,vtable,confirmed,4-slot vtable in .rdata: 3D .cea animation track (Data/MiBd.exe Anim.cpp)
+0x00455150,vtable_CmdSet,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdSet.cpp)"
+0x00455180,vtable_CmdAttribute,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdAttribute.cpp)"
+0x004551e0,vtable_CmdPrint,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdPrint.cpp)"
+0x00455200,vtable_GameMgr,vtable,confirmed,"4-slot vtable in .rdata installed for GameMgr in GameMain (0x0042EF5A); slot 1 = GameMgr_HandleMessage, slot 2 = GameMgr_LoadMibBin (Data/MiBd.exe GameMgr.cpp)"
+0x00455260,vtable_CmdIf,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdIf.cpp)"
+0x00455280,vtable_CmdAction,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdAction.cpp)"
+0x004552a8,vtable_Thread,vtable,confirmed,4-slot vtable in .rdata (Named subclass) installed by Thread_Create (0x0041D803) (confirmed via Data/MiBd.exe Thread.cpp)
+0x004552b8,vtable_CmdMessage,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdMessage.cpp)"
+0x004552e0,vtable_SoundMgr,vtable,confirmed,4-slot vtable in .rdata installed by SoundMgr_ctor (0x0041E4F0) (confirmed via Data/MiBd.exe SoundMgr.cpp)
+0x00455358,vtable_CmdSelect,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdSelect.cpp)"
+0x00455498,vtable_FuncActionOf,vtable,confirmed,"5-slot script expression vtable in .rdata (dtor, Evaluate, SetValue, Read, Write; Data/MiBd.exe FuncActionOf.cpp)"
+0x004554c0,vtable_CmdTurnTo,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdTurnTo.cpp)"
+0x00455578,vtable_CmdIdle,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdIdle.cpp)"
+0x00455588,vtable_CmdDebugValue,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdDebugValue.cpp)"
+0x004555a8,vtable_CmdWait,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdWait.cpp)"
+0x004555d8,vtable_CmdVisible,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdVisible.cpp)"
+0x004555f8,vtable_CmdSetYaw,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdSetYaw.cpp)"
+0x00455618,vtable_CmdExecute,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdExecute.cpp)"
+0x00455628,vtable_CmdDead,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdDead.cpp)"
+0x00455638,vtable_CmdEndSelectBlock,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdEndSelectBlock.cpp)"
+0x00455648,vtable_CmdEndIfBlock,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdEndIfBlock.cpp)"
+0x00455658,vtable_CmdSetPoint,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdSetPoint.cpp)"
+0x00455668,vtable_CmdSetHealth,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdSetHealth.cpp)"
+0x00455678,vtable_CmdHold,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdHold.cpp)"
+0x00455688,vtable_CmdAmmo,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdAmmo.cpp)"
+0x00455698,vtable_CmdElse,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdElse.cpp)"
+0x004556a8,vtable_CmdPrintValue,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdPrintValue.cpp)"
+0x004556b8,vtable_CmdDestruct,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdDestruct.cpp)"
+0x004556c8,vtable_CmdPlaySound,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdPlaySound.cpp)"
+0x004556d8,vtable_CmdPrintText,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdPrintText.cpp)"
+0x004556e8,vtable_CmdDebugText,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdDebugText.cpp)"
+0x004556f8,vtable_CmdSetPosition,vtable,confirmed,"4-slot script command vtable in .rdata (dtor, Execute, Read, Write; Data/MiBd.exe CmdSetPosition.cpp)"
+0x00455718,vtable_FuncFacing,vtable,confirmed,"5-slot script expression vtable in .rdata (dtor, Evaluate, SetValue, Read, Write; Data/MiBd.exe FuncFacing.cpp)"
+0x00455760,vtable_Expression,vtable,confirmed,"5-slot script expression vtable in .rdata (dtor, Evaluate, SetValue, Read, Write; Data/MiBd.exe Expression.cpp)"
+0x00455778,vtable_FuncInInventory,vtable,confirmed,"5-slot script expression vtable in .rdata (dtor, Evaluate, SetValue, Read, Write; Data/MiBd.exe FuncInInventory.cpp)"
+0x00455790,vtable_FuncHealth,vtable,confirmed,"5-slot script expression vtable in .rdata (dtor, Evaluate, SetValue, Read, Write; Data/MiBd.exe FuncHealth.cpp)"
+0x004557a8,vtable_FuncOutOfAmmo,vtable,confirmed,"5-slot script expression vtable in .rdata (dtor, Evaluate, SetValue, Read, Write; Data/MiBd.exe FuncOutOfAmmo.cpp)"
+0x004557c0,vtable_FuncIsHolding,vtable,confirmed,"5-slot script expression vtable in .rdata (dtor, Evaluate, SetValue, Read, Write; Data/MiBd.exe FuncIsHolding.cpp)"
 0x0045b6e8,g_hWnd,data,confirmed,Main application HWND created by GameMgr_Init (0x00418942) and passed to DirectDraw/DirectSound/MCIWnd
 0x0045b888,g_ErrorMsgBoxFn,data,confirmed,"Function pointer to DisplayErrorMessageBox (0x00408350), invoked by FatalError, LoadResString, and CDROM_EnsurePresent"
 0x0045b954,g_ScreenWidth,data,confirmed,Render/framebuffer width (640) passed to RwCreateUserRaster (0x0041DCE2) and Camera_CreateRwCamera

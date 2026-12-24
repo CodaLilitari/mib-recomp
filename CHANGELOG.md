@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.3.0] - 2026-12-24
+
+### Added
+
+- **Windows 32-bit `native32` host & MinGW `win32hle` CMake target** (`src/runtime/mib_win32_native.c`, `build.cmd`, `CMakeLists.txt`):
+  - Built `31/31` targets cleanly (`17s`, `0` warnings at `/W3`) on Windows 11 with MSVC 19.51 (`Hostx64\x86\cl.exe`, static CRT, `/BASE:0x60000000 /DYNAMICBASE:NO /NXCOMPAT /LARGEADDRESSAWARE /STACK:0x40000`, 16 MB worker thread) via `build.cmd`.
+  - Live-booted on Windows 11 (`--headless --skip-movies --max-sec 8 --lang en`): `BOOT_RC=0`, `0` unresolved across `373` IAT slots (`RWL21.DLL` `4,770` + `RWDL8D21.DLL` `26,157` in-memory `.reloc` fixups), `82` flips (`85` presents), `25,253,500` indirect calls, and **`307,200 / 307,200` pixel parity (`0` diffs)** against Linux `win32hle` `docs/screenshots/01-main-menu.png`.
+  - Supports automatic 3-module lifted RenderWare or `--native-rw` / `--exe-only`, built-in windowed/headless 8-bit `softdd` (`CreateDIBSection` + `StretchDIBits`) or `--native-ddraw`, private temporary `reg32` (`SETUP=4`/`3`), `--lang <auto|en|it|de|fr|ru>`, `--demo`, `--publisher`, `Program DLLs/` + `Shared DLLs/`, and case-insensitive path fallback.
+  - Added `WIN32 AND MINGW` 64-bit `win32hle` target to `CMakeLists.txt` (`25/25` lifted C compilation verified with `x86_64-w64-mingw32-gcc`).
+- **Stage 3 full 8-level verification, Save/Load round-trip & automated smoke suite** (`src/runtime/mib_host.c`, `tools/smoke_levels.py`):
+  - Verified all 8 retail levels (`NewYork`, `HQ`, `Arctic`, `Amazon`, `Gallery`, `Frales`, `UnderGnd`, `Temple`), all playable agents (`AgentJ`/`AgentJNY`, `AgentK`, `AgentL` + secret dev `AgentX`), combat/weapon cycling (`2..8`, `HOME`, `ALT`), `CAPS LOCK` inventory, Options/Help, `CREDITS.AVI` FFmpeg playback, and isolated `--save-dir` `SAVES/Save0000.MiB` (`482,345` B) save/load round-trip across process restart.
+  - Added stdlib-only `tools/smoke_levels.py` automated regression suite (**`7/7` PASS** in `87.93s`) and `--script` timed input/snapshot automation in `mib_host.c`.
+- **Multi-edition & UK/EU English support** (`data/known-builds.json`, `tools/fingerprint_build.py`, `tools/catalog.py`, `run_lift.py`, `docs/editions.md`):
+  - Fingerprinted and registered **`retail-en-1.00`** (UK/EU English Gremlin `1997-10-28`, SKU `MIW1P2A0AAA2`, `MIB.exe`, SHA-256 `165b799b...117aa7`, `4,868` EXE / `8,941` combined dispatch entries, `393/419` exhaustive Unicorn leaf matches with `0` unexpected diffs) and verified live English Main Menu + `HQ.MiB` (`SHOOTING GALLERY`) boot on Linux.
+  - Added `tools/fingerprint_build.py` (`--show-strings`, `--json`, `--emit-known-build`), `MIBDEMO.EXE` + `Shared DLLs/` auto-discovery across pipeline and hosts, `--lang <auto|en|it|de|fr|ru>` `RT_STRING` LCID lookup (`--dump-strings`), `--publisher`, and `--demo` mode.
+  - Authored [docs/editions.md](docs/editions.md) documenting both verified builds, the Oct 28/29/30 executable lineage & VA shift map, all 5 embedded `RT_STRING` LCIDs, `--lang` vs disc asset localization, and build contribution workflow.
+- **Stage 5 Linux display comfort & SDL2 GameController** (`src/runtime/mib_host.c`):
+  - Added `--scale <1..4>`, `--integer-scale`, `--scale-mode <sharp|smooth|crt|nearest|integer>`, `--aspect <4:3|stretch>`, `--bars <black|blur>`, and live `Alt+Enter`/`F11` fullscreen toggle preserved during AVI cutscenes.
+  - Added live `WINMM` `joyGetNumDevs`/`joyGetDevCapsA`/`joyGetPos`/`joyGetPosEx` + edge-tracked SDL2 GameController keyboard action bridge (`--gamepad`/`--no-gamepad`, verified via `--test-gamepad` PASS).
+- **Clean-room disc forensics & `671`-symbol recovery** (`docs/dev-leftovers.md`, `symbols/mib-it-1.00.csv`, `symbols/mib-en-1.00.csv`):
+  - Authored [docs/dev-leftovers.md](docs/dev-leftovers.md) auditing `AgentX`, `733` plain-text scripts vs `32` compiled `v1.00.37` binaries, leftover retail `Data/MiBd.exe` & `Data/MiB.exe` (proving the single 5-instruction `RwSetTextureFrame` patch), `.RWX`/`.RWV`/`.RWH` 3D sources, `Audio/BBBBBB.wav` (`+3.44 dB` peak-normalized `28310100.wav` duplicate), `RWDL6DHW.DLL`'s CodeView NB09 overlay, and UK/EU English vs Italian cross-edition comparison.
+  - Expanded [symbols/mib-it-1.00.csv](symbols/mib-it-1.00.csv) from `230` → **`671`** verified symbols (`+441`; `454` `func`, `98` `vtable`, `90` `thunk`, `29` `data`) via `Data/MiBd.exe` cross-matching and created matching `671`-symbol [symbols/mib-en-1.00.csv](symbols/mib-en-1.00.csv) (including all `28` MSVC linker-reordered `.rdata` vtables).
+- **Curated 10-screenshot gallery** (`docs/screenshots/`): added 6 lossless 640×480 own-build captures (`05-mib-hq-agentk.png` through `10-mib-hq-en.png`, including UK/EU English Main Menu and MIB HQ Shooting Gallery).
+
+### Changed
+
+- Promoted `README.md` with a curated 6-image gameplay gallery (linking all 10 PNGs), dual-edition status, and Linux + Windows Quickstarts; marked Stages 1–5 complete in `ROADMAP.md`; documented every verified CLI flag, Stage 3/4/5 bring-up receipt, and 16-bit/hi-res RenderWare architectural evaluation in `docs/building.md` and `docs/bringup.md`.
+- Expanded `tests/test_repo.py` and `.github/workflows/ci.yml` to validate both `retail-it-1.00` & `retail-en-1.00`, both `671`-symbol CSV maps, `src/runtime/mib_win32_native.c`, `build.cmd`, `tools/fingerprint_build.py`, `tools/smoke_levels.py`, all 10 `640×480` PNGs in `docs/screenshots/`, all `docs/*.md` links/anchors, and `py_compile` across every Python script.
+
 ## [0.2.0] - 2026-12-24
 
 ### Added
