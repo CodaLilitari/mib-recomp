@@ -1,0 +1,70 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Men in Black: The Game",
+  "wikidata": "Q3854596",
+  "system": "PC (Windows)",
+  "type": "recomp",
+  "original": [
+    {
+      "region": "UK",
+      "revision": "English 1.00",
+      "serial": "MIW1P2A0AAA2",
+      "sha1": "30174ffcb5bd4679112d723b33014e9c881741c0",
+      "files": [
+        {
+          "name": "RWL21.DLL"
+        },
+        {
+          "name": "RWDL8D21.DLL"
+        }
+      ]
+    },
+    {
+      "region": "Italy",
+      "revision": "Italian 1.00",
+      "serial": "MIW1P2F0AAA2",
+      "sha1": "7f41a5b436b8a4882e993015fe14d7c0717c1787",
+      "files": [
+        {
+          "name": "RWL21.DLL"
+        },
+        {
+          "name": "RWDL8D21.DLL"
+        }
+      ]
+    }
+  ],
+  "project": "mib-recomp",
+  "status": "playable",
+  "targets": [
+    "Linux",
+    "Windows"
+  ],
+  "toolchain": "pcrecomp",
+  "approach": "PCRecomp translates the Windows executable and two RenderWare 2.1 libraries to C. The Linux build uses win32hle and the Windows build uses native32.",
+  "maintainers": [
+    {
+      "name": "Andrei Kiralv",
+      "link": "https://github.com/CodaLilitari"
+    }
+  ],
+  "links": [
+    {
+      "label": "Build guide",
+      "url": "https://github.com/CodaLilitari/mib-recomp/blob/main/docs/building.md"
+    },
+    {
+      "label": "Supported editions",
+      "url": "https://github.com/CodaLilitari/mib-recomp/blob/main/docs/editions.md"
+    },
+    {
+      "label": "Test results",
+      "url": "https://github.com/CodaLilitari/mib-recomp/blob/main/docs/bringup.md"
+    },
+    {
+      "label": "Roadmap",
+      "url": "https://github.com/CodaLilitari/mib-recomp/blob/main/ROADMAP.md"
+    }
+  ],
+  "notes": "Use your own UK English or Italian retail CD. Each SHA-1 identifies the matching game executable. The Linux build covers all eight levels, combat, saving and loading. The 32-bit Windows build boots, with a full interactive playthrough still to verify."
+}

@@ -111,6 +111,7 @@ This repository contains **no retail game files and no lifted C** (lifted C is a
 
 - **Andrei Kiralv**: project lead
 - **Vespera** (Antigravity, Google DeepMind): disc and binary forensics, RenderWare 2.1 analysis, `671`-symbol recovery, multi-module lift pipeline, native Linux `win32hle` host (AVI, audio, scaling, SDL2 gamepad), Windows 32-bit `native32` host, multi-edition tooling, verification checks, and documentation
+- **Coda** (Codex, OpenAI) added the [recomp.board manifest](.recomp.json).
 - **sp00nz** and the contributors to [pcrecomp](https://github.com/sp00nznet/pcrecomp): the static recompilation toolchain, `win32hle`, and `native32` runtimes. `run_lift.py` and `tools/catalog.py` are adapted from sp00nz's [Hellbender](https://github.com/sp00nznet/hellbender) project under [LICENSE-MIT](LICENSE-MIT).
 
 ## License
