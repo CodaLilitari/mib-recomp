@@ -94,6 +94,10 @@ python3 run_lift.py --game-dir ./game                          # -> src/recomp/g
 python3 tools/check_lift.py --game-dir ./game --check-baseline # 25/25 flat32 + 25/25 based64 + Unicorn difftest
 ```
 
+Run the catalog, lift and checker in order after upgrading or switching editions. The first scan rebuilds legacy caches. Each module receipt binds the source digest, load address, toolkit revision, scanner files and seed mode to both cached products. The lift verifies those receipts, records generated file hashes and writes `mib_build.h`. Both hosts check the installed executable and active lifted DLLs before running. Rebuild the host after changing the lift. Use separate external build trees when retaining multiple editions.
+
+The checker requires one complete result per requested address, the requested vector count and a consistent child exit status. Known differences are scoped by executable and module. The English address table maps the 23 recorded EXE exceptions to their [Italian counterparts](editions.md). A known difference still counts as a difference. A previously reported 419-function run omitted three results and fails the current completeness rule.
+
 *(Omit `--check-baseline` when verifying `retail-en-1.00` or another regional build, because `data/baseline.json` pins exact function/line counts for `retail-it-1.00`.)*
 
 ### Pipeline CLI flags
@@ -235,7 +239,7 @@ If `Movies/` remains on your extracted disc rather than inside `./game`:
 | `--auto-play` | Run built-in Main Menu → New Game → Level 1 walk sequence |
 | `--script <file>` | Run timed input/snapshot script (`move`, `click`, `keydown`, `keyup`, `tap`, `type`, `snap`, `quit`) |
 | `--capture-dir <dir>` | Save rendered 640×480 frames as P6 PPMs |
-| `--max-sec <N>` | Clean watchdog exit after `N` seconds |
+| `--max-sec <N>` | Stop after the given seconds. A script timeout exits with status 124. Timed observations without a script exit normally. |
 | `--dump-strings` | Print localized `RT_STRING` entries for `--lang` and exit |
 | `--test-gamepad` | Run headless `WINMM` joystick & keyboard bridge self-test and exit |
 | `--trace` | Enable verbose `win32hle` Win32 API trace |
@@ -281,11 +285,13 @@ build-win32\mib-recomp.exe --game-dir game --cd-dir D:\ --lang en
 
 ## Step 4: Automated multi-level regression suite (`tools/smoke_levels.py`)
 
-Run the stdlib-only 7-check regression suite on Linux (verifies `--test-gamepad`, `--lang en` vs `--lang it`, all 8 levels + agents `J`/`K`/`L`, combat/inventory/Options/Help, isolated `--save-dir` `Save0000.MiB` save/load round-trip, `--demo` missing-Movies boot, and FFmpeg `CREDITS.AVI` playback):
+Run the stdlib-only 7-check regression suite on Linux (verifies `--test-gamepad`, `--lang en` vs `--lang it`, scripted warps through eight levels and observed K, L, X and J switches, combat/inventory/Options/Help, isolated `--save-dir` `Save0000.MiB` save/load round-trip, `--demo` missing-Movies boot, and FFmpeg `CREDITS.AVI` playback):
 
 ```sh
 python3 tools/smoke_levels.py --game-dir ./game --cd-dir /path/to/mib-disc
 ```
+
+The harness checks for normal script completion. Each tested switch needs a configuration read and a change in the captured frame. The suite makes no independent JNY claim. The demo-mode check requires the retail host to open New York. When testing movies, each open must have its own close with decoded frames, including credits. Relative capture paths use the launch directory.
 
 Honors `$MIB_GAME_DIR` and `$MIB_CD_DIR`, and sets `SDL_VIDEODRIVER=dummy` + `SDL_AUDIODRIVER=dummy` automatically.
 

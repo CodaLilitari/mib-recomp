@@ -121,6 +121,8 @@ python3 tools/check_lift.py --game-dir /path/to/your-mib --arch both
 
 ### Playable Demo (`MIBDEMO.EXE`) & `--demo` Mode
 
+**The October demo is a distinct build.** The [Apaja catalogue](https://apajalista.net/id?id=34904) lists an alternate magazine installer with an internal `MIB.EXE` of 419,840 bytes. Its SHA-256 is `00d7920ec65a7fc29cdf6878f26d7895696976bfa4211b2ef6d4f7b7565df0da`. Static inspection gives version 1.0.0.26, a PE timestamp of 1997-10-07 04:58:02 UTC, entry point `0x00443C60` and 83 RenderWare ordinal imports. Both companion DLLs used here match retail by SHA-256. The installer and demo were not executed. This build stays outside the verified retail list. Passing `--demo` to a retail lift tests the retail mode only. See [OpenMIB](https://github.com/CodaLilitari/OpenMIB) for the data comparison.
+
 Inside `InitPathsAndRegistry` (`0x0041220F` in both verified builds), the game splits `GetModuleFileNameA(NULL)` via `_splitpath`:
 
 - When the executable basename equals **`MIBDEMO`** (case-insensitive), the engine switches its registry app name from `"Men in Black"` to **`"Men in Black Demo"`** and sets **`g_Flags |= 0x1000`**, bypassing `CDROM_EnsurePresent` automatically.

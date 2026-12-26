@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Bound catalogs, generated output and host startup to the selected binaries. Rebuilding after an edition change now invalidates stale inputs.
+- Checked differential reports for duplicate, missing and malformed results and child failures. Scoped recorded exceptions to the verified editions.
+- Added observed Agent X and J switches, stricter demo and credits checks, and explicit failure for unfinished scripts. Staggered save-dialog inputs after a missed click under load.
+- Fixed case-sensitive Windows file discovery, interactive native DirectDraw cursor forwarding and relative Linux capture paths. Capture I/O failures now stop the run.
+- Verified both editions with Linux scripted routes, Windows headless menu captures and deliberate cross-edition startup failures. Physical pointer behavior and a full campaign remain unverified.
+
 ## [0.3.0] - 2026-12-24
 
 ### Added

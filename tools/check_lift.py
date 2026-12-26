@@ -18,10 +18,12 @@ import glob
 import json
 import os
 import random
+import re
 import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PCR = os.path.abspath(os.environ.get('PCRECOMP', os.path.join(ROOT, '..', 'pcrecomp')))
@@ -31,7 +33,8 @@ REBASED = os.path.join(WORK, 'rebased')
 DATA = os.path.join(ROOT, 'data')
 
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-from catalog import find_module_file, select_modules  # noqa: E402
+from catalog import (catalog_tools, find_module_file, generated_hashes,  # noqa: E402
+                     select_modules, sha256_file, verified_catalog)
 
 COMMON_FLAGS = [
     '-O0',
@@ -75,7 +78,7 @@ def compile_all(selected, mode, cc='gcc'):
             return subprocess.run([cc, *flags, '-c', path, '-o', obj],
                                   capture_output=True, text=True)
 
-        with ThreadPoolExecutor(os.cpu_count() or 4) as pool:
+        with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
             results = list(pool.map(one, files))
 
     bad = [(f, r.stderr) for f, r in zip(files, results) if r.returncode]
@@ -85,16 +88,70 @@ def compile_all(selected, mode, cc='gcc'):
     return len(files) - len(bad), len(files), not bad
 
 
-def load_known_diffs():
-    base_path = os.path.join(DATA, 'baseline.json')
-    if not os.path.exists(base_path):
+def verify_inputs(selected, game_dir, exe):
+    try:
+        summary = json.loads(Path(WORK, 'lift_summary.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        sys.exit('missing or invalid lift summary: rerun run_lift.py')
+    tools = catalog_tools()
+    for mod in selected:
+        mid = mod['id']
+        src = find_module_file(game_dir, mod['file'], exe_override=exe)
+        if not src:
+            sys.exit('missing input %s' % mod['file'])
+        digest = sha256_file(src)
+        receipt = verified_catalog(mod, digest, tools)
+        if not receipt or receipt != summary.get('catalogs', {}).get(mid):
+            sys.exit('missing or stale %s: rerun tools/catalog.py and run_lift.py' % mid)
+        if mid == 'mib' and digest != summary.get('exe_sha256'):
+            sys.exit('wrong executable for this lift')
+    if (summary.get('lift_errors') != 0 or not Path(GEN, 'mib_build.h').is_file()
+            or generated_hashes(GEN) != summary.get('generated_sha256')):
+        sys.exit('incomplete or changed generated code: rerun run_lift.py')
+    return summary
+
+
+def load_known_diffs(mod, summary):
+    """Apply only the verified edition and module's exceptions."""
+    base = json.loads(Path(DATA, 'baseline.json').read_text(encoding='utf-8'))
+    builds = json.loads(Path(DATA, 'known-builds.json').read_text(encoding='utf-8'))
+    build = builds.get(summary['exe_sha256'], {}).get('name')
+    mid = mod['id']
+    digest = summary['catalogs'][mid]['inputs']['sha256']
+    raw = base['known_difftest_diffs']
+    if build not in (base['build'], 'retail-en-1.00'):
         return {}
-    base = json.load(open(base_path, encoding='utf-8'))
-    raw = base.get('known_difftest_diffs', {})
-    return {int(k, 16): v for k, v in raw.items()}
+    if build == 'retail-en-1.00' and mid == 'mib':
+        return {int(en, 16): raw[it] for en, it in base['english_mib_difftest_map'].items()}
+    if digest != base['modules'][mid]['source_sha256']:
+        return {}
+    return {int(k, 16): v for k, v in raw.items() if int(k, 16) >> 20 == mod['base'] >> 20}
 
 
-def compare_module_leaves(mod, pe_path, count, seed, cases):
+def parse_results(run, picked, cases):
+    """The pinned difftest exits 1 for differences and silently omits missing bodies."""
+    seen, same, differ = set(), [], []
+    valid = bool(picked) and cases > 0
+    for line in run.stdout.splitlines():
+        if not line.startswith(('ok ', 'DIFF')):
+            continue
+        match = re.fullmatch(r'(ok|DIFF)\s+sub_([0-9a-fA-F]{8})\s+(\d+)/(\d+) cases match', line)
+        if not match:
+            valid = False
+            continue
+        outcome, address, n, total = match.groups()
+        va = int(address, 16)
+        if (va in seen or int(total) != cases or int(n) > cases
+                or (outcome == 'ok') != (int(n) == cases)):
+            valid = False
+        seen.add(va)
+        (same if outcome == 'ok' else differ).append(line)
+    valid = (valid and len(seen) == len(picked) and seen == set(picked)
+             and run.returncode == int(bool(differ)))
+    return same, differ, len(set(picked) - seen), valid
+
+
+def compare_module_leaves(mod, pe_path, count, seed, cases, summary):
     mid = mod['id']
     cat_path = os.path.join(WORK, mid + '.functions.json')
     if not os.path.exists(cat_path):
@@ -123,10 +180,8 @@ def compare_module_leaves(mod, pe_path, count, seed, cases):
         *('%08X' % a for a in picked),
     ]
     run = subprocess.run(cmd, capture_output=True, text=True)
-    lines = run.stdout.splitlines()
-    same = [x for x in lines if x.startswith('ok ')]
-    differ = [x for x in lines if x.startswith('DIFF')]
-    known_map = load_known_diffs()
+    same, differ, unreported, complete = parse_results(run, picked, cases)
+    known_map = load_known_diffs(mod, summary)
     known_diffs = []
     unexpected_diffs = []
     for x in differ:
@@ -138,7 +193,6 @@ def compare_module_leaves(mod, pe_path, count, seed, cases):
         else:
             unexpected_diffs.append(x)
             print('  [%s] %s  [UNEXPECTED]' % (mid, x))
-    unreported = len(picked) - len(same) - len(differ)
     print(
         '[difftest:%s] %d leaf functions picked (%d eligible, seed=%d, cases=%d): '
         '%d match, %d known differ, %d unexpected differ, %d not reported'
@@ -154,7 +208,9 @@ def compare_module_leaves(mod, pe_path, count, seed, cases):
             unreported,
         )
     )
-    if not same or unexpected_diffs:
+    if not complete:
+        print('[difftest:%s] invalid or incomplete child report (exit %d)' % (mid, run.returncode))
+    if not same or unexpected_diffs or not complete:
         tail = (run.stdout[-800:] + '\n' + run.stderr[-800:]).strip()
         if tail:
             print(tail)
@@ -171,14 +227,15 @@ def compare_module_leaves(mod, pe_path, count, seed, cases):
         'not_reported': unreported,
         'diff_lines': differ,
         'returncode': run.returncode,
+        'complete': complete,
     }
 
 
 def check_baseline(selected):
     base_path = os.path.join(DATA, 'baseline.json')
     if not os.path.exists(base_path):
-        print('[baseline] data/baseline.json not present yet; skipping')
-        return True
+        print('[baseline] missing data/baseline.json')
+        return False
     base = json.load(open(base_path, encoding='utf-8'))
     mods_base = base.get('modules', {})
     moved = []
@@ -192,6 +249,7 @@ def check_baseline(selected):
         st = json.load(open(stats_path, encoding='utf-8'))
         funcs = json.load(open(cat_path, encoding='utf-8'))['functions']
         actual = {
+            'source_sha256': st['source_sha256'],
             'catalog_functions': len(funcs),
             'catalog_starts': sum(1 for f in funcs if f.get('entry_kind') != 'alias'),
             'catalog_aliases': sum(1 for f in funcs if f.get('entry_kind') == 'alias'),
@@ -264,6 +322,7 @@ def main(argv=None):
         game_dir = os.path.abspath(os.environ.get('MIB_GAME_DIR', os.path.join(ROOT, 'game')))
 
     selected = select_modules(a.modules, a.exe_only)
+    summary = verify_inputs(selected, game_dir, a.exe)
     modes = ('flat32', 'based64') if a.arch == 'both' else (a.arch,)
     ok = True
     for mode in modes:
@@ -274,11 +333,9 @@ def main(argv=None):
         for mod in selected:
             mid = mod['id']
             pe_path = os.path.join(REBASED, mod['file'])
-            if not os.path.exists(pe_path):
-                pe_path = find_module_file(game_dir, mod['file'], exe_override=a.exe) or pe_path
             n = a.count if mid == 'mib' else a.dll_count
-            res = compare_module_leaves(mod, pe_path, n, a.seed, a.cases)
-            ok = ok and res['matched'] > 0 and res['unexpected_diffs'] == 0
+            res = compare_module_leaves(mod, pe_path, n, a.seed, a.cases, summary)
+            ok = ok and res['complete'] and res['matched'] > 0 and res['unexpected_diffs'] == 0
 
     if a.check_baseline:
         ok = ok and check_baseline(selected)

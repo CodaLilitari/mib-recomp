@@ -19,7 +19,7 @@ if [ ! -d "$PCRECOMP/runtime/win32hle" ]; then
     exit 1
 fi
 
-if [ ! -f "$GEN_DIR/recomp_dispatch.c" ]; then
+if [ ! -f "$GEN_DIR/recomp_dispatch.c" ] || [ ! -f "$GEN_DIR/mib_build.h" ]; then
     echo "ERROR: Generated C not found in: $GEN_DIR" >&2
     echo "Run 'python3 run_lift.py --game-dir <path-to-mib>' first." >&2
     exit 1
@@ -90,7 +90,7 @@ for c in "$GEN_DIR"/*/recomp_*.c "$GEN_DIR"/recomp_*.c; do
     key="${key%.c}"
     o="$OBJ/gen_${key}.o"
     GEN_OBJS+=("$o")
-    if [ ! -f "$o" ] || [ "$c" -nt "$o" ]; then
+    if [ ! -f "$o" ] || [ "$c" -nt "$o" ] || [ "$GEN_DIR/recomp_funcs.h" -nt "$o" ] || [ "$GEN_DIR/mib_build.h" -nt "$o" ]; then
         run_job "$CC" $LIFT_OPT -w -fwrapv -std=gnu11 $COMMON_DEFS \
             -I"$GEN_DIR" -I"$PCRECOMP/runtime/recomp32" -I"$PCRECOMP/runtime" \
             -c "$c" -o "$o"

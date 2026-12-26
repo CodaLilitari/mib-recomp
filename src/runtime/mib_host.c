@@ -38,6 +38,8 @@
 #include "pe_format.h"
 #include "pe_loader.h"
 #include "mib_avi.h"
+#include "mib_build.h"
+#include "mib_identity.h"
 
 #define BASE_MIB        0x00400000u
 #define BASE_RWL21      0x10400000u
@@ -1517,12 +1519,22 @@ static uint64_t g_first_game_ns  = 0;
 static int      g_script_stage   = 0;
 static char     g_pending_snap[128] = "";
 
+static void capture_failed(const char *path, int error) {
+    fprintf(stderr, "[mib-host] ERROR: cannot save capture \"%s\": %s\n",
+            path, strerror(error ? error : EIO));
+    fflush(stderr);
+    _exit(1);
+}
+
 static void save_ppm_frame(const char *path, const uint8_t *px, int w, int h, int pitch, int bpp,
                            const uint32_t *pal, int *out_nonblack, int *out_colors) {
+    if (bpp != 8 && bpp != 32) capture_failed(path, EINVAL);
+    size_t row_size = (size_t)w * 3u;
+    uint8_t *rgbrow = (uint8_t *)malloc(row_size);
+    if (!rgbrow) capture_failed(path, ENOMEM);
     FILE *f = fopen(path, "wb");
-    if (!f) return;
-    fprintf(f, "P6\n%d %d\n255\n", w, h);
-    uint8_t *rgbrow = (uint8_t *)malloc((size_t)w * 3u);
+    if (!f) capture_failed(path, errno);
+    if (fprintf(f, "P6\n%d %d\n255\n", w, h) < 0) capture_failed(path, errno);
     uint32_t seen[256];
     int nseen = 0;
     int nb = 0;
@@ -1551,12 +1563,13 @@ static void save_ppm_frame(const char *path, const uint8_t *px, int w, int h, in
                 if (!dup) seen[nseen++] = rgb;
             }
         }
-        fwrite(rgbrow, 1, (size_t)w * 3u, f);
+        if (fwrite(rgbrow, 1, row_size, f) != row_size || ferror(f)) capture_failed(path, errno);
     }
     free(rgbrow);
-    fclose(f);
+    if (fclose(f) != 0) capture_failed(path, errno);  /* includes final buffered writes */
     if (out_nonblack) *out_nonblack = nb;
     if (out_colors)   *out_colors   = nseen;
+    g_saved_frames++;
 }
 
 static void on_dd_primary(void) {
@@ -1647,7 +1660,6 @@ static void on_dd_primary(void) {
         double sec = (double)(now_ns - g_start_ns) / 1e9;
         fprintf(stderr, "[capture] %s (%dx%d %dbpp, nonblack=%d, colors=%d, t=%.2fs)\n",
                 path, w, h, bpp, nb2, nc2, sec);
-        g_saved_frames++;
     }
 }
 
@@ -1836,10 +1848,12 @@ static void on_pump_poll(void) {
                     hle_input_key(0, (uint32_t)e->a, (uint32_t)e->b);
                     break;
                 case ACT_SNAP:
+                    if (g_capture_dir[0] && g_pending_snap[0]) capture_failed(g_pending_snap, ENODATA);
                     snprintf(g_pending_snap, sizeof g_pending_snap, "%s", e->label);
                     on_dd_primary();
                     break;
                 case ACT_QUIT:
+                    if (g_capture_dir[0] && g_pending_snap[0]) capture_failed(g_pending_snap, ENODATA);
                     mib_avi_close();
                     print_summary("Script completed");
                     _exit(0);
@@ -1890,7 +1904,7 @@ static void *watchdog_thread(void *arg) {
     (void)arg;
     sleep((unsigned)g_max_sec);
     print_summary("Watchdog timeout");
-    _exit(0);
+    _exit(g_script_path[0] ? 124 : 0);
 }
 
 static uint32_t mib_resolve(const char *name) {
@@ -1940,7 +1954,7 @@ static void usage(const char *prog) {
         "  --auto-play              Run built-in Main Menu -> New Game -> Level 1 walk sequence\n"
         "  --script <file>          Run timed input/snapshot script for automated regression testing\n"
         "  --capture-dir <dir>      Save rendered 640x480 frames as PPMs\n"
-        "  --max-sec <N>            Exit cleanly after N seconds (watchdog)\n"
+        "  --max-sec <N>            Stop after N seconds (exit 124 if --script timed out)\n"
         "  --dump-strings           Print localized RT_STRING entries for --lang and exit\n"
         "  --test-gamepad           Run headless WINMM joystick & keyboard bridge self-test and exit\n"
         "  --trace                  Enable verbose win32hle API trace\n"
@@ -1965,7 +1979,12 @@ int main(int argc, char **argv) {
         } else if (!strcmp(argv[i], "--save-dir") && i + 1 < argc) {
             snprintf(g_save_dir, sizeof g_save_dir, "%s", argv[++i]);
         } else if (!strcmp(argv[i], "--capture-dir") && i + 1 < argc) {
-            snprintf(g_capture_dir, sizeof g_capture_dir, "%s", argv[++i]);
+            const char *dir = argv[++i];
+            if (!*dir || strlen(dir) >= sizeof g_capture_dir) {
+                fprintf(stderr, "[mib-host] ERROR: empty or overlong --capture-dir\n");
+                return 2;
+            }
+            snprintf(g_capture_dir, sizeof g_capture_dir, "%s", dir);
         } else if (!strcmp(argv[i], "--script") && i + 1 < argc) {
             snprintf(g_script_path, sizeof g_script_path, "%s", argv[++i]);
         } else if (!strcmp(argv[i], "--lang") && i + 1 < argc) {
@@ -2068,7 +2087,18 @@ int main(int argc, char **argv) {
         mkdir_p(saves_sub);
     }
 
-    if (g_capture_dir[0]) mkdir_p(g_capture_dir);
+    /* Capture paths are relative to the caller, even after chdir(g_game_dir). */
+    if (g_capture_dir[0]) {
+        struct stat st;
+        char *dir = mkdir_p(g_capture_dir) == 0 ? realpath(g_capture_dir, NULL) : NULL;
+        if (!dir || strlen(dir) >= sizeof g_capture_dir || stat(dir, &st) || !S_ISDIR(st.st_mode)) {
+            fprintf(stderr, "[mib-host] ERROR: cannot use --capture-dir \"%s\"\n", g_capture_dir);
+            free(dir);
+            return 1;
+        }
+        snprintf(g_capture_dir, sizeof g_capture_dir, "%s", dir);
+        free(dir);
+    }
     if (g_script_path[0] && load_script_file(g_script_path) != 0) return 1;
 
     g_target_lcid = resolve_target_lcid(g_lang_arg, g_game_dir, g_cd_dir);
@@ -2109,6 +2139,10 @@ int main(int argc, char **argv) {
                 "(or \"%s/Program DLLs\").\n", g_game_dir, g_game_dir);
         return 1;
     }
+
+    if (!mib_verify_input(MIB_BUILD_ID, p_mib, MIB_EXE_SHA256) ||
+        !mib_verify_input(MIB_BUILD_ID, p_rwl, MIB_RWL21_SHA256) ||
+        !mib_verify_input(MIB_BUILD_ID, p_rwdl, MIB_RWDL8D21_SHA256)) return 1;
 
     signal(SIGSEGV, crash_handler);
     signal(SIGFPE,  crash_handler);
@@ -2269,7 +2303,11 @@ int main(int argc, char **argv) {
 
     if (g_max_sec > 0) {
         pthread_t wt;
-        pthread_create(&wt, NULL, watchdog_thread, NULL);
+        int err = pthread_create(&wt, NULL, watchdog_thread, NULL);
+        if (err) {
+            fprintf(stderr, "[mib-host] ERROR: cannot start watchdog: %s\n", strerror(err));
+            return 1;
+        }
         pthread_detach(wt);
     }
 

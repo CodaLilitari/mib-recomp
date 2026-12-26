@@ -45,6 +45,8 @@
 
 #include "native32.h"
 #include "recomp_trace.h"
+#include "mib_build.h"
+#include "mib_identity.h"
 
 #define BASE_MIB        0x00400000u
 #define BASE_RWL21      0x10400000u
@@ -201,9 +203,14 @@ static int resolve_ci_path(const char* path, char* out, size_t outsz) {
 static int locate_binary(const char* game_dir, const char* filename, char* out, size_t outsz) {
     static const char* const subdirs[] = { "", "\\Program DLLs", "\\Shared DLLs" };
     for (int i = 0; i < 3; i++) {
-        _snprintf(out, outsz - 1, "%s%s\\%s", game_dir, subdirs[i], filename);
-        out[outsz - 1] = 0;
-        if (file_exists(out)) return 1;
+        char candidate[MAX_PATH];
+        int n = _snprintf(candidate, sizeof candidate, "%s%s\\%s", game_dir, subdirs[i], filename);
+        if (n < 0 || (size_t)n >= sizeof candidate || (size_t)n >= outsz) continue;
+        if (file_exists(candidate)) {
+            memcpy(out, candidate, (size_t)n + 1);
+            return 1;
+        }
+        if (resolve_ci_under(game_dir, candidate, out, outsz) && file_exists(out)) return 1;
     }
     out[0] = 0;
     return 0;
@@ -1437,8 +1444,14 @@ static void shim_SendMessageA(void) {
 
 static void shim_GetCursorPos(void) {
     POINT* pt = (POINT*)(uintptr_t)ARG(0);
+    if (!g_headless && !g_use_softdd) {
+        /* Native DirectDraw uses actual screen coordinates. */
+        g_eax = (uint32_t)GetCursorPos(pt);
+        g_esp += 4u + 1u * 4u;
+        return;
+    }
     if (pt) {
-        if (g_headless || !g_use_softdd) {
+        if (g_headless) {
             pt->x = g_cursor_x;
             pt->y = g_cursor_y;
         } else if (GetCursorPos(pt) && g_game_hwnd && IsWindow(g_game_hwnd)) {
@@ -1458,6 +1471,11 @@ static void shim_GetCursorPos(void) {
 
 static void shim_SetCursorPos(void) {
     LONG x = (LONG)ARG(0), y = (LONG)ARG(1);
+    if (!g_headless && !g_use_softdd) {
+        g_eax = (uint32_t)SetCursorPos(x, y);
+        g_esp += 4u + 2u * 4u;
+        return;
+    }
     if (x < 0) x = 0; else if (x > 639) x = 639;
     if (y < 0) y = 0; else if (y > 479) y = 479;
     g_cursor_x = x;
@@ -1670,16 +1688,6 @@ static int host_main(int argc, char** argv) {
         }
     }
 
-    if (g_headless) {
-        if (!GetEnvironmentVariableA("PCRECOMP_MUTE", NULL, 0)) SetEnvironmentVariableA("PCRECOMP_MUTE", "1");
-        int rc = native32_headless();
-        if (rc != -1) return rc;
-    }
-    if (!g_dry_run && !g_use_softdd && !g_no_compat_color) {
-        int rc = native32_require_color_depth(8);
-        if (rc != -1) return rc;
-    }
-
     if (!GetFullPathNameA(game_arg, MAX_PATH, g_game_dir, NULL) || !dir_exists(g_game_dir)) {
         fprintf(stderr, "[mib-win32] ERROR: --game-dir \"%s\" does not exist\n", game_arg);
         return 1;
@@ -1691,8 +1699,6 @@ static int host_main(int argc, char** argv) {
     } else {
         lstrcpynA(g_cd_dir, g_game_dir, MAX_PATH);
     }
-    if (g_capture_dir[0]) CreateDirectoryA(g_capture_dir, NULL);
-
     /* Locate retail MiB.exe or MIBDEMO.EXE */
     if (exe_arg) {
         if (!GetFullPathNameA(exe_arg, MAX_PATH, g_exe_path, NULL) || !file_exists(g_exe_path)) {
@@ -1715,12 +1721,31 @@ static int host_main(int argc, char** argv) {
     /* Detect whether RWL21.DLL / RWDL8D21.DLL were lifted into recomp_dispatch_table */
     int has_rwl_lift  = !g_force_native_rw && dispatch_has_range(BASE_RWL21, BASE_RWDL8D);
     int has_rwdl_lift = !g_force_native_rw && dispatch_has_range(BASE_RWDL8D, 0x12000000u);
-    if (has_rwl_lift && locate_binary(g_game_dir, "RWL21.DLL", g_rwl_path, sizeof g_rwl_path)) {
-        g_rwl_lifted = 1;
+    if (!mib_verify_input(MIB_BUILD_ID, g_exe_path, MIB_EXE_SHA256)) return 1;
+    if (has_rwl_lift && !locate_binary(g_game_dir, "RWL21.DLL", g_rwl_path, sizeof g_rwl_path)) {
+        fprintf(stderr, "[mib-win32] ERROR: cannot find lifted RWL21.DLL in \"%s\"\n", g_game_dir);
+        return 1;
     }
-    if (has_rwdl_lift && locate_binary(g_game_dir, "RWDL8D21.DLL", g_rwdl_path, sizeof g_rwdl_path)) {
-        g_rwdl_lifted = 1;
+    if (has_rwdl_lift && !locate_binary(g_game_dir, "RWDL8D21.DLL", g_rwdl_path, sizeof g_rwdl_path)) {
+        fprintf(stderr, "[mib-win32] ERROR: cannot find lifted RWDL8D21.DLL in \"%s\"\n", g_game_dir);
+        return 1;
     }
+    if (has_rwl_lift && !mib_verify_input(MIB_BUILD_ID, g_rwl_path, MIB_RWL21_SHA256)) return 1;
+    if (has_rwdl_lift && !mib_verify_input(MIB_BUILD_ID, g_rwdl_path, MIB_RWDL8D21_SHA256)) return 1;
+    g_rwl_lifted = has_rwl_lift;
+    g_rwdl_lifted = has_rwdl_lift;
+
+    /* Reject a stale lift before launching a compatibility child process. */
+    if (g_headless) {
+        if (!GetEnvironmentVariableA("PCRECOMP_MUTE", NULL, 0)) SetEnvironmentVariableA("PCRECOMP_MUTE", "1");
+        int rc = native32_headless();
+        if (rc != -1) return rc;
+    }
+    if (!g_dry_run && !g_use_softdd && !g_no_compat_color) {
+        int rc = native32_require_color_depth(8);
+        if (rc != -1) return rc;
+    }
+    if (g_capture_dir[0]) CreateDirectoryA(g_capture_dir, NULL);
 
     /* Check Movies/Gigawatt.avi presence */
     {

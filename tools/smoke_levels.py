@@ -4,9 +4,9 @@
 Verifies:
   1. WINMM joystick & SDL2 GameController keyboard bridge (--test-gamepad)
   2. Multi-language RT_STRING LCID resolution (--lang en vs --lang it)
-  3. All 8 retail levels (NewYork, HQ, Arctic, Amazon, Gallery, Frales,
-     UnderGnd, Temple) + all 3 playable agents (AgentJ/JNY, AgentK, AgentL),
-     combat/weapon cycling, inventory, Options/Help, audio, and 3D pixel deltas
+  3. Scripted warps across 8 retail levels and configuration reads during
+     switches to K, L, X and J, plus combat, inventory, Options/Help, audio,
+     and pixel deltas. No separate JNY read or full playthrough is assumed.
   4. End-to-end Save & Load round-trip (SAVES/Save0000.MiB in an isolated
      --save-dir overlay so --game-dir is never modified)
   5. MIBDEMO mode + missing-Movies graceful boot
@@ -27,7 +27,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BIN = REPO_ROOT / "build-linux" / "mib-recomp"
@@ -37,7 +37,8 @@ SNAP_RE = re.compile(
 )
 AUDIO_RE = re.compile(r"audio=(\d+)/(\d+)\s+nonzero frames\s+\(peak=(\d+)\s+@\s+(\d+)Hz\)")
 FLIPS_RE = re.compile(r"flips=(\d+)\s+\(([0-9.]+)\s+avg FPS\)")
-IO_RE = re.compile(r"\[io\]\s+(READ |WRITE)\s+\"([^\"]+)\"")
+IO_RE = re.compile(r'\[io\]\s+(READ|WRITE)\s+"([^"]+)"')
+SUMMARY_RE = re.compile(r"^\[mib-host\] (.+?) after [0-9.]+s: flips=\d+", re.MULTILINE)
 LANG_RE = re.compile(r"\[lang\]\s+LoadStringA\(id=(\d+),\s+lcid=(0x[0-9A-Fa-f]+)/([a-z]+)\)\s+->\s+\"([^\"]*)\"")
 AVI_OPEN_RE = re.compile(r"\[avi\]\s+opened\s+\"([^\"]+)\"")
 AVI_CLOSE_RE = re.compile(r"\[avi\]\s+closed\s+\(decoded\s+(\d+)\s+video frames\)")
@@ -150,26 +151,69 @@ def parse_telemetry(output: str) -> dict:
     m_fl = FLIPS_RE.search(output)
     if m_fl:
         flips = {"count": int(m_fl.group(1)), "avg_fps": float(m_fl.group(2))}
-    io_reads = [m.group(2) for m in IO_RE.finditer(output) if m.group(1).strip() == "READ"]
-    io_writes = [m.group(2) for m in IO_RE.finditer(output) if m.group(1).strip() == "WRITE"]
+    # Guest file names use backslashes even on a Linux host. Compare entire
+    # names so a read of OLDNEWYORK.MIB or NEWYORK.MIB.bak cannot qualify.
+    reads, writes = [], []
+    reads_between_snaps = {}
+    previous_snap = None
+    pending_reads = []
+    movies = []
+    movie_errors = []
+    for line in output.splitlines():
+        if m := IO_RE.match(line):
+            name = PureWindowsPath(m.group(2)).name.upper()
+            if m.group(1) == "READ":
+                reads.append(name)
+                pending_reads.append(name)
+            else:
+                writes.append(name)
+        elif m := SNAP_RE.match(line):
+            reads_between_snaps[previous_snap, m.group(1)] = pending_reads
+            previous_snap, pending_reads = m.group(1), []
+        elif m := AVI_OPEN_RE.match(line):
+            movies.append({"name": PureWindowsPath(m.group(1)).name, "frames": None})
+        elif m := AVI_CLOSE_RE.match(line):
+            # The host has one active movie. A close never names the file.
+            if movies and movies[-1]["frames"] is None:
+                movies[-1]["frames"] = int(m.group(1))
+            else:
+                movie_errors.append("close without open")
+    for movie in movies:
+        if movie["frames"] is None:
+            movie_errors.append(f"{movie['name']}: missing close")
+        elif not movie["frames"]:
+            movie_errors.append(f"{movie['name']}: zero frames")
     lang_calls = [
         {"id": int(m.group(1)), "lcid": m.group(2), "tag": m.group(3), "text": m.group(4)}
         for m in LANG_RE.finditer(output)
     ]
-    avi_opened = [Path(m.group(1)).name for m in AVI_OPEN_RE.finditer(output)]
-    avi_frames = [int(m.group(1)) for m in AVI_CLOSE_RE.finditer(output)]
     fatals = [line for line in output.splitlines() if "FATAL" in line or "stub " in line]
     return {
         "snaps": snaps,
         "audio": audio,
         "flips": flips,
-        "io_reads": io_reads,
-        "io_writes": io_writes,
+        "io_reads": reads,
+        "io_writes": writes,
+        "reads_between_snaps": reads_between_snaps,
+        "stop_reasons": SUMMARY_RE.findall(output),
         "lang_calls": lang_calls,
-        "avi_opened": avi_opened,
-        "avi_frames": avi_frames,
+        "movies": movies,
+        "movie_errors": movie_errors,
         "fatals": fatals,
     }
+
+
+def script_ok(rc: int, tel: dict) -> bool:
+    """A zero exit alone also occurs on guest exit and older host timeouts."""
+    return rc == 0 and not tel["fatals"] and tel["stop_reasons"] == ["Script completed"]
+
+
+def capture_delta(cap: Path, tel: dict, before: str, after: str) -> int:
+    """Ignore files left over from a previous run without matching snap events."""
+    pa, pb = cap / f"{before}.ppm", cap / f"{after}.ppm"
+    if before not in tel["snaps"] or after not in tel["snaps"] or not pa.is_file() or not pb.is_file():
+        return -1
+    return ppm_changed_pixels(pa, pb)
 
 
 def check_gamepad(binary: Path) -> dict:
@@ -220,7 +264,8 @@ def check_levels_part1(binary: Path, game_dir: Path, cd_dir: Path | None, work: 
     cap.mkdir(parents=True, exist_ok=True)
     sav.mkdir(parents=True, exist_ok=True)
 
-    # Menu -> Options -> Help -> NewYork (AgentJNY) -> cheats + weapons + inventory -> HQ (J -> K) -> Arctic (K -> L) -> Amazon (L)
+    # The initial agent is embedded in the level. Exercise J separately via
+    # a swap so the host must actually open its configuration.
     scr.write_text(
         "\n".join([
             "0.5  snap  00_menu",
@@ -269,7 +314,17 @@ def check_levels_part1(binary: Path, game_dir: Path, cd_dir: Path | None, work: 
             "61.8 keydown UP",
             "63.0 keyup UP",
             "63.3 snap  04_amazon_l_walk",
-            "64.0 quit",
+            "63.7 tap   ESC",
+            "64.3 type  AGENTX",
+            "69.0 snap  04_amazon_x",
+            "69.4 tap   ESC",
+            # X shares J's body. Switch via K for a visible model change.
+            "70.0 type  AGENTK",
+            "74.7 snap  04_amazon_k",
+            "75.1 tap   ESC",
+            "75.7 type  AGENTJ",
+            "80.4 snap  04_amazon_j",
+            "81.0 quit",
         ]) + "\n",
         encoding="utf-8",
     )
@@ -289,27 +344,32 @@ def check_levels_part1(binary: Path, game_dir: Path, cd_dir: Path | None, work: 
     rc, out, dt = run_host(binary, args, timeout=120)
     (work / "part1.log").write_text(out, encoding="utf-8")
     tel = parse_telemetry(out)
-    reads_upper = " ".join(tel["io_reads"]).upper()
-
+    swaps = [
+        ("AGENTK.BIN", "02_hq_j_walk", "02_hq_k"),
+        ("AGENTL.BIN", "03_arctic_k_walk", "03_arctic_l"),
+        ("AGENTX.BIN", "04_amazon_l_walk", "04_amazon_x"),
+        ("AGENTK.BIN", "04_amazon_x", "04_amazon_k"),
+        ("AGENTJ.BIN", "04_amazon_k", "04_amazon_j"),
+    ]
+    agents = [name for name, before, after in swaps if name in tel["reads_between_snaps"].get((before, after), [])]
     deltas = {}
     for label, fa, fb in [
         ("newyork_combat", "01_newyork", "01_newyork_combat"),
         ("hq_walk", "02_hq_j", "02_hq_j_walk"),
-        ("hq_agent_j_to_k", "02_hq_j_walk", "02_hq_k"),
         ("arctic_walk", "03_arctic_k", "03_arctic_k_walk"),
-        ("arctic_agent_k_to_l", "03_arctic_k_walk", "03_arctic_l"),
         ("amazon_walk", "04_amazon_l", "04_amazon_l_walk"),
     ]:
-        pa, pb = cap / f"{fa}.ppm", cap / f"{fb}.ppm"
-        deltas[label] = ppm_changed_pixels(pa, pb) if pa.is_file() and pb.is_file() else -1
+        deltas[label] = capture_delta(cap, tel, fa, fb)
+    for name, before, after in swaps:
+        deltas[f"swap_{after}"] = capture_delta(cap, tel, before, after)
 
     req_levels = ["NEWYORK.MIB", "HQ.MIB", "ARCTIC.MIB", "AMAZON.MIB"]
-    req_agents = ["AGENTK.BIN", "AGENTL.BIN"]
-    levels_ok = all(lvl in reads_upper for lvl in req_levels)
-    agents_ok = all(ag in reads_upper for ag in req_agents)
+    levels_ok = all(lvl in tel["io_reads"] for lvl in req_levels)
+    agents_ok = len(agents) == len(swaps)
     snaps_ok = all(
         k in tel["snaps"] and tel["snaps"][k]["colors"] >= 50
-        for k in ("01_newyork", "01_newyork_combat", "01_inventory", "02_hq_j", "02_hq_k", "03_arctic_k", "03_arctic_l", "04_amazon_l")
+        for k in ("01_newyork", "01_newyork_combat", "01_inventory", "02_hq_j", "03_arctic_k", "04_amazon_l",
+                  *(after for _, _, after in swaps))
     )
     ui_ok = all(k in tel["snaps"] and tel["snaps"][k]["nonblack"] > 10000 for k in ("00_menu", "00_options", "00_help"))
     deltas_ok = all(v > 500 for v in deltas.values())
@@ -317,15 +377,16 @@ def check_levels_part1(binary: Path, game_dir: Path, cd_dir: Path | None, work: 
         c["id"] == 43 and c["tag"] == lang for c in tel["lang_calls"]
     )
     audio_ok = bool(tel["audio"] and tel["audio"]["nonzero_frames"] > 0 and tel["audio"]["peak"] > 0)
-    ok = rc == 0 and not tel["fatals"] and levels_ok and agents_ok and snaps_ok and ui_ok and deltas_ok and lang_ok and audio_ok
+    ok = script_ok(rc, tel) and levels_ok and agents_ok and snaps_ok and ui_ok and deltas_ok and lang_ok and audio_ok
 
     return {
         "name": "levels_part1_menu_combat_agents",
         "ok": ok,
         "rc": rc,
         "elapsed_s": round(dt, 2),
-        "levels_loaded": [lvl for lvl in req_levels if lvl in reads_upper],
-        "agents_loaded": ["AGENTJNY/J", *[ag for ag in req_agents if ag in reads_upper]],
+        "stop_reasons": tel["stop_reasons"],
+        "levels_loaded": [lvl for lvl in req_levels if lvl in tel["io_reads"]],
+        "agents_loaded": list(dict.fromkeys(agents)),
         "deltas": deltas,
         "lang_calls": len(tel["lang_calls"]),
         "audio": tel["audio"],
@@ -393,8 +454,6 @@ def check_levels_part2(binary: Path, game_dir: Path, cd_dir: Path | None, work: 
     rc, out, dt = run_host(binary, args, timeout=110)
     (work / "part2.log").write_text(out, encoding="utf-8")
     tel = parse_telemetry(out)
-    reads_upper = " ".join(tel["io_reads"]).upper()
-
     deltas = {}
     for label, fa, fb in [
         ("gallery_walk", "05_gallery", "05_gallery_walk"),
@@ -402,25 +461,25 @@ def check_levels_part2(binary: Path, game_dir: Path, cd_dir: Path | None, work: 
         ("undergnd_walk", "07_undergnd", "07_undergnd_walk"),
         ("temple_walk", "08_temple", "08_temple_walk"),
     ]:
-        pa, pb = cap / f"{fa}.ppm", cap / f"{fb}.ppm"
-        deltas[label] = ppm_changed_pixels(pa, pb) if pa.is_file() and pb.is_file() else -1
+        deltas[label] = capture_delta(cap, tel, fa, fb)
 
     req_levels = ["GALLERY.MIB", "FRALES.MIB", "UNDERGND.MIB", "TEMPLE.MIB"]
-    levels_ok = all(lvl in reads_upper for lvl in req_levels)
+    levels_ok = all(lvl in tel["io_reads"] for lvl in req_levels)
     snaps_ok = all(
         k in tel["snaps"] and tel["snaps"][k]["colors"] >= 50
         for k in ("05_gallery", "06_frales", "07_undergnd", "08_temple")
     )
     deltas_ok = all(v > 200 for v in deltas.values())
     audio_ok = bool(tel["audio"] and tel["audio"]["nonzero_frames"] > 0 and tel["audio"]["peak"] > 0)
-    ok = rc == 0 and not tel["fatals"] and levels_ok and snaps_ok and deltas_ok and audio_ok
+    ok = script_ok(rc, tel) and levels_ok and snaps_ok and deltas_ok and audio_ok
 
     return {
         "name": "levels_part2_gallery_frales_undergnd_temple",
         "ok": ok,
         "rc": rc,
         "elapsed_s": round(dt, 2),
-        "levels_loaded": [lvl for lvl in req_levels if lvl in reads_upper],
+        "stop_reasons": tel["stop_reasons"],
+        "levels_loaded": [lvl for lvl in req_levels if lvl in tel["io_reads"]],
         "deltas": deltas,
         "audio": tel["audio"],
         "flips": tel["flips"],
@@ -430,6 +489,9 @@ def check_levels_part2(binary: Path, game_dir: Path, cd_dir: Path | None, work: 
 
 def check_save_load_roundtrip(binary: Path, game_dir: Path, cd_dir: Path | None, work: Path, lang: str) -> dict:
     sav_dir = work / "saveload_overlay"
+    if sav_dir.exists():
+        # A repeated --out-dir must start with an empty slot, without deleting any prior save.
+        sav_dir = Path(tempfile.mkdtemp(prefix="saveload_overlay-", dir=work))
     cap_save = work / "saveload_cap_save"
     cap_load = work / "saveload_cap_load"
     scr_save = work / "saveload_save.script"
@@ -451,12 +513,13 @@ def check_save_load_roundtrip(binary: Path, game_dir: Path, cd_dir: Path | None,
             "24.3 snap  before_save",
             "24.7 tap   F10",
             "25.7 snap  save_dialog",
-            "26.1 click 496 80",
-            "26.8 click 496 80",
-            "27.5 type  SMOKESAV",
-            "28.7 tap   ENTER",
-            "30.2 snap  after_save",
-            "31.0 quit",
+            # Leave enough time for the preview, then separate selection and activation.
+            "27.5 click 496 80",
+            "28.6 click 496 80",
+            "29.8 type  SMOKESAV",
+            "31.4 tap   ENTER",
+            "33.2 snap  after_save",
+            "34.0 quit",
         ]) + "\n",
         encoding="utf-8",
     )
@@ -503,19 +566,14 @@ def check_save_load_roundtrip(binary: Path, game_dir: Path, cd_dir: Path | None,
     (work / "saveload_load.log").write_text(out2, encoding="utf-8")
     tel2 = parse_telemetry(out2)
 
-    reads2_upper = " ".join(tel2["io_reads"]).upper()
-    restored_from_save = "SAVE0000.MIB" in reads2_upper and "NEWYORK.MIB" not in reads2_upper
-    walk_delta = (
-        ppm_changed_pixels(cap_load / "after_load.ppm", cap_load / "after_load_walk.ppm")
-        if (cap_load / "after_load.ppm").is_file() and (cap_load / "after_load_walk.ppm").is_file()
-        else -1
-    )
+    wrote_save = "SAVE0000.MIB" in tel1["io_writes"]
+    restored_from_save = "SAVE0000.MIB" in tel2["io_reads"] and "NEWYORK.MIB" not in tel2["io_reads"]
+    walk_delta = capture_delta(cap_load, tel2, "after_load", "after_load_walk")
     load_colors = tel2["snaps"].get("after_load", {}).get("colors", 0)
     ok = (
-        rc1 == 0
-        and rc2 == 0
-        and not tel1["fatals"]
-        and not tel2["fatals"]
+        script_ok(rc1, tel1)
+        and script_ok(rc2, tel2)
+        and wrote_save
         and save_hdr_ok
         and restored_from_save
         and load_colors >= 100
@@ -527,6 +585,9 @@ def check_save_load_roundtrip(binary: Path, game_dir: Path, cd_dir: Path | None,
         "ok": ok,
         "rc_save": rc1,
         "rc_load": rc2,
+        "stop_reasons_save": tel1["stop_reasons"],
+        "stop_reasons_load": tel2["stop_reasons"],
+        "save_write_observed": wrote_save,
         "elapsed_s": round(dt1 + dt2, 2),
         "save_bytes": save_bytes,
         "save_header_valid": save_hdr_ok,
@@ -560,14 +621,18 @@ def check_demo_and_avi(binary: Path, game_dir: Path, cd_dir: Path | None, work: 
             "--max-sec", "30",
         ],
         timeout=45,
+        extra_env={"MIB_CD_DIR": ""},
     )
     (work / "demo.log").write_text(out_d, encoding="utf-8")
     tel_d = parse_telemetry(out_d)
     ny_colors = tel_d["snaps"].get("ny", {}).get("colors", 0)
+    read_ny = "NEWYORK.MIB" in tel_d["reads_between_snaps"].get(("menu", "ny"), [])
     results.append({
         "name": "demo_mode_missing_movies",
-        "ok": rc_d == 0 and not tel_d["fatals"] and "Booting C:\\MIBDEMO.EXE" in out_d and ny_colors >= 100,
+        "ok": script_ok(rc_d, tel_d) and "Booting C:\\MIBDEMO.EXE" in out_d and read_ny and ny_colors >= 100,
         "rc": rc_d,
+        "stop_reasons": tel_d["stop_reasons"],
+        "newyork_read": read_ny,
         "elapsed_s": round(dt_d, 2),
         "ny_colors": ny_colors,
         "fatals": tel_d["fatals"],
@@ -597,12 +662,15 @@ def check_demo_and_avi(binary: Path, game_dir: Path, cd_dir: Path | None, work: 
         rc_a, out_a, dt_a = run_host(binary, args_a, timeout=45)
         (work / "avi.log").write_text(out_a, encoding="utf-8")
         tel_a = parse_telemetry(out_a)
-        opened_upper = [n.upper() for n in tel_a["avi_opened"]]
+        decoded = [movie for movie in tel_a["movies"] if movie["frames"]]
+        decoded_names = {movie["name"].upper() for movie in decoded}
+        total_frames = sum(movie["frames"] for movie in decoded)
         ok_a = (
-            rc_a == 0
-            and not tel_a["fatals"]
-            and "CREDITS.AVI" in opened_upper
-            and sum(tel_a["avi_frames"]) >= 20
+            script_ok(rc_a, tel_a)
+            and not tel_a["movie_errors"]
+            and "CREDITS.AVI" in decoded_names
+            and len(decoded_names) >= 2
+            and total_frames >= 20
             and bool(tel_a["audio"] and tel_a["audio"]["nonzero_frames"] > 0)
         )
         results.append({
@@ -610,8 +678,11 @@ def check_demo_and_avi(binary: Path, game_dir: Path, cd_dir: Path | None, work: 
             "ok": ok_a,
             "rc": rc_a,
             "elapsed_s": round(dt_a, 2),
-            "avis_decoded": tel_a["avi_opened"],
-            "total_video_frames": sum(tel_a["avi_frames"]),
+            "stop_reasons": tel_a["stop_reasons"],
+            "avis_decoded": [movie["name"] for movie in decoded],
+            "movies": tel_a["movies"],
+            "movie_errors": tel_a["movie_errors"],
+            "total_video_frames": total_frames,
             "audio": tel_a["audio"],
             "fatals": tel_a["fatals"],
         })

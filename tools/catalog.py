@@ -15,10 +15,12 @@ The toolkit is ../pcrecomp (sp00nznet/pcrecomp, main), or $PCRECOMP.
 Adapted from sp00nz's Hellbender project (LICENSE-MIT).
 """
 import argparse
+import hashlib
 import json
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PCR = os.environ.get('PCRECOMP', os.path.join(ROOT, '..', 'pcrecomp'))
@@ -107,6 +109,60 @@ def select_modules(modules_arg, exe_only):
     if not chosen:
         sys.exit('no modules selected')
     return chosen
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def toolkit_commit(pcr):
+    try:
+        return subprocess.run(['git', '-C', pcr, 'rev-parse', 'HEAD'],
+                              capture_output=True, text=True, check=True, timeout=5).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def catalog_tools():
+    # Include scanner bytes for uncommitted changes and source archives without .git.
+    return {'commit': toolkit_commit(PCR), 'driver': sha256_file(__file__),
+            **{p: sha256_file(Path(PCR, 'tools', p)) for p in ('pe/rebase.py', 'disasm/disasm32.py')}}
+
+
+def catalog_key(mod, digest, tools, padded):
+    return {'sha256': digest, 'base': mod['base'], 'tools': tools, 'padded': padded}
+
+
+def receipt_path(mod):
+    return Path(WORK, mod['id'] + '.catalog-inputs.json')
+
+
+def product_hashes(mod):
+    return {'pe': sha256_file(Path(REBASED, mod['file'])),
+            'catalog': sha256_file(Path(WORK, mod['id'] + '.functions.json'))}
+
+
+def verified_catalog(mod, digest, tools, padded=None):
+    """Accept either documented seed mode downstream, match the exact mode on reuse."""
+    try:
+        receipt = json.loads(receipt_path(mod).read_text(encoding='utf-8'))
+        mode = receipt['inputs']['padded'] if padded is None else padded
+        if type(mode) is bool and receipt['inputs'] == catalog_key(mod, digest, tools, mode):
+            if receipt['outputs'] == product_hashes(mod):
+                return receipt
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return None
+
+
+def generated_hashes(directory):
+    root = Path(directory)
+    return {p.relative_to(root).as_posix(): sha256_file(p)
+            for p in sorted(root.rglob('*')) if p.suffix in ('.c', '.h') and p.is_file()}
 
 
 def has_base_relocs(exe):
@@ -201,7 +257,8 @@ def main(argv=None):
     selected = select_modules(a.modules, a.exe_only)
     os.makedirs(REBASED, exist_ok=True)
     layout_path = os.path.join(WORK, 'layout.json')
-    layout = json.load(open(layout_path, encoding='utf-8')) if os.path.exists(layout_path) else {}
+    layout = json.loads(Path(layout_path).read_text(encoding='utf-8')) if os.path.exists(layout_path) else {}
+    tools = catalog_tools()
 
     for mod in selected:
         mid, fname, base = mod['id'], mod['file'], mod['base']
@@ -216,20 +273,21 @@ def main(argv=None):
         cat = os.path.join(WORK, mid + '.functions.json')
         logp = os.path.join(WORK, mid + '.catalog.log')
 
-        if a.force or not os.path.exists(rebased_pe):
-            size, linked = rebase_module(src, rebased_pe, base)
-            note = '' if base == linked else ' (linked 0x%08X)' % linked
-            src_name = os.path.basename(src)
-            alias = '' if src_name.lower() == fname.lower() else ' (from %s)' % src_name
-            print('[rebase] %-14s 0x%08X-0x%08X%s%s' % (fname, base, base + size, note, alias))
+        digest = sha256_file(src)
+        use_seeds = mod['use_seeds'] or (mid == 'mib' and (a.padded_seeds or not has_base_relocs(src)))
         layout[fname] = '0x%08X' % base
-
-        if os.path.exists(cat) and not a.force:
-            print('[catalog] %s already exists at %s (--force to regenerate)' % (mid, cat))
+        if not a.force and verified_catalog(mod, digest, tools, use_seeds):
+            print('[catalog] %s verified cache (%s)' % (mid, digest[:12]))
             continue
 
+        # Invalidate before changing either product. An interrupted scan must never be reusable.
+        receipt_path(mod).unlink(missing_ok=True)
+        size, linked = rebase_module(src, rebased_pe, base)
+        note = '' if base == linked else ' (linked 0x%08X)' % linked
+        src_name = os.path.basename(src)
+        alias = '' if src_name.lower() == fname.lower() else ' (from %s)' % src_name
+        print('[rebase] %-14s 0x%08X-0x%08X%s%s' % (fname, base, base + size, note, alias))
         cmd = [sys.executable, disasm, rebased_pe, '-o', cat]
-        use_seeds = mod['use_seeds'] or (mid == 'mib' and (a.padded_seeds or not has_base_relocs(rebased_pe)))
         if use_seeds:
             seeds = os.path.join(WORK, mid + '.seeds.json')
             found = export_and_padded_seeds(rebased_pe, include_exports=(mid != 'mib'))
@@ -246,6 +304,10 @@ def main(argv=None):
             print('disasm32 failed for %s (rc=%d), see %s' % (mid, rc, logp))
             return 1
 
+        if sha256_file(src) != digest:
+            sys.exit('%s changed during cataloging, retry' % fname)
+        receipt = {'inputs': catalog_key(mod, digest, tools, use_seeds), 'outputs': product_hashes(mod)}
+        receipt_path(mod).write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
         with open(logp, encoding='utf-8', errors='replace') as log:
             for line in log:
                 if any(k in line for k in ('Functions:', 'Instructions:', 'Byte coverage:', 'C++ EH stubs')):

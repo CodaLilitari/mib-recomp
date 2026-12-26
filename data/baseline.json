@@ -176,5 +176,30 @@
     "0x1044C822": "RWL21.DLL CRT x87 fstp/fld xword helper: empty x87 stack depth=0 underflow in random harness (44/50 match)",
     "0x1100A5C0": "RWDL8D21.DLL span helper: random-input idiv divide-by-zero fault vs int 0 (49/50 match)",
     "0x11059F7D": "RWDL8D21.DLL CRT _CIlog (fldln2/fyl2x): empty x87 stack depth=0 underflow in random harness (27/50 match)"
+  },
+  "english_mib_difftest_map": {
+    "0x0041E881": "0x0041E891",
+    "0x00421760": "0x00421770",
+    "0x00444440": "0x00444520",
+    "0x00444570": "0x00444650",
+    "0x0044772C": "0x0044781C",
+    "0x00447A1C": "0x00447B0C",
+    "0x004486F9": "0x004487E9",
+    "0x004486FD": "0x004487ED",
+    "0x0044879E": "0x0044888E",
+    "0x004487E1": "0x004488D1",
+    "0x0044A4D0": "0x0044A640",
+    "0x0044BA10": "0x0044BB80",
+    "0x0044BD70": "0x0044BEE0",
+    "0x0044BDD7": "0x0044BF47",
+    "0x0044BE82": "0x0044BFF2",
+    "0x0044C570": "0x0044C6E0",
+    "0x0044C5E0": "0x0044C750",
+    "0x0044C930": "0x0044CAA0",
+    "0x0044D136": "0x0044D2A6",
+    "0x0044D3EE": "0x0044D55E",
+    "0x00451840": "0x004519B0",
+    "0x00451880": "0x004519F0",
+    "0x00451D50": "0x00451EC0"
   }
 }

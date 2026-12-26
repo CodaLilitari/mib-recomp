@@ -99,6 +99,8 @@ Lifting `MiB.exe` + `RWL21.DLL` + `RWDL8D21.DLL` together satisfies all 84 `RWL2
 
 ## 3-module lift, compile, and differential verification
 
+On 26 December 2026 both retail editions compiled all 25 units under each memory model. With seed 7, 133 of 140 sampled functions matched exactly on 50 vectors each. Seven differences per edition matched the documented addresses. Every selected function reported. The Italian baseline matched. A separate Italian to English to Italian run regenerated the same lift summaries and generated-file hashes as clean builds, rejecting stale artifacts at each switch.
+
 Measured on the `retail-it-1.00` installation (`MiB.exe` + `RWL21.DLL` + `RWDL8D21.DLL`) with `pcrecomp` `0498c7fa5c2ddfbdca7243185c75f9be851d62bd` and pinned in [data/baseline.json](../data/baseline.json):
 
 | Module | Fixed base | Catalog funcs | Code coverage | Lifted / alias | Lift errors | No-term | Unimpl ops | Chunks / lines | `flat32` & `based64` | Unicorn difftest (`seed 7`, `50` cases/fn) |
@@ -112,7 +114,7 @@ Additional verification receipts:
 - **`retail-en-1.00` parity**: `MIB.exe` catalogs `4,868` funcs (`95.6%` `.text`, `1,295` EH funclets), lifts with **`0` errors, `0` no-terminator, `0` unimplemented** (`8,941` combined 3-module dispatch entries), compiles cleanly (`14/14` EXE / `25/25` 3-module under both `flat32` and `based64`), and passes Unicorn difftest (`59/60` default, **`393/419` exhaustive**, `23` VA-shifted identical CRT/harness diffs, **`0` unexpected**).
 - **Rebase address choice**: `RWL21.DLL`'s stock `0x10000000` collides with `difftest.py`'s Unicorn scratch mapping; rebasing `RWL21.DLL` to `0x10400000` and `RWDL8D21.DLL` to `0x11000000` keeps all three modules collision-free in `difftest.py`, Linux `win32hle`, and Windows `native32`.
 - **Critical entry check (`run_lift.py`)**: verifies `MiB.exe` `EntryPoint`, `RWL21.DLL` `DllMain` (`0x10445BB0`) + all 84 ordinal exports imported by `MiB.exe`, and `RWDL8D21.DLL` `DllMain` (`0x110597F0`) + `_rwdev` (`0x110044C0`).
-- **Exhaustive `MiB.exe` leaf sweep (`419` eligible leaves × `50` vectors, seed `7`)**: **`393 / 419`** exact match, `23` documented CRT/harness diffs (`0` unexpected, `0` real lifter bugs), `3` not reported. All `29` documented diffs across the 3 modules are itemized in [data/baseline.json](../data/baseline.json).
+- **Historical exhaustive `MiB.exe` leaf sweep (`419` eligible leaves × `50` vectors, seed `7`)**: **`393 / 419`** exact match, `23` documented CRT/harness diffs and three unreported. The current checker flags incomplete coverage even if all reported differences are classified. All `29` documented diffs across the 3 modules are itemized in [data/baseline.json](../data/baseline.json).
 
 ## Native Linux host bring-up
 
@@ -140,6 +142,8 @@ All four `./build-linux.sh` matrix configurations (`LIFT_OPT=-O0/-O1` × `WITH_F
 
 ## Stage 3: All 8 levels, agents, combat, save/load, and smoke suite
 
+**Retest on 26 December 2026.** Both Linux builds passed all seven checks with FFmpeg and the dummy SDL drivers. The revised scripts observed K, L, X and J configurations in their swap windows and frame changes. Both hosts restored saves without a New York read. The first English trial missed the save write and failed. Wider intervals between the save-dialog inputs were followed by a complete passing run for each edition. The scripted routes use warps and the gamepad check is synthetic. The earlier results below describe the original suite.
+
 All 8 retail levels, all playable agents (plus secret dev `AgentX`), combat/inventory, Options/Help/Credits, isolated `--save-dir` Save/Load round-trip, and live UK/EU English edition playback were verified in `build-linux/mib-recomp` with **`0` crashes** and **`0` unimplemented GDI stubs hit** (level/agent transitions driven via `CheatHandler` `0x004148F0`: `ESC` → `DOUGMATIC` → 8-level warp table `0x0045BEB0` and `AGENTJ`/`AGENTK`/`AGENTL`/`AGENTX`):
 
 | Level (`.mib`) | Verified Agent(s) | Rendered Palette Colors | Measured 3D Pixel Delta | Notes |
@@ -159,6 +163,8 @@ All 8 retail levels, all playable agents (plus secret dev `AgentX`), combat/inve
 - **Automated regression suite (`tools/smoke_levels.py`)**: **`PASS (7/7 checks, 87.93s)`** covering `gamepad_selftest`, `lang_rt_string` (`--lang en` vs `--lang it`), `levels_part1_menu_combat_agents`, `levels_part2_gallery_frales_undergnd_temple`, `save_load_roundtrip`, `demo_mode_missing_movies` (`--demo` without `--cd-dir` → 216-color Level 1), and `avi_cutscenes_and_credits`.
 
 ## Stage 4: Windows 32-bit `native32` host and MinGW check
+
+**Retest on 26 December 2026.** Fresh MSVC x86 builds resolved both matched installations on a case-sensitive share and rejected the opposite executable. Each timed eight-second headless run produced a 640×480 menu capture identical to its Linux counterpart. Interactive DirectDraw now forwards physical cursor calls. Its routing was tested with simulated input only.
 
 ### Windows 32-bit `native32` (`src/runtime/mib_win32_native.c`, `build.cmd`, `CMakeLists.txt`)
 
