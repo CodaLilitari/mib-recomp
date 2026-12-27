@@ -56,6 +56,7 @@ typedef struct {
 
     double v_tb;
     double next_pts_sec;
+    double last_frame_end;
     double max_sec;
     uint64_t start_ns;
     int pending_vframe;
@@ -93,6 +94,13 @@ static void convert_video_frame(void) {
               (const uint8_t *const *)g_avi.vframe->data, g_avi.vframe->linesize,
               0, g_avi.vframe->height,
               dst_data, dst_linesize);
+    /* A zero-size packet repeats the last image without yielding a decoded
+     * frame. Preserve trailing intervals as well as gaps inside the movie,
+     * using the same clock as OpenMIB's media player. */
+    g_avi.last_frame_end = g_avi.next_pts_sec + g_avi.v_tb;
+    AVStream *track = g_avi.fmt->streams[g_avi.vid_idx];
+    if (track->duration > 0 && track->duration * g_avi.v_tb > g_avi.last_frame_end)
+        g_avi.last_frame_end = track->duration * g_avi.v_tb;
     g_avi.has_frame = 1;
     g_avi.seq++;
     g_avi.decoded_frames++;
@@ -240,6 +248,7 @@ void mib_avi_play(void) {
     if (!g_avi.opened) return;
     g_avi.playing = 1;
     g_avi.stop_req = 0;
+    g_avi.last_frame_end = 0;
     g_avi.start_ns = hle_mono_ns();
     /* Decode and present frame 0 immediately so screen & captures see it right away */
     if (decode_next_video_frame()) {
@@ -275,6 +284,7 @@ void mib_avi_close(void) {
     free(g_avi.bgra);
     g_avi.bgra = NULL;
     g_avi.opened = 0;
+    g_avi.audio_rate = g_avi.audio_channels = 0;
     g_avi.playing = 0;
     g_avi.has_frame = 0;
     g_avi.pending_vframe = 0;
@@ -299,6 +309,14 @@ int mib_avi_step(void) {
     }
 
     if (!g_avi.pending_vframe) {
+        /* Allow a short audio drain at natural EOF only. A stopped or
+         * timed-out movie must not wait for a device to become available. */
+        if (g_avi.has_frame && (elapsed < g_avi.last_frame_end ||
+            (elapsed < g_avi.last_frame_end + 0.1 && g_avi.audio_id >= 0 &&
+             hle_audio_stream_queued(g_avi.audio_id) > 0))) {
+            usleep(1000);
+            return 1;
+        }
         mib_avi_close();
         return 0;
     }
@@ -307,10 +325,6 @@ int mib_avi_step(void) {
         convert_video_frame();
         if (hle_dd_primary_hook) hle_dd_primary_hook();
         g_avi.pending_vframe = decode_next_video_frame();
-        if (!g_avi.pending_vframe) {
-            mib_avi_close();
-            return 0;
-        }
     } else {
         /* Sleep briefly between 15fps frames while keeping input responsive */
         double wait_s = g_avi.next_pts_sec - elapsed;

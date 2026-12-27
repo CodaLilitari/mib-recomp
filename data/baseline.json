@@ -23,6 +23,25 @@
   "wrapper_lines": 17907,
   "compile_flat32_ok": true,
   "compile_based64_ok": true,
+  "edition_overrides": {
+    "retail-en-1.00": {
+      "exe_sha256": "165b799badb9ee48a9d6454cd2471deb92860656d4b0e410f93bd5fcfe117aa7",
+      "dispatch_entries": 8941,
+      "lifted_bodies": 5426,
+      "alias_stubs": 3515,
+      "generated_lines": 920794,
+      "wrapper_lines": 17893,
+      "mib": {
+        "catalog_functions": 4868,
+        "catalog_starts": 2174,
+        "catalog_aliases": 2694,
+        "dispatch_entries": 4868,
+        "lifted_bodies": 3439,
+        "alias_stubs": 1429,
+        "chunk_lines": 240478
+      }
+    }
+  },
   "modules": {
     "mib": {
       "file": "MiB.exe",

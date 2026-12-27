@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import contextlib
 import json
 import os
 import re
@@ -29,11 +30,16 @@ import tempfile
 import time
 from pathlib import Path, PureWindowsPath
 
+if __package__:
+    from .campaign import private_inputs
+else:
+    from campaign import private_inputs
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BIN = REPO_ROOT / "build-linux" / "mib-recomp"
 
 SNAP_RE = re.compile(
-    r"\[snap\]\s+(\S+)\s+->\s+.*?\((\d+)x(\d+)\s+(\d+)bpp,\s+nonblack=(\d+),\s+colors=(\d+),\s+t=([0-9.]+)s\)"
+    r"\[snap\]\s+(\S+)\s+->\s+.*?\((?:guest )?(\d+)x(\d+)\s+(\d+)bpp,\s+nonblack=(\d+),\s+colors=(\d+),\s+t=([0-9.]+)s\)"
 )
 AUDIO_RE = re.compile(r"audio=(\d+)/(\d+)\s+nonzero frames\s+\(peak=(\d+)\s+@\s+(\d+)Hz\)")
 FLIPS_RE = re.compile(r"flips=(\d+)\s+\(([0-9.]+)\s+avg FPS\)")
@@ -598,6 +604,21 @@ def check_save_load_roundtrip(binary: Path, game_dir: Path, cd_dir: Path | None,
     }
 
 
+@contextlib.contextmanager
+def without_movies(game_dir: Path):
+    """The host also searches a full install when no separate disc is present."""
+    if not has_movies_dir(game_dir):
+        yield game_dir
+        return
+    base = Path(tempfile.gettempdir()).resolve()
+    if any(base.is_relative_to(root.resolve()) for root in (game_dir, REPO_ROOT)):
+        raise ValueError("use a temporary directory outside the installation and repository")
+    with tempfile.TemporaryDirectory(prefix="mib-no-movies-", dir=base) as temp:
+        source = Path(temp) / "game"
+        private_inputs(game_dir, source)
+        yield source
+
+
 def check_demo_and_avi(binary: Path, game_dir: Path, cd_dir: Path | None, work: Path, skip_avi: bool) -> list[dict]:
     results = []
 
@@ -608,28 +629,33 @@ def check_demo_and_avi(binary: Path, game_dir: Path, cd_dir: Path | None, work: 
     cap_d.mkdir(parents=True, exist_ok=True)
     sav_d.mkdir(parents=True, exist_ok=True)
     scr_d.write_text("0.5 snap menu\n1.0 click 200 82\n8.5 snap ny\n9.0 quit\n", encoding="utf-8")
-    rc_d, out_d, dt_d = run_host(
-        binary,
-        [
-            "--game-dir", str(game_dir),
-            "--save-dir", str(sav_d),
-            "--lang", "en",
-            "--demo",
-            "--headless",
-            "--capture-dir", str(cap_d),
-            "--script", str(scr_d),
-            "--max-sec", "30",
-        ],
-        timeout=45,
-        extra_env={"MIB_CD_DIR": ""},
-    )
+    with without_movies(game_dir) as source:
+        rc_d, out_d, dt_d = run_host(
+            binary,
+            [
+                "--game-dir", str(source),
+                "--save-dir", str(sav_d),
+                "--lang", "en",
+                "--demo",
+                "--headless",
+                "--capture-dir", str(cap_d),
+                "--script", str(scr_d),
+                "--max-sec", "30",
+            ],
+            timeout=45,
+            extra_env={"MIB_CD_DIR": ""},
+        )
     (work / "demo.log").write_text(out_d, encoding="utf-8")
     tel_d = parse_telemetry(out_d)
     ny_colors = tel_d["snaps"].get("ny", {}).get("colors", 0)
     read_ny = "NEWYORK.MIB" in tel_d["reads_between_snaps"].get(("menu", "ny"), [])
+    absent = (re.findall(r"^\[mib-host\] Config: [^\n]*\bmovies=(\S+)", out_d, re.M)
+              == ["absent"] and not AVI_OPEN_RE.search(out_d))
     results.append({
         "name": "demo_mode_missing_movies",
-        "ok": script_ok(rc_d, tel_d) and "Booting C:\\MIBDEMO.EXE" in out_d and read_ny and ny_colors >= 100,
+        "ok": (script_ok(rc_d, tel_d) and "Booting C:\\MIBDEMO.EXE" in out_d
+               and absent and read_ny and ny_colors >= 100),
+        "movies_absent": absent,
         "rc": rc_d,
         "stop_reasons": tel_d["stop_reasons"],
         "newyork_read": read_ny,

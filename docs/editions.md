@@ -88,6 +88,7 @@ Both the Linux `win32hle` host (`src/runtime/mib_host.c`) and the Windows 32-bit
 --lang <auto|en|it|de|fr|ru>
 ```
 
+- On x64, `--lang auto` checks the process locale, then the disc and install `Setup.lid` files. With no recognized preference or marker the Italian build now selects Italian. UK uses English. The [campaign client](campaign.md) selects the edition language explicitly.
 - **`--lang en`** selects LCID `0x0409` inside `MiB.exe`'s `.rsrc` `RT_STRING` table when servicing `USER32!LoadStringA`, so HUD pickup/status toasts, cheat confirmations, and CD/system dialogs render in native English even when lifting an Italian, German, or French executable.
 - **What `--lang` changes vs what comes from your retail disc assets**:
   - `RT_STRING` (`LoadStringA`) controls **runtime HUD notifications, cheat messages, CD prompt, and dialogs**.
@@ -117,7 +118,7 @@ Verify dual-architecture compilation and Unicorn leaf parity on your build with:
 python3 tools/check_lift.py --game-dir /path/to/your-mib --arch both
 ```
 
-*(Omit `--check-baseline` when testing a different regional build, because `data/baseline.json` pins exact function/line counts for `retail-it-1.00`.)*
+Both UK and Italian 1.00 have a `--check-baseline` comparison. It chooses by the installed executable digest and requires the corresponding module hashes. A new edition needs its own measured values before it can claim a match.
 
 ### Playable Demo (`MIBDEMO.EXE`) & `--demo` Mode
 

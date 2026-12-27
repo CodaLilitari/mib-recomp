@@ -98,7 +98,7 @@ Run the catalog, lift and checker in order after upgrading or switching editions
 
 The checker requires one complete result per requested address, the requested vector count and a consistent child exit status. Known differences are scoped by executable and module. The English address table maps the 23 recorded EXE exceptions to their [Italian counterparts](editions.md). A known difference still counts as a difference. A previously reported 419-function run omitted three results and fails the current completeness rule.
 
-*(Omit `--check-baseline` when verifying `retail-en-1.00` or another regional build, because `data/baseline.json` pins exact function/line counts for `retail-it-1.00`.)*
+Use `--check-baseline` with either verified retail 1.00 edition. The checker selects the measured values using the executable SHA-256 and also checks the libraries. For the extended sweep add `--arch both --count 419`. This selects 419 EXE addresses plus the usual 40 per DLL. [Secondary entries](bringup.md#secondary-entries) with skipped CPU vectors have limited coverage.
 
 ### Pipeline CLI flags
 
@@ -173,12 +173,16 @@ Environment overrides & CMake options for `build.cmd`:
 
 ### Option 2: Windows 64-bit `win32hle` (MinGW-w64 + SDL2)
 
-`CMakeLists.txt` also defines a `WIN32 AND MINGW` 64-bit `win32hle` target (linking `src/runtime/mib_host.c`, `src/runtime/mib_avi.c`, `win32hle/*.c`, `win32hle/win/*.c` with `-include posix.h`, `-Wl,--stack,16777216`, and the 4 `--wrap` hooks). It requires MinGW-w64 `pkg-config` packages for `sdl2` and `SDL2_ttf` (plus optional FFmpeg `libav*` controlled by `-DMIB_WITH_FFMPEG=ON|OFF`):
+The x64 MinGW-w64 target uses the same `win32hle` runtime as Linux. Use SDL2 and SDL2_ttf development libraries with `pkg-config`, or pass `-DMIB_MEDIA_SDK=...` pointing to a directory with `sdl`, `fonts` and `ffmpeg` subfolders. Each contains `include`, `lib` and `bin` for its package. Disable FFmpeg explicitly with `-DMIB_WITH_FFMPEG=OFF` when omitting it. Make the matching runtime DLLs available on `PATH`. CMake adapts drive-prefixed paths in a private build copy of the toolkit's path resolver.
 
 ```sh
 cmake -S . -B build-win64 -G Ninja -DPCRECOMP=../pcrecomp
 cmake --build build-win64 -j
 ```
+
+### Local automation on Linux and Windows x64
+
+Use `-DMIB_GEN_DIR=...` to point CMake at a specific edition's external `src/recomp/gen` directory. The [campaign guide](campaign.md) explains the optional `MIB_CAMPAIGN` build, how to control it over stdio, and how to verify all 33 sections. Regular builds exclude the test clock and protocol.
 
 ## Step 3A: Running on Linux (`build-linux/mib-recomp`)
 
@@ -285,7 +289,7 @@ build-win32\mib-recomp.exe --game-dir game --cd-dir D:\ --lang en
 
 ## Step 4: Automated multi-level regression suite (`tools/smoke_levels.py`)
 
-Run the stdlib-only 7-check regression suite on Linux (verifies `--test-gamepad`, `--lang en` vs `--lang it`, scripted warps through eight levels and observed K, L, X and J switches, combat/inventory/Options/Help, isolated `--save-dir` `Save0000.MiB` save/load round-trip, `--demo` missing-Movies boot, and FFmpeg `CREDITS.AVI` playback):
+Run the stdlib-only 7-check regression suite on Linux or MinGW-w64 (verifies `--test-gamepad`, `--lang en` vs `--lang it`, scripted warps through eight levels and observed K, L, X and J switches, combat/inventory/Options/Help, isolated `--save-dir` `Save0000.MiB` save/load round-trip, `--demo` missing-Movies boot, and FFmpeg `CREDITS.AVI` playback):
 
 ```sh
 python3 tools/smoke_levels.py --game-dir ./game --cd-dir /path/to/mib-disc

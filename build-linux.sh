@@ -122,3 +122,9 @@ echo "=== Linking $BUILD_DIR/mib-recomp ==="
     -o "$BUILD_DIR/mib-recomp"
 
 ls -lh "$BUILD_DIR/mib-recomp"
+
+# The normal player has neither a control pipe nor test timing overrides.
+if [[ ${MIB_CAMPAIGN:-0} == 1 ]]; then
+    # shellcheck source=tools/build_campaign.sh
+    source "$REPO_DIR/tools/build_campaign.sh"
+fi

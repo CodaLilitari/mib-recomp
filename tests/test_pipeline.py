@@ -10,6 +10,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import catalog
 import check_lift as check
+import check_aliases
 
 
 class CatalogTests(unittest.TestCase):
@@ -70,6 +71,55 @@ class CatalogTests(unittest.TestCase):
 
 
 class DifferentialTests(unittest.TestCase):
+    def test_secondary_entry_accounting(self):
+        def accepted(line, aliases=None, rc=0):
+            run = subprocess.CompletedProcess([], rc, stdout=line)
+            return check.parse_results(run, [1], 50, aliases)[-1]
+
+        line = 'ok sub_00000001 3/3 cases match (owner 00000002, 47 CPU fault/hang skips)'
+        self.assertTrue(accepted(line, {1: 2}))
+        self.assertFalse(accepted(line))
+        self.assertFalse(accepted(line, {1: 3}))
+        self.assertFalse(accepted('ok sub_00000001 50/50 cases match', {1: 2}))
+        for bad in [line.replace('47', '46'), line.replace('3/3', '4/3'),
+                    line.replace('3/3', '0/0').replace('47', '50')]:
+            self.assertFalse(accepted(bad, {1: 2}))
+        different = line.replace('ok', 'DIFF').replace('3/3', '2/3')
+        self.assertTrue(accepted(different, {1: 2}, 1))
+        self.assertFalse(accepted(different, {1: 2}))
+
+    def test_secondary_entry_identity(self):
+        stub = 'void sub_00000001(void) { g_alias_entry = 0x00000001u; sub_00000002(); }'
+        body = 'void sub_00000002(void) {\n /* 0x00000002: ret 0x10 */\n}\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            whole = directory / 'recomp_synthetic.c'
+            whole.write_text(stub + '\n' + body)
+            self.assertEqual(check_aliases.entries(directory, {1}), {1: (2, stub)})
+            self.assertEqual(check_aliases.entries(directory, {3}), {})
+            whole.write_text(stub + '\n' + stub)
+            with self.assertRaisesRegex(ValueError, 'ambiguous'):
+                check_aliases.entries(directory, {1})
+        self.assertIn('g_esp - 20u', check_aliases.unit(1, 2, stub, body))
+        for invalid in (body.replace('ret', 'call'), body + '/* 0x00000003: ret 4 */'):
+            with self.assertRaises(ValueError):
+                check_aliases.unit(1, 2, stub, invalid)
+        with self.assertRaises(ValueError):
+            check_aliases.unit(3, 2, stub, body)
+
+    def test_edition_baselines_require_matching_identity(self):
+        builds = json.loads(Path(check.DATA, 'known-builds.json').read_bytes())
+        for digest, build in builds.items():
+            summary = {'exe_sha256': digest, 'build': build['name']}
+            base = check.baseline_for(summary)
+            self.assertEqual(base['dispatch_entries'], 8941 if build['name'] == 'retail-en-1.00' else 8948)
+            self.assertEqual(base['modules']['mib']['source_sha256'], digest)
+            for field in ('dispatch_entries', 'lifted_bodies', 'alias_stubs'):
+                self.assertEqual(base[field], sum(m[field] for m in base['modules'].values()))
+            self.assertIsNone(check.baseline_for(dict(summary, exe_sha256='unknown')))
+            other = next(d for d in builds if d != digest)
+            self.assertIsNone(check.baseline_for(dict(summary, exe_sha256=other)))
+
     def test_exceptions_scoped_to_module_and_build(self):
         builds = json.loads(Path(check.DATA, 'known-builds.json').read_bytes())
         mib, rwl, _ = catalog.MODULES

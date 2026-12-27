@@ -1,5 +1,5 @@
 /*
- * Hand-written native Linux 64-bit HLE_BASED host for Men in Black: The Game (1997).
+ * Hand-written Linux and MinGW-w64 HLE_BASED host for Men in Black: The Game (1997).
  * NOT auto-generated.
  *
  * Maps the user's retail (or MIBDEMO) PE32 binaries directly from --game-dir
@@ -40,6 +40,17 @@
 #include "mib_avi.h"
 #include "mib_build.h"
 #include "mib_identity.h"
+
+#ifdef _WIN32
+/* MinGW's CRT has no strcasestr. These tests only look for ASCII markers. */
+static const char *mib_find_ci(const char *text, const char *key) {
+    size_t n = strlen(key);
+    if (!n) return text;
+    for (; *text; ++text) if (!strncasecmp(text, key, n)) return text;
+    return NULL;
+}
+#define strcasestr mib_find_ci
+#endif
 
 #define BASE_MIB        0x00400000u
 #define BASE_RWL21      0x10400000u
@@ -252,6 +263,9 @@ static uint16_t resolve_target_lcid(const char *lang_arg, const char *game_dir, 
     }
     if (lcid_from_setup_lid(cd_dir, &lcid))   return lcid;
     if (lcid_from_setup_lid(game_dir, &lcid)) return lcid;
+    /* A full data install may omit the original disc's Setup.lid. Use
+     * the verified translation's language before the general fallback. */
+    if (!strcmp(MIB_BUILD_ID, "retail-it-1.00")) return LCID_IT;
     return LCID_EN;
 }
 
@@ -2147,7 +2161,9 @@ int main(int argc, char **argv) {
     signal(SIGSEGV, crash_handler);
     signal(SIGFPE,  crash_handler);
     signal(SIGABRT, crash_handler);
+#ifdef SIGBUS
     signal(SIGBUS,  crash_handler);
+#endif
 
     g_start_ns = hle_mono_ns();
     hle_mem_init();

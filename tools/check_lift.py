@@ -35,6 +35,7 @@ DATA = os.path.join(ROOT, 'data')
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from catalog import (catalog_tools, find_module_file, generated_hashes,  # noqa: E402
                      select_modules, sha256_file, verified_catalog)
+import check_aliases  # noqa: E402
 
 COMMON_FLAGS = [
     '-O0',
@@ -68,7 +69,7 @@ def generated_c_files(selected):
     return files + [dispatch]
 
 
-def compile_all(selected, mode, cc='gcc'):
+def compile_all(selected, mode, cc='gcc', jobs=None):
     files = generated_c_files(selected)
     flags = ARCH_FLAGS[mode]
     with tempfile.TemporaryDirectory() as out:
@@ -76,9 +77,9 @@ def compile_all(selected, mode, cc='gcc'):
             rel = os.path.relpath(path, GEN).replace(os.sep, '_')
             obj = os.path.join(out, rel + '.o')
             return subprocess.run([cc, *flags, '-c', path, '-o', obj],
-                                  capture_output=True, text=True)
+                                  capture_output=True, text=True, timeout=300)
 
-        with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
+        with ThreadPoolExecutor(jobs or min(4, os.cpu_count() or 1)) as pool:
             results = list(pool.map(one, files))
 
     bad = [(f, r.stderr) for f, r in zip(files, results) if r.returncode]
@@ -128,21 +129,24 @@ def load_known_diffs(mod, summary):
     return {int(k, 16): v for k, v in raw.items() if int(k, 16) >> 20 == mod['base'] >> 20}
 
 
-def parse_results(run, picked, cases):
+def parse_results(run, picked, cases, aliases=None):
     """The pinned difftest exits 1 for differences and silently omits missing bodies."""
     seen, same, differ = set(), [], []
     valid = bool(picked) and cases > 0
     for line in run.stdout.splitlines():
         if not line.startswith(('ok ', 'DIFF')):
             continue
-        match = re.fullmatch(r'(ok|DIFF)\s+sub_([0-9a-fA-F]{8})\s+(\d+)/(\d+) cases match', line)
+        match = re.fullmatch(r'(ok|DIFF)\s+sub_([0-9a-fA-F]{8})\s+(\d+)/(\d+) cases match'
+                             r'(?: \(owner ([0-9A-F]{8}), (\d+) CPU fault/hang skips\))?', line)
         if not match:
             valid = False
             continue
-        outcome, address, n, total = match.groups()
+        outcome, address, n, total, owner, skips = match.groups()
         va = int(address, 16)
-        if (va in seen or int(total) != cases or int(n) > cases
-                or (outcome == 'ok') != (int(n) == cases)):
+        expected = (aliases or {}).get(va)
+        if (va in seen or int(total) + int(skips or 0) != cases or not 0 < int(total) <= cases
+                or (int(owner, 16) if owner else None) != expected or int(n) > int(total)
+                or (outcome == 'ok') != (int(n) == int(total))):
             valid = False
         seen.add(va)
         (same if outcome == 'ok' else differ).append(line)
@@ -169,18 +173,31 @@ def compare_module_leaves(mod, pe_path, count, seed, cases, summary):
         and not f.get('calls_to')
     ]
     picked = random.Random(seed).sample(leaves, min(count, len(leaves)))
-    cmd = [
-        sys.executable,
-        os.path.join(PCR, 'tools', 'lift', 'difftest.py'),
-        '-v',
-        '--seed', str(seed),
-        '--cases', str(cases),
-        '--pe', pe_path,
-        '--gen', os.path.join(GEN, mid),
-        *('%08X' % a for a in picked),
+    gen = Path(GEN, mid)
+    aliases = {a: owner for a, (owner, _) in check_aliases.entries(gen, set(picked)).items()}
+    groups = [
+        ([os.path.join(PCR, 'tools', 'lift', 'difftest.py'), '-v'], [a for a in picked if a not in aliases]),
+        ([str(Path(__file__).with_name('check_aliases.py')), '--toolkit', PCR], list(aliases)),
     ]
-    run = subprocess.run(cmd, capture_output=True, text=True)
-    same, differ, unreported, complete = parse_results(run, picked, cases)
+    same, differ, unreported, complete = [], [], 0, bool(picked)
+    outputs = []
+    for driver, addresses in groups:
+        if not addresses:
+            continue
+        cmd = [sys.executable, *driver, '--seed', str(seed), '--cases', str(cases),
+               '--pe', pe_path, '--gen', str(gen), *('%08X' % a for a in addresses)]
+        run = subprocess.run(cmd, capture_output=True, text=True, timeout=max(120, 20 * len(addresses)))
+        outputs.append(run)
+        passed, failed, missing, valid = parse_results(run, addresses, cases, aliases)
+        same.extend(passed)
+        differ.extend(failed)
+        unreported += missing
+        complete = complete and valid
+        for line in passed:
+            if 'CPU fault/hang skips' in line:
+                print('  [%s] %s' % (mid, line))
+        if not valid:
+            print('[difftest:%s] invalid or incomplete child report (exit %d)' % (mid, run.returncode))
     known_map = load_known_diffs(mod, summary)
     known_diffs = []
     unexpected_diffs = []
@@ -208,12 +225,11 @@ def compare_module_leaves(mod, pe_path, count, seed, cases, summary):
             unreported,
         )
     )
-    if not complete:
-        print('[difftest:%s] invalid or incomplete child report (exit %d)' % (mid, run.returncode))
     if not same or unexpected_diffs or not complete:
-        tail = (run.stdout[-800:] + '\n' + run.stderr[-800:]).strip()
-        if tail:
-            print(tail)
+        for run in outputs:
+            tail = (run.stdout[-800:] + '\n' + run.stderr[-800:]).strip()
+            if tail:
+                print(tail)
     return {
         'module': mid,
         'eligible_leaves': len(leaves),
@@ -226,17 +242,36 @@ def compare_module_leaves(mod, pe_path, count, seed, cases, summary):
         'unexpected_diffs': len(unexpected_diffs),
         'not_reported': unreported,
         'diff_lines': differ,
-        'returncode': run.returncode,
+        'returncode': int(bool(differ)) if complete else 2,
         'complete': complete,
     }
 
 
-def check_baseline(selected):
+def baseline_for(summary):
+    """Choose the measured counters by executable hash. Both editions share DLLs."""
+    base = json.loads(Path(DATA, 'baseline.json').read_bytes())
+    digest = summary.get('exe_sha256')
+    if digest == base['exe_sha256'] and summary.get('build') == base['build']:
+        return base
+    variant = base['edition_overrides'].get(summary.get('build'))
+    if not variant or digest != variant['exe_sha256']:
+        return None
+    mib = dict(base['modules']['mib'], **variant['mib'], source_sha256=digest)
+    base['modules']['mib'] = mib
+    base.update({k: v for k, v in variant.items() if k != 'mib'})
+    base['build'] = summary['build']
+    return base
+
+
+def check_baseline(selected, summary):
     base_path = os.path.join(DATA, 'baseline.json')
     if not os.path.exists(base_path):
         print('[baseline] missing data/baseline.json')
         return False
-    base = json.load(open(base_path, encoding='utf-8'))
+    base = baseline_for(summary)
+    if base is None:
+        print('[baseline] no baseline for this executable and edition')
+        return False
     mods_base = base.get('modules', {})
     moved = []
 
@@ -271,24 +306,11 @@ def check_baseline(selected):
                 moved.append(('%s.%s' % (mid, k), want_mod[k], v))
 
     if [m['id'] for m in selected] == ['mib', 'rwl21', 'rwdl8d21']:
-        summary_path = os.path.join(WORK, 'lift_summary.json')
-        if os.path.exists(summary_path):
-            summ = json.load(open(summary_path, encoding='utf-8'))
-            for k in (
-                'dispatch_entries',
-                'lifted_bodies',
-                'alias_stubs',
-                'added_outside_catalog',
-                'lift_errors',
-                'no_terminator',
-                'eh_catch_functions',
-                'unimplemented_total',
-                'chunks',
-                'compiled_units',
-                'generated_lines',
-            ):
-                if k in base and base[k] != summ.get(k):
-                    moved.append((k, base[k], summ.get(k)))
+        for k in ('dispatch_entries', 'lifted_bodies', 'alias_stubs', 'added_outside_catalog',
+                  'lift_errors', 'no_terminator', 'eh_catch_functions', 'unimplemented_total',
+                  'chunks', 'compiled_units', 'generated_lines', 'wrapper_lines'):
+            if base[k] != summary.get(k):
+                moved.append((k, base[k], summary.get(k)))
 
     for k, old, new in moved:
         print('baseline moved: %s was %r, now %r' % (k, old, new))
@@ -306,6 +328,7 @@ def main(argv=None):
     ap.add_argument('--exe-only', action='store_true', help='check MiB.exe only (shorthand for --modules mib)')
     ap.add_argument('--arch', choices=('flat32', 'based64', 'both'), default='both')
     ap.add_argument('--cc', default='gcc')
+    ap.add_argument('--jobs', type=int, help='parallel compiler processes (default up to four)')
     ap.add_argument('--count', type=int, default=60, help='leaf functions to test for MiB.exe')
     ap.add_argument('--dll-count', type=int, default=40, help='leaf functions to test per RenderWare DLL')
     ap.add_argument('--cases', type=int, default=50, help='random input vectors per function')
@@ -313,6 +336,10 @@ def main(argv=None):
     ap.add_argument('--skip-difftest', action='store_true')
     ap.add_argument('--check-baseline', action='store_true')
     a = ap.parse_args(argv)
+    if a.jobs is not None and a.jobs < 1:
+        ap.error('--jobs must be positive')
+    if not a.skip_difftest and min(a.count, a.dll_count, a.cases) < 1:
+        ap.error('function and vector counts must be positive')
 
     if a.game_dir:
         game_dir = os.path.abspath(a.game_dir)
@@ -326,7 +353,7 @@ def main(argv=None):
     modes = ('flat32', 'based64') if a.arch == 'both' else (a.arch,)
     ok = True
     for mode in modes:
-        _, _, m_ok = compile_all(selected, mode, cc=a.cc)
+        _, _, m_ok = compile_all(selected, mode, cc=a.cc, jobs=a.jobs)
         ok = ok and m_ok
 
     if not a.skip_difftest:
@@ -338,7 +365,7 @@ def main(argv=None):
             ok = ok and res['complete'] and res['matched'] > 0 and res['unexpected_diffs'] == 0
 
     if a.check_baseline:
-        ok = ok and check_baseline(selected)
+        ok = ok and check_baseline(selected, summary)
 
     return 0 if ok else 1
 

@@ -2,11 +2,19 @@
 
 ## Unreleased
 
+- Added a [normal-player ending test](docs/campaign.md#check-the-ordinary-player) that carries a verified victory save into the FFmpeg player. Added Linux tests of the C input and picture bridge with synthetic data.
+
+- Fixed Italian HUD and saved text when a full installation lacks the disc language marker and the process locale gives no preference. The campaign verifies every section against the selected language.
+- Tested the missing-movie case in a separate install view even when the full game directory contains AVIs. Require an explicit missing-movies indication and no decoder opens.
 - Bound catalogs, generated output and host startup to the selected binaries. Rebuilding after an edition change now invalidates stale inputs.
 - Checked differential reports for duplicate, missing and malformed results and child failures. Scoped recorded exceptions to the verified editions.
 - Added observed Agent X and J switches, stricter demo and credits checks, and explicit failure for unfinished scripts. Staggered save-dialog inputs after a missed click under load.
 - Fixed case-sensitive Windows file discovery, interactive native DirectDraw cursor forwarding and relative Linux capture paths. Capture I/O failures now stop the run.
-- Verified both editions with Linux scripted routes, Windows headless menu captures and deliberate cross-edition startup failures. Physical pointer behavior and a full campaign remain unverified.
+- Verified both editions with Linux scripted routes, Windows headless menu captures and deliberate cross-edition startup failures. Physical input still needs a hands-on check.
+- Completed a 33-section automated campaign on UK and Italian retail 1.00. The optional x64 tester and stdio MCP support controlled input, observations, optional frames and verifiable progress. See the [replay and movie checks](docs/campaign.md).
+- Added the MinGW-w64 media SDK path and isolated the Windows drive-path adaptation in the build directory. Both CMake builds can use external translations.
+- Restored the last held picture intervals in the FFmpeg player. Tested all 88 movies on both discs combined, including skip and timeout handling.
+- Added a UK baseline and checked the three secondary EXE entries that previously disappeared from the extended comparison. Faulting or timed-out CPU cases are counted separately for those entries.
 
 ## [0.3.0] - 2026-12-24
 

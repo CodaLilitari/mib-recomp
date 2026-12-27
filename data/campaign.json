@@ -1,0 +1,3739 @@
+{
+  "format": 1,
+  "parts": [
+    {
+      "id": "apartment",
+      "checks": [
+        {
+          "id": "apartment-hall",
+          "inputs": "up:42 6 left:9 3 space:2 12 up:8 6 space:2 16 up:16 6 up:10 4 left:11 4 up:39 3 up:10 5",
+          "expect": {
+            "level": "NEWYORK",
+            "shot": 1111,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -1.02,
+            "y": 5.097,
+            "z": 1.746,
+            "heading": 1
+          }
+        },
+        {
+          "id": "timed-device",
+          "inputs": "home:3 9 right:9 4 alt:9 alt+up:38 15 alt:5 alt+up:10 18 right:3 3 up:21 5 right:8 3 space:2 2 6 move@370,180:2 press@370,180:2",
+          "expect": {
+            "level": "NEWYORK",
+            "shot": 1112,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 17,
+            "item": "",
+            "x": -1.709,
+            "y": 5.097,
+            "z": 1.535,
+            "heading": -172
+          }
+        },
+        {
+          "id": "ammunition",
+          "inputs": "3 12 space:2 14 right:10 3 up:21 4 left:9 4 up:14 5 left:6 7 alt:11 alt+up:58 8 right:6 4 up:72 4 up:20 4 left:10 4 alt:10 alt+up:54 8 up:57 5 left:18 3 space:2 24 up:16 4 space:2 30",
+          "expect": {
+            "level": "NEWYORK",
+            "shot": 1121,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 19,
+            "item": "",
+            "x": -2.355,
+            "y": 5.097,
+            "z": -3.415,
+            "heading": 65
+          }
+        },
+        {
+          "id": "window",
+          "inputs": "right:20 3 up:16 4 left:2 3 space:2 17 left:6 4 up:11 4 right:5 4 space:2 18 left:10 3",
+          "expect": {
+            "level": "NEWYORK",
+            "shot": 1131,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 19,
+            "item": "",
+            "x": -3.959,
+            "y": 5.215,
+            "z": -3.369,
+            "heading": -6
+          }
+        },
+        {
+          "id": "fire-escape",
+          "inputs": "up:35 5 up:18 4 right:9 4 up:9 4 right:11 4 up:44 5 right:9 3 up:12 3 right:11 3 shift+up:19 5 shift+up:11 4",
+          "expect": {
+            "level": "NEWYORK",
+            "shot": 1191,
+            "health": 85,
+            "weapon": "GUN01",
+            "ammo": 19,
+            "item": "",
+            "x": -4.068,
+            "y": 3.44,
+            "z": -2.118,
+            "heading": -5
+          }
+        }
+      ]
+    },
+    {
+      "id": "pursuit",
+      "checks": [
+        {
+          "id": "dumpster",
+          "inputs": "ctrl+up:10 20",
+          "expect": {
+            "level": "NEWYORK",
+            "shot": 1141,
+            "health": 85,
+            "weapon": "GUN01",
+            "ammo": 19,
+            "item": "",
+            "x": -4.297,
+            "y": 0.158,
+            "z": -0.208,
+            "heading": -40
+          }
+        },
+        {
+          "id": "alley",
+          "inputs": "left:1 3 alt:5 alt+up:55 3 right:7 3 alt:5 alt+up:55 9 home:2 4 left:3 3 alt:5 alt+up:10 12 up:22 4 right:12 4 up:28 4 home:2 3 right:1 3 alt:7 alt+up:49 8 alt:7 alt+up:10 10 shift+up:44 4 up:11 4 space:2 17 20 home:2 3 left:2 4 shift+up:32 5",
+          "expect": {
+            "level": "NEWYORK",
+            "shot": 1161,
+            "health": 73,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -5.11,
+            "y": -0.003,
+            "z": -10.626,
+            "heading": -179
+          }
+        },
+        {
+          "id": "crates",
+          "inputs": "shift+up:41 3 alt:4 alt+up:12 10 20 right:2 4 shift+up:56 3 alt+left:57 alt+up:42 3 6 up:12 3 alt+up:50 alt+left:52 alt+left:97 20 space:2 28 left:2 3 home:2 3 alt:7 alt+up:11 16 home:2 3 space:2 36 up:10 alt+left:45 13 space:2 32 home:2 4 caps:2 4 click@574,356 caps:2 2 alt+up:110 10 up:20 4 space:2 35 home:2 5 home:2 3 right:3 4 up:45 5 left:2 3 ctrl+up:10 31 up:11 4 ctrl+up:23",
+          "expect": {
+            "level": "NEWYORK",
+            "shot": 1172,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -5.909,
+            "y": 0.867,
+            "z": -20.026,
+            "heading": -158
+          }
+        },
+        {
+          "id": "ladder",
+          "inputs": "20 left:7 4 ctrl+up:8 25 left:10 4 ctrl+up:8 25 left:1 4 up:24 4 left:6 4 ctrl+up:8 27 right:7 4 ctrl+up:8 26 right:6 4 ctrl+up:8 25 right:13 4 ctrl+up:8 25 left:10 3 space:2 27",
+          "expect": {
+            "level": "NEWYORK",
+            "shot": 1181,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -7.611,
+            "y": 7.45,
+            "z": -17.712,
+            "heading": -89
+          }
+        },
+        {
+          "id": "first-landing",
+          "inputs": "1 shift+up:52 4 shift+up:24 5 up:23 4 ctrl+up:10 27",
+          "expect": {
+            "level": "NEWYORK",
+            "shot": 1151,
+            "health": 64,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -16.776,
+            "y": 7.45,
+            "z": -17.477,
+            "heading": -93
+          }
+        },
+        {
+          "id": "second-landing",
+          "inputs": "left:10 3 shift+up:34 4 right:7 3 shift+up:36 4 right:9 3 shift+up:30 4 right:10 3 shift+up:30 4 left:10 3 up:23 4 5 ctrl+up:12 23",
+          "expect": {
+            "level": "NEWYORK",
+            "shot": 1201,
+            "health": 28,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -25.617,
+            "y": 7.45,
+            "z": -17.662,
+            "heading": -90
+          }
+        }
+      ]
+    },
+    {
+      "id": "rooftop",
+      "checks": [
+        {
+          "id": "after-fight",
+          "inputs": "caps:2 5 click@575,351 caps:2 3 left:3 2 up:12 alt+left:20 up:7 alt+left:15 up:7 alt+left:15 5 5 right:5 3 up:10 alt+left:17 5 5 right:7 3 up:8 alt+left:15 alt+right:18 2 5 up:8 alt+left:15 2 alt+left:16 2 2 2 alt+right:14 2 2 alt+right:13 2 2 alt+left:13 2 2 2 2 alt+left:15 2 2 2 alt+right:13 2 2 2 5 up:8 alt+left:12 alt+left:16 5 5 right:9 3 up:18 alt+left:12 alt+left:17 5 2 2 up:8 left:7 3 up:6 alt+left:14 2 2 alt+right:18 5 5 up:8 alt+left:15 2 2 2 2 2 alt+left:11 caps:2 4 click@490,348 caps:2 3 alt+left:17 2 2 2 2 2 5 caps:2 4 click@490,348 caps:2 3 right:11 3 2 right:6 3 2 2 right:3 3 up:12 2 up:13 2 left:3 3 2 2 2 2 up:13 right:6 3 up:8 alt+left:18 26 space:2 46",
+          "expect": {
+            "level": "NEWYORK",
+            "shot": 1201,
+            "health": 10,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -25.049,
+            "y": 7.45,
+            "z": -17.468,
+            "heading": -13
+          }
+        },
+        {
+          "id": "idol",
+          "inputs": "up:9 4 space:2 38",
+          "expect": {
+            "level": "NEWYORK",
+            "shot": 1201,
+            "health": 10,
+            "weapon": "",
+            "ammo": 0,
+            "item": "OLMECIDOL",
+            "x": -25.103,
+            "y": 7.45,
+            "z": -17.235,
+            "heading": -13
+          }
+        },
+        {
+          "id": "headquarters",
+          "inputs": "110 112",
+          "expect": {
+            "level": "HQ",
+            "shot": 1013,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 2.703,
+            "y": 0.0,
+            "z": 5.918,
+            "heading": -91
+          }
+        }
+      ]
+    },
+    {
+      "id": "briefing",
+      "checks": [
+        {
+          "id": "briefing-room",
+          "inputs": "shift+up:21 4 right:10 3 shift+up:68 4 left:10 3 shift+up:35 5",
+          "expect": {
+            "level": "HQ",
+            "shot": 1071,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -1.357,
+            "y": 0.0,
+            "z": 0.077,
+            "heading": -177
+          }
+        },
+        {
+          "id": "armory",
+          "inputs": "click@299,210 25 caps:2 4 caps:2 3 right:3 3 shift+up:22 4 right:10 3 shift+up:70 4 left:9 3 shift+up:32 4 space:2 19",
+          "expect": {
+            "level": "HQ",
+            "shot": 1081,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 3.35,
+            "y": 0.0,
+            "z": 6.795,
+            "heading": 5
+          }
+        },
+        {
+          "id": "arm-cannon",
+          "inputs": "click@237,405 6 click@237,405 6 click@237,405 6 click@392,405 8",
+          "expect": {
+            "level": "HQ",
+            "shot": 1013,
+            "health": 100,
+            "weapon": "GUN03",
+            "ammo": 3,
+            "item": "",
+            "x": 3.35,
+            "y": 0.0,
+            "z": 6.795,
+            "heading": 5
+          }
+        },
+        {
+          "id": "transport",
+          "inputs": "right:11 3 shift+up:29 4 right:10 3 shift+up:77 4 home:2 4 left:10 3 shift+up:21 4 right:10 3 shift+up:59 4 left:10 3 shift+up:27 4 right:10 3 shift+up:21 4 left:7 3 up:20 4 left:3 3 shift+up:45 4 left:4 3 shift+up:29 4",
+          "expect": {
+            "level": "HQ",
+            "shot": 1062,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "",
+            "x": -6.463,
+            "y": 0.0,
+            "z": -0.039,
+            "heading": -90
+          }
+        },
+        {
+          "id": "landing-pad",
+          "inputs": "shift+up:83 8",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1211,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "",
+            "x": 5.911,
+            "y": 0.0,
+            "z": -17.647,
+            "heading": 177
+          }
+        }
+      ]
+    },
+    {
+      "id": "station",
+      "checks": [
+        {
+          "id": "flare",
+          "inputs": "left:20 3 shift+up:80 4 left:2 3 shift+up:18 4 space:2 16 up:18 4 left:10 3 up:12 4 right:4 3 shift+up:21 4 right:7 3 space:2 16 up:12 4 right:5 3 up:24 4 right:5 3 space:2 20 space:2 28 space:2 32",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1231,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "FLARE",
+            "x": 3.764,
+            "y": 0.0,
+            "z": -6.837,
+            "heading": -177
+          }
+        },
+        {
+          "id": "dorm-key",
+          "inputs": "right:13 3 up:27 4 space:2 21 up:12 4 right:6 3 up:18 4 right:11 3 space:2 23 left:8 3 shift+up:61 4 up:12 3 space:2 15 up:24 4 right:12 3 up:20 4 space:2 28",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1261,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "DORMKEY",
+            "x": 4.843,
+            "y": 0.0,
+            "z": 1.505,
+            "heading": -117
+          }
+        },
+        {
+          "id": "dormitory",
+          "inputs": "right:13 3 up:31 4 caps:2 4 click@589,82 4 caps:2 4 up:12 4 right:11 3 shift+up:55 4 right:6 3 space:2 29 left:6 3 up:17 4 right:7 3 up:11 4",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1271,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "DORMKEY",
+            "x": 11.109,
+            "y": 0.0,
+            "z": -0.035,
+            "heading": 97
+          }
+        },
+        {
+          "id": "ice-axe",
+          "inputs": "right:1 3 up:32 4 right:9 3 space:2 20 up:20 4 left:8 3 up:10 4 space:2 32",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1352,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "ICEAXE",
+            "x": 12.501,
+            "y": 0.0,
+            "z": 1.443,
+            "heading": 65
+          }
+        },
+        {
+          "id": "barracks",
+          "inputs": "left:15 3 up:23 4 right:4 3 space:2 30",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1271,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "ICEAXE",
+            "x": 12.25,
+            "y": 0.0,
+            "z": 0.1,
+            "heading": 177
+          }
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "checks": [
+        {
+          "id": "shotgun",
+          "inputs": "right:10 3 up:22 4 right:10 3 up:16 4 left:7 3 space:2 24 left:2 3 up:22 4 right:2 3 up:12 4 right:10 3 up:18 4 space:2 30 space:2 24 left:12 3 up:11 4 space:2 32 caps:2 5 click@180,348 caps:2 3 left:11 3 up:18 4",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1291,
+            "health": 100,
+            "weapon": "SHOTGUN",
+            "ammo": 6,
+            "item": "ICEAXE",
+            "x": 14.301,
+            "y": 0.0,
+            "z": 0.395,
+            "heading": -101
+          }
+        },
+        {
+          "id": "kitchen",
+          "inputs": "left:11 3 up:12 4 space:2 25 space:2 25 space:2 27 right:11 3 space:2 30 up:24 4 space:2 23 right:8 3 up:31 4 left:10 3 space:2 25 right:20 3 space:2 24 up:22 4 left:16 3 down:18 1 alt:5 alt+up:18 alt+up:36 4 9",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1282,
+            "health": 100,
+            "weapon": "SHOTGUN",
+            "ammo": 3,
+            "item": "",
+            "x": 14.561,
+            "y": 0.0,
+            "z": -0.295,
+            "heading": -125
+          }
+        },
+        {
+          "id": "cellar",
+          "inputs": "right:4 3 up:17 4 right:12 3 space:2 25 up:5 4 space:2 23 right:10 3 up:13 4 left:10 3 up:13 4 left:9 3 up:9 4",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1311,
+            "health": 100,
+            "weapon": "SHOTGUN",
+            "ammo": 3,
+            "item": "",
+            "x": 14.572,
+            "y": 0.0,
+            "z": -1.118,
+            "heading": -82
+          }
+        },
+        {
+          "id": "meat",
+          "inputs": "up:12 4 space:2 39 up:10 4 space:2 29 home:2 3 home:2 3 caps:2 4 click@531,98 caps:2 3 left:3 3 space:2 37 up:7 4 space:2 28",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1311,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "MEAT",
+            "x": 13.962,
+            "y": 0.0,
+            "z": -0.964,
+            "heading": -57
+          }
+        },
+        {
+          "id": "generator",
+          "inputs": "left:18 3 up:16 4 left:8 3 up:22 4 alt:8 alt+up:55 7 alt:6 alt+up:83 18 left:1 3 shift+up:35 4 space:2 25 right:15 3 space:2 24 click@468,312 12 click@468,312 10",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1322,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 13,
+            "item": "",
+            "x": 14.58,
+            "y": 0.0,
+            "z": -6.7,
+            "heading": 8
+          }
+        },
+        {
+          "id": "boardwalk",
+          "inputs": "space:2 22 right:6 3 up:17 4 space:2 26 right:1 3 shift+up:37 4 left:12 3 up:16 4 right:10 3 space:2 23 up:8 4 space:2 26 right:10 4 up:35 4 space:2 27 left:2 3 up:26 4 right:2 3 up:34 4 right:5 3 space:2 22 left:6 3 shift+up:56 4",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1254,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "",
+            "x": 6.006,
+            "y": 0.0,
+            "z": -0.186,
+            "heading": -95
+          }
+        }
+      ]
+    },
+    {
+      "id": "infirmary",
+      "checks": [
+        {
+          "id": "bowl",
+          "inputs": "left:1 3 shift+up:63 4 right:10 3 up:17 4 caps:2 5 click@593,82 caps:2 4 left:5 3 space:2 25 right:10 3 space:2 24 left:8 3 up:11 4 caps:2 5 click@478,87 caps:2 3 left:4 3 up:12 4 delete:2 61",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1331,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "",
+            "x": 0.497,
+            "y": 0.0,
+            "z": -1.692,
+            "heading": -174
+          }
+        },
+        {
+          "id": "telegraph",
+          "inputs": "42 left:12 3 up:28 4 space:2 29 left:5 3 up:15 4 right:8 3 up:27 4 left:16 3 up:14 4 right:8 3 up:10 4 right:8 3 up:34 4 right:8 3 up:6 4 space:2 29 up:10 4 space:2 32 right:5 3 up:28 4 space:2 24 click@227,199 31 163",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1332,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "",
+            "x": -0.092,
+            "y": 0.0,
+            "z": -2.394,
+            "heading": 134
+          }
+        },
+        {
+          "id": "infirmary-door",
+          "inputs": "space:2 23 left:20 3 up:19 4 left:5 3 up:22 4 left:10 3 up:33 4 right:5 3 space:2 22 right:10 3 up:12 4 right:6 3 up:35 4 left:6 3 caps:2 4 click@592,93 caps:2 4 space:2 24 home:2 4 home:2 4 alt:6 alt+up:15 12 up:16 4",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1361,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -0.659,
+            "y": 0.0,
+            "z": 1.1,
+            "heading": -7
+          }
+        },
+        {
+          "id": "injector",
+          "inputs": "caps:2 4 click@180,347 caps:2 3 up:15 4 right:9 3 up:61 4 left:19 3 down:25 2 alt:5 alt+up:19 15 down:18 2 alt:4 alt+up:44 18 up:12 4 space:2 30 caps:2 4 click@431,192 caps:2 4 space:2 32",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1362,
+            "health": 88,
+            "weapon": "SHOTGUN",
+            "ammo": 6,
+            "item": "INJECTOR",
+            "x": -3.641,
+            "y": 0.0,
+            "z": 1.447,
+            "heading": 83
+          }
+        },
+        {
+          "id": "treatment",
+          "inputs": "shift+up:36 4 caps:2 4 caps:2 4 left:11 3 up:31 4 space:2 35 22",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1255,
+            "health": 88,
+            "weapon": "SHOTGUN",
+            "ammo": 6,
+            "item": "",
+            "x": -0.501,
+            "y": 0.0,
+            "z": 0.345,
+            "heading": 176
+          }
+        },
+        {
+          "id": "terminal-room",
+          "inputs": "up:11 4 right:10 3 shift+up:76 4 left:10 3 shift+up:58 4 caps:2 4 click@593,88 caps:2 3 space:2 24 left:4 3 shift+up:12 4 right:11 3 up:9 4 space:2 26 left:13 3 up:25 4 space:2 28 right:16 3 up:19 4 left:8 3 space:2 24 right:7 3 up:29 4 left:6 3",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1231,
+            "health": 88,
+            "weapon": "SHOTGUN",
+            "ammo": 6,
+            "item": "DORMKEY",
+            "x": 4.206,
+            "y": 0.0,
+            "z": -7.215,
+            "heading": -97
+          }
+        }
+      ]
+    },
+    {
+      "id": "surveillance",
+      "checks": [
+        {
+          "id": "computer",
+          "inputs": "space:2 24 click@154,175 5 d:2 1 a:2 1 i:2 1 s:2 1 y:2 2 enter:2 10 click@128,362 10 click@131,292 16",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1233,
+            "health": 88,
+            "weapon": "SHOTGUN",
+            "ammo": 6,
+            "item": "DORMKEY",
+            "x": 4.206,
+            "y": 0.0,
+            "z": -7.215,
+            "heading": -109
+          }
+        },
+        {
+          "id": "monitor",
+          "inputs": "click@591,450 9 left:15 3 up:25 4 left:7 3 space:2 23 up:14 4 right:1 3 shift+up:27 4 space:2 25 click@391,352 20",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1226,
+            "health": 88,
+            "weapon": "SHOTGUN",
+            "ammo": 6,
+            "item": "DORMKEY",
+            "x": 7.729,
+            "y": 0.0,
+            "z": -6.117,
+            "heading": 60
+          }
+        },
+        {
+          "id": "ice",
+          "inputs": "space:2 21 right:16 3 shift+up:25 4 space:2 24 left:8 3 shift+up:62 4 shift+up:47 4 4 right:6 3 alt:6 alt+up:31 8 left:5 3 shift+up:56 4 left:10 3 shift+up:52 4 space:2 23 left:4 3 up:45 4 up:21 4 space:2 24 up:33 4 left:8 3 up:10 4 right:11 3 up:10 4 left:2 3 up:24 4 right:2 3 up:10 4",
+          "expect": {
+            "level": "ARCTIC",
+            "shot": 1342,
+            "health": 76,
+            "weapon": "SHOTGUN",
+            "ammo": 5,
+            "item": "",
+            "x": 14.678,
+            "y": 0.0,
+            "z": -3.416,
+            "heading": -174
+          }
+        },
+        {
+          "id": "underground",
+          "inputs": "caps:2 4 click@490,347 caps:2 4 right:1 3 up:45 4 right:10 3 shift+up:45 4 38 15",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1371,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 1.054,
+            "y": 0.0,
+            "z": -0.564,
+            "heading": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "corridors",
+      "checks": [
+        {
+          "id": "sublevel",
+          "inputs": "shift+up:59 4 right:10 3 up:66 4 right:10 3 shift+up:73 4 space:2 30 up:24 4",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1381,
+            "health": 100,
+            "weapon": "SHOTGUN",
+            "ammo": 5,
+            "item": "",
+            "x": -1.888,
+            "y": 0.0,
+            "z": -4.237,
+            "heading": -175
+          }
+        },
+        {
+          "id": "passage",
+          "inputs": "right:11 3 shift+up:76 4 right:10 3 alt:8 alt+up:68 12 shift+up:64 4 space:2 22 up:35 4",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1391,
+            "health": 100,
+            "weapon": "SHOTGUN",
+            "ammo": 2,
+            "item": "",
+            "x": 4.471,
+            "y": 0.0,
+            "z": 4.339,
+            "heading": 15
+          }
+        },
+        {
+          "id": "newt",
+          "inputs": "left:8 3 shift+up:36 4 right:30 3 shift+up:55 4 up:37 4 right:9 3 shift+up:33 4 right:11 3 alt:8 alt+up:33 10 up:15 3",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1393,
+            "health": 88,
+            "weapon": "SHOTGUN",
+            "ammo": 0,
+            "item": "",
+            "x": 9.422,
+            "y": 0.0,
+            "z": -0.469,
+            "heading": -3
+          }
+        },
+        {
+          "id": "flare-ready",
+          "inputs": "space:2 18 up:24 4 caps:2 5 click@427,85 caps:2 3 right:3 3 space:2 25 up:18 5",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1393,
+            "health": 76,
+            "weapon": "SHOTGUN",
+            "ammo": 0,
+            "item": "FLARE",
+            "x": 9.589,
+            "y": 0.0,
+            "z": -0.257,
+            "heading": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "probes",
+      "checks": [
+        {
+          "id": "four-probes",
+          "inputs": "space:2 27 up:10 4 left:10 3 shift+up:22 4 right:9 3 shift+up:49 4",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1413,
+            "health": 76,
+            "weapon": "SHOTGUN",
+            "ammo": 0,
+            "item": "FLARE",
+            "x": 11.57,
+            "y": 0.0,
+            "z": 5.441,
+            "heading": 8
+          }
+        },
+        {
+          "id": "stingers",
+          "inputs": "left:3 3 up:24 4",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1431,
+            "health": 76,
+            "weapon": "SHOTGUN",
+            "ammo": 0,
+            "item": "FLARE",
+            "x": 11.158,
+            "y": 0.0,
+            "z": 7.435,
+            "heading": 5
+          }
+        },
+        {
+          "id": "junction",
+          "inputs": "up:33 4 space:2 28 right:11 3 shift+up:37 4 left:9 3 shift+up:30 4 left:11 3 up:34 4",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1433,
+            "health": 76,
+            "weapon": "SHOTGUN",
+            "ammo": 0,
+            "item": "FLARE",
+            "x": 8.901,
+            "y": 0.0,
+            "z": 10.871,
+            "heading": 86
+          }
+        },
+        {
+          "id": "central-chamber",
+          "inputs": "space:2 29 up:15 4 caps:2 4 click@65,180 caps:2 4 space:2 23 up:21 4",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1441,
+            "health": 76,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "FLARE",
+            "x": 10.854,
+            "y": 0.0,
+            "z": 10.616,
+            "heading": 103
+          }
+        },
+        {
+          "id": "security-room",
+          "inputs": "right:1 3 shift+up:23 4 right:9 3 up:10 4 left:9 3 space:2 23 up:15 3 home:2 3 home:2 3 home:2 3 end:2 3",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1481,
+            "health": 76,
+            "weapon": "",
+            "ammo": 0,
+            "item": "FLARE",
+            "x": 14.188,
+            "y": 0.0,
+            "z": 10.407,
+            "heading": 98
+          }
+        }
+      ]
+    },
+    {
+      "id": "keys",
+      "checks": [
+        {
+          "id": "alien-defeated",
+          "inputs": "up:24 alt+left:18 alt+left:16 up:7 alt+left:14 alt+left:13 2 up:7 left:4 3 2 2 2 2 alt+left:18 5 5 left:3 3 up:9 alt+right:12 2 2 alt+right:11 2 2 2 2 2 alt+left:15 alt+right:14 alt+left:18 alt+right:18 2 2 left:3 3 left:3 3 up:6 2 2 up:7 left:3 3 caps:2 4 click@490,348 caps:2 3 2 alt+left:13 left:4 3 5 left:4 3 up:8 alt+left:13 alt+right:17 5 5 up:7 alt+left:12 alt+left:11 5 5 up:10 alt+left:11 2 2 alt+left:18 alt+right:17 5 5 up:6 alt+left:17 alt+right:18 20",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1481,
+            "health": 45,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 14.477,
+            "y": 0.0,
+            "z": 10.304,
+            "heading": -79
+          }
+        },
+        {
+          "id": "red-key",
+          "inputs": "up:8 4 space:2 26 caps:2 5 click@572,350 click@67,187 click@525,194 caps:2 3",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1481,
+            "health": 69,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "ALIENREDKEY",
+            "x": 14.281,
+            "y": 0.0,
+            "z": 10.343,
+            "heading": -61
+          }
+        },
+        {
+          "id": "lab",
+          "inputs": "right:2 3 space:2 26 up:22 4 right:10 3 shift+up:10 4 right:10 3 up:25 4 left:12 3 up:27 4 left:10 3 up:42 5 right:9 3 up:25 4 left:11 3 shift+up:21 4 space:2 26 up:20 4",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1451,
+            "health": 79,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "ALIENREDKEY",
+            "x": 12.33,
+            "y": 0.0,
+            "z": 13.244,
+            "heading": 19
+          }
+        },
+        {
+          "id": "console",
+          "inputs": "right:3 3 alt:8 alt+up:118 4 12 left:10 3 up:9 4 space:2 23 right:11 3 up:57 4 right:4 3 space:2 26 caps:2 5 caps:2 4 right:7 3 space:2 26",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1451,
+            "health": 79,
+            "weapon": "GUN01",
+            "ammo": 14,
+            "item": "ALIENCONTAINER",
+            "x": 11.936,
+            "y": 0.0,
+            "z": 15.343,
+            "heading": -105
+          }
+        },
+        {
+          "id": "blue-key",
+          "inputs": "left:11 3 up:21 4 space:2 27 caps:2 5 click@473,190 caps:2 4 left:20 3 shift+up:36 4",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1451,
+            "health": 79,
+            "weapon": "GUN01",
+            "ammo": 14,
+            "item": "ALIENBLUEKEY",
+            "x": 12.171,
+            "y": 0.0,
+            "z": 13.105,
+            "heading": 174
+          }
+        }
+      ]
+    },
+    {
+      "id": "evacuation",
+      "checks": [
+        {
+          "id": "second-lab",
+          "inputs": "space:2 26 up:17 4 left:11 3 up:34 4 left:10 3 space:2 23 up:22 4",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1461,
+            "health": 79,
+            "weapon": "GUN01",
+            "ammo": 14,
+            "item": "ALIENBLUEKEY",
+            "x": 10.503,
+            "y": 0.0,
+            "z": 13.201,
+            "heading": -15
+          }
+        },
+        {
+          "id": "ventilation",
+          "inputs": "left:1 3 alt:8 alt+up:64 17 alt:8 alt+up:12 17 up:70 4 right:4 3 space:2 18",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1462,
+            "health": 79,
+            "weapon": "GUN01",
+            "ammo": 10,
+            "item": "",
+            "x": 10.223,
+            "y": 0.0,
+            "z": 15.866,
+            "heading": -49
+          }
+        },
+        {
+          "id": "central-return",
+          "inputs": "click@320,92 6 2 9 space:2 12 right:16 3 shift+up:35 4 left:3 3 space:2 26 up:21 4",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1441,
+            "health": 79,
+            "weapon": "GUN01",
+            "ammo": 10,
+            "item": "",
+            "x": 10.78,
+            "y": 0.0,
+            "z": 11.633,
+            "heading": 178
+          }
+        },
+        {
+          "id": "platform",
+          "inputs": "left:5 3 shift+up:18 4 left:4 3 up:20 4 space:2 18 up:18 4 home:2 3 home:2 3 left:2 3 alt+left:100 7 right:4 3 alt+left:77 7 right:6 3 up:18 3 left:5 3 shift+up:18 4 right:9 3 shift+up:21 4 left:2 3 up:13 3 left:11 3 up:35 4 up:10 4",
+          "expect": {
+            "level": "UNDERGND",
+            "shot": 1432,
+            "health": 79,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 7.328,
+            "y": 0.15,
+            "z": 7.763,
+            "heading": -100
+          }
+        },
+        {
+          "id": "escape-hq",
+          "inputs": "space:2 30",
+          "expect": {
+            "level": "HQ",
+            "shot": 1013,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 2.703,
+            "y": 0.0,
+            "z": 5.918,
+            "heading": -91
+          }
+        }
+      ]
+    },
+    {
+      "id": "redeployment",
+      "checks": [
+        {
+          "id": "debrief",
+          "inputs": "shift+up:21 4 right:10 3 shift+up:68 4 left:10 3 shift+up:35 5",
+          "expect": {
+            "level": "HQ",
+            "shot": 1071,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -1.357,
+            "y": 0.0,
+            "z": 0.077,
+            "heading": -177
+          }
+        },
+        {
+          "id": "armory-return",
+          "inputs": "click@299,210 25 caps:2 4 caps:2 3 right:3 3 shift+up:22 4 right:10 3 shift+up:70 4 left:9 3 shift+up:32 4 space:2 19",
+          "expect": {
+            "level": "HQ",
+            "shot": 1081,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 3.35,
+            "y": 0.0,
+            "z": 6.795,
+            "heading": 5
+          }
+        },
+        {
+          "id": "rearmed",
+          "inputs": "click@237,405 6 click@237,405 6 click@237,405 6 click@392,405 8",
+          "expect": {
+            "level": "HQ",
+            "shot": 1013,
+            "health": 100,
+            "weapon": "GUN03",
+            "ammo": 3,
+            "item": "",
+            "x": 3.35,
+            "y": 0.0,
+            "z": 6.795,
+            "heading": 5
+          }
+        },
+        {
+          "id": "shuttle",
+          "inputs": "right:11 3 shift+up:29 4 right:10 3 shift+up:77 4 home:2 4 left:10 3 shift+up:21 4 right:10 3 shift+up:59 4 left:10 3 shift+up:27 4 right:10 3 shift+up:21 4 left:7 3 up:20 4 left:3 3 shift+up:45 4 left:4 3 shift+up:29 4",
+          "expect": {
+            "level": "HQ",
+            "shot": 1062,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "",
+            "x": -6.463,
+            "y": 0.0,
+            "z": -0.039,
+            "heading": -90
+          }
+        },
+        {
+          "id": "dock",
+          "inputs": "shift+up:83 8",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1501,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "AMULET",
+            "x": 0.124,
+            "y": 0.104,
+            "z": -0.075,
+            "heading": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "hospital",
+      "checks": [
+        {
+          "id": "guard-post",
+          "inputs": "up:99 5 right:1 3 up:53 4 60 right:4 3 up:13 3 left:5 3 up:59 3 240 right:1 3 up:49 4",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1503,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "AMULET",
+            "x": -0.036,
+            "y": 0.16,
+            "z": 8.123,
+            "heading": -6
+          }
+        },
+        {
+          "id": "town-square",
+          "inputs": "space:2 20 shift+up:48 4 right:3 3 shift+up:51 4 left:4 3 shift+up:66 4",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1537,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "AMULET",
+            "x": -1.498,
+            "y": 0.104,
+            "z": 24.904,
+            "heading": -4
+          }
+        },
+        {
+          "id": "clinic",
+          "inputs": "right:11 3 shift+up:47 4 left:4 3 up:15 3 space:2 26 up:30 4 left:12 3 up:62 4",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1582,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "AMULET",
+            "x": -7.623,
+            "y": 0.0,
+            "z": 26.113,
+            "heading": -10
+          }
+        },
+        {
+          "id": "credit-card",
+          "inputs": "right:5 3 alt:8 alt+up:98 15 alt:7 alt+up:48 19 up:12 3 space:2 24 caps:2 5 click@430,87 caps:2 5 left:1 3 up:21 4 space:2 21",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1582,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 12,
+            "item": "CREDITCARD",
+            "x": -8.435,
+            "y": 0.0,
+            "z": 26.82,
+            "heading": -46
+          }
+        },
+        {
+          "id": "ticket-machine",
+          "inputs": "6 left:17 3 up:27 4 left:7 3 up:66 4 right:10 3 up:37 4 shift+up:53 4 left:9 3 shift+up:74 4 shift+up:15 4 right:1 3 shift+up:73 4 right:10 3 up:26 4 left:11 3 shift+up:65 4 space:2 23 up:23 4 left:2 3 up:100 4 right:11 3 shift+up:44 4 space:2 16",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1504,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 12,
+            "item": "CREDITCARD",
+            "x": 3.394,
+            "y": 0.2,
+            "z": 3.643,
+            "heading": 107
+          }
+        },
+        {
+          "id": "ticket",
+          "inputs": "click@525,100 8 click@500,342 12 click@262,440 8 space:2 10 caps:2 4 click@500,80 caps:2 4",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1502,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 12,
+            "item": "TICKET",
+            "x": 3.394,
+            "y": 0.2,
+            "z": 3.643,
+            "heading": 107
+          }
+        }
+      ]
+    },
+    {
+      "id": "hotel",
+      "checks": [
+        {
+          "id": "bar",
+          "inputs": "left:18 3 shift+up:42 4 left:10 3 shift+up:54 4 space:2 16 shift+up:34 4 left:10 3 shift+up:37 4 space:2 19 up:18 5 right:13 3 up:11 4 left:12 3 space:2 24 up:18 4",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1601,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 12,
+            "item": "TICKET",
+            "x": 2.389,
+            "y": 0.0,
+            "z": 12.511,
+            "heading": 76
+          }
+        },
+        {
+          "id": "upstairs",
+          "inputs": "left:9 3 up:24 4 right:8 3 shift+up:25 5",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1641,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 12,
+            "item": "TICKET",
+            "x": -1.635,
+            "y": 2.3,
+            "z": 3.005,
+            "heading": 8
+          }
+        },
+        {
+          "id": "hallway",
+          "inputs": "home:2 3 home:2 3 shift+up:22 alt+left:50 4 5 up:7 alt+left:12 2 2 alt+left:16 alt+left:15 alt+left:14 alt+right:11 alt+right:13 alt+left:17 alt+right:16 12 space:2 26 right:13 3 up:29 4",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1641,
+            "health": 96,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -2.426,
+            "y": 2.3,
+            "z": 4.703,
+            "heading": -93
+          }
+        },
+        {
+          "id": "ticket-offer",
+          "inputs": "space:2 470 caps:2 4 click@505,82 caps:2 4",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1641,
+            "health": 96,
+            "weapon": "",
+            "ammo": 0,
+            "item": "TICKET",
+            "x": -2.426,
+            "y": 2.3,
+            "z": 4.703,
+            "heading": -72
+          }
+        },
+        {
+          "id": "exchange",
+          "inputs": "space:2 530 530 left:18 3 up:27 4 space:2 28 right:5 3 up:8 4 space:2 26 caps:2 5 caps:2 4",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1641,
+            "health": 96,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -1.325,
+            "y": 2.3,
+            "z": 4.845,
+            "heading": 45
+          }
+        }
+      ]
+    },
+    {
+      "id": "supplies",
+      "checks": [
+        {
+          "id": "lower-stairs",
+          "inputs": "right:24 3 shift+up:29 4 left:9 3 up:35 4",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1601,
+            "health": 96,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 2.755,
+            "y": 0.053,
+            "z": 11.698,
+            "heading": -81
+          }
+        },
+        {
+          "id": "ammunition-cache",
+          "inputs": "up:11 4 left:10 3 shift+up:54 4 left:9 3 shift+up:29 4 space:2 27",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1601,
+            "health": 96,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 5.478,
+            "y": 0.0,
+            "z": 16.283,
+            "heading": 90
+          }
+        },
+        {
+          "id": "first-attacker",
+          "inputs": "left:4 3 up:27 5 space:2 26 alt+left:46 7 left:4 3 alt+left:18 alt+left:17 alt+left:15 alt+right:18 5 5 left:4 3 alt+left:15 alt+left:16 5 5 up:14 up:13 2 2 2 up:11 up:14 up:20 up:19 2 2 up:16 right:3 3 up:14 up:9 up:8 up:12 2 2 up:23 right:3 3 up:21 up:8 up:7 alt+right:14 2 alt+right:13 2 2 2 2 5 up:13 2 2 2 2 left:3 3 2 2 2 left:3 3 2 2 left:3 3 alt+left:13 left:5 3 left:5 3 up:10 up:12 up:15 up:20 right:13 3 up:10 alt+left:15 up:7 up:7 alt+right:13",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1601,
+            "health": 52,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 5.664,
+            "y": 0.0,
+            "z": 14.892,
+            "heading": 140
+          }
+        },
+        {
+          "id": "bartender",
+          "inputs": "2 2 5 right:17 3 alt+left:15 2 2 2 2 up:8 2 up:7 left:4 3 alt+left:17 alt+left:13 5 5 up:7 2 2 2 2 up:10 2 up:11 caps:2 4 click@490,348 caps:2 3 2 2 2 left:3 3 up:8 left:3 3 alt+left:12 alt+left:17 alt+right:15 alt+left:14 alt+right:16 5 5 up:7 alt+left:13 2 2 up:6 2 2 2 2 up:9 up:6 alt+left:15",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1601,
+            "health": 41,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 6.034,
+            "y": 0.0,
+            "z": 14.961,
+            "heading": 26
+          }
+        },
+        {
+          "id": "tri-barrel",
+          "inputs": "16 up:12 4 space:2 25 caps:2 4 click@78,240 caps:2 4 space:2 28 up:5 4 space:2 28",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1601,
+            "health": 41,
+            "weapon": "GUN03",
+            "ammo": 5,
+            "item": "",
+            "x": 6.155,
+            "y": 0.0,
+            "z": 15.354,
+            "heading": 26
+          }
+        },
+        {
+          "id": "street",
+          "inputs": "caps:2 4 click@572,350 click@65,186 caps:2 5 right:13 3 shift+up:43 4 right:10 3 shift+up:36 4 left:11 3 up:34 4 space:2 24 up:23 4 right:3 3 space:2 22 up:31 4",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1521,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 19,
+            "item": "",
+            "x": 2.113,
+            "y": 0.104,
+            "z": 12.414,
+            "heading": -98
+          }
+        }
+      ]
+    },
+    {
+      "id": "secret-passage",
+      "checks": [
+        {
+          "id": "crossroads",
+          "inputs": "up:25 4 left:7 3 shift+up:57 4 left:5 3 shift+up:57 4",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1537,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 19,
+            "item": "",
+            "x": -1.354,
+            "y": 0.104,
+            "z": 22.839,
+            "heading": -4
+          }
+        },
+        {
+          "id": "graffiti",
+          "inputs": "right:10 3 shift+up:82 4 shift+up:18 4",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1611,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 19,
+            "item": "",
+            "x": -10.375,
+            "y": 0.104,
+            "z": 17.027,
+            "heading": -102
+          }
+        },
+        {
+          "id": "yard",
+          "inputs": "right:10 3 space:2 30 up:24 4",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1551,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 19,
+            "item": "",
+            "x": -9.057,
+            "y": 0.104,
+            "z": 20.336,
+            "heading": 174
+          }
+        },
+        {
+          "id": "patrol",
+          "inputs": "right:3 3 alt:9 alt+up:115 12",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1551,
+            "health": 25,
+            "weapon": "GUN01",
+            "ammo": 14,
+            "item": "",
+            "x": -9.057,
+            "y": 0.104,
+            "z": 20.336,
+            "heading": 147
+          }
+        },
+        {
+          "id": "balcony",
+          "inputs": "caps:2 4 click@572,350 caps:2 4 shift+up:29 4 space:2 24 space:2 24 up:5 4 space:2 22 right:5 3 shift+up:32 4 left:8 3 up:31 4 left:11 3 up:125 4 up:17 4 right:1 3",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1551,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 14,
+            "item": "",
+            "x": -8.105,
+            "y": 2.375,
+            "z": 16.809,
+            "heading": -96
+          }
+        }
+      ]
+    },
+    {
+      "id": "rooftops",
+      "checks": [
+        {
+          "id": "ladder-roof",
+          "inputs": "ctrl+up:9 31 right:9 3 space:2 20",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1591,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 14,
+            "item": "",
+            "x": -11.273,
+            "y": 3.902,
+            "z": 15.858,
+            "heading": -172
+          }
+        },
+        {
+          "id": "roof-key",
+          "inputs": "right:8 3 alt:8 alt+up:121 12 right:1 3 shift+up:54 4 up:7 3 space:2 26 space:2 26 space:2 26 caps:2 4 caps:2 3 left:7 3 up:10 4 space:2 26 space:2 26 caps:2 4 click@578,250 caps:2 4 left:13 3 shift+up:48 4",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1591,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "ROOFKEY",
+            "x": -10.555,
+            "y": 3.902,
+            "z": 15.378,
+            "heading": -73
+          }
+        },
+        {
+          "id": "clue",
+          "inputs": "left:20 3 space:2 25 up:10 5 18 left:14 3 up:14 4 space:2 16",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1573,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "ROOFKEY",
+            "x": -9.668,
+            "y": 2.307,
+            "z": 14.577,
+            "heading": -167
+          }
+        },
+        {
+          "id": "face",
+          "inputs": "space:2 12 left:18 3 up:11 3 space:2 25",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1571,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "RELIEFFACE",
+            "x": -9.696,
+            "y": 2.307,
+            "z": 14.895,
+            "heading": -5
+          }
+        },
+        {
+          "id": "mine-key",
+          "inputs": "left:12 3 shift+up:35 4 space:2 27",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1572,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "HQKEY",
+            "x": -6.893,
+            "y": 2.307,
+            "z": 14.361,
+            "heading": 103
+          }
+        },
+        {
+          "id": "yard-exit",
+          "inputs": "right:14 3 up:45 4 left:3 3 space:2 24 up:13 5 left:9 3 up:78 4 up:19 4 up:17 4 right:10 3 up:34 4 right:7 3 shift+up:55 4 left:7 3 up:12 4 space:2 23 up:23 4",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1611,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "HQKEY",
+            "x": -10.081,
+            "y": 0.104,
+            "z": 16.777,
+            "heading": -5
+          }
+        },
+        {
+          "id": "miners",
+          "inputs": "left:10 3 up:44 4 shift+up:22 4 left:1 3 shift+up:134 4",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1541,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "HQKEY",
+            "x": 10.53,
+            "y": 0.0,
+            "z": 20.69,
+            "heading": 91
+          }
+        },
+        {
+          "id": "searchlights",
+          "inputs": "shift+up:139 4 shift+up:133 5",
+          "expect": {
+            "level": "AMAZON",
+            "shot": 1821,
+            "health": 40,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "HQKEY",
+            "x": 45.208,
+            "y": 0.0,
+            "z": 20.82,
+            "heading": 91
+          }
+        },
+        {
+          "id": "mine",
+          "inputs": "up:33 4 space:2 26 shift+up:16 5 caps:2 5 click@572,350 click@79,238 caps:2 4 up:17 12",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1621,
+            "health": 100,
+            "weapon": "GUN03",
+            "ammo": 5,
+            "item": "HQKEY",
+            "x": -4.748,
+            "y": 0.0,
+            "z": 36.962,
+            "heading": 80
+          }
+        }
+      ]
+    },
+    {
+      "id": "tunnels",
+      "checks": [
+        {
+          "id": "bridge",
+          "inputs": "shift+up:52 4 left:1 3 up:58 4",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1681,
+            "health": 100,
+            "weapon": "GUN03",
+            "ammo": 5,
+            "item": "HQKEY",
+            "x": 2.546,
+            "y": 0.0,
+            "z": 36.238,
+            "heading": 60
+          }
+        },
+        {
+          "id": "frog",
+          "inputs": "left:4 3 up:147 4 left:5 3 up:31 4 up:22 4 space:2 25 left:5 3 65 alt:8 alt+up:14 20 alt:8 alt+up:13 22",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1631,
+            "health": 100,
+            "weapon": "GUN03",
+            "ammo": 3,
+            "item": "",
+            "x": -2.253,
+            "y": 0.0,
+            "z": -3.065,
+            "heading": 160
+          }
+        },
+        {
+          "id": "figure",
+          "inputs": "right:1 3 up:48 4 right:7 3 up:32 4 left:2 3 up:31 3 space:2 24",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1801,
+            "health": 100,
+            "weapon": "GUN03",
+            "ammo": 3,
+            "item": "RELIEFFIGURE",
+            "x": 0.196,
+            "y": 0.0,
+            "z": -6.325,
+            "heading": 149
+          }
+        },
+        {
+          "id": "mine-shaft",
+          "inputs": "left:20 3 up:45 4 right:2 3 up:21 4 up:18 4 left:9 3 up:127 4 up:11 4",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1651,
+            "health": 100,
+            "weapon": "GUN03",
+            "ammo": 3,
+            "item": "RELIEFFIGURE",
+            "x": -2.667,
+            "y": 0.0,
+            "z": -0.137,
+            "heading": 21
+          }
+        },
+        {
+          "id": "chasm",
+          "inputs": "right:1 3 up:116 4 left:1 3 up:100 4 up:12 4 end:2 3",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1831,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "RELIEFFIGURE",
+            "x": 6.392,
+            "y": -1.796,
+            "z": 23.187,
+            "heading": 22
+          }
+        }
+      ]
+    },
+    {
+      "id": "pillars",
+      "checks": [
+        {
+          "id": "first-pillar",
+          "inputs": "left:6 3 up:34 4 right:5 3 26 ctrl+up:9 14",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1831,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "RELIEFFIGURE",
+            "x": 8.187,
+            "y": -1.733,
+            "z": 24.182,
+            "heading": 31
+          }
+        },
+        {
+          "id": "second-pillar",
+          "inputs": "up:15 3 shift+ctrl+up:9 11 92 28 21 10 7 ctrl+up:8 11",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1831,
+            "health": 70,
+            "weapon": "",
+            "ammo": 0,
+            "item": "RELIEFFIGURE",
+            "x": 6.353,
+            "y": -1.733,
+            "z": 26.856,
+            "heading": 31
+          }
+        },
+        {
+          "id": "vertical-pillar",
+          "inputs": "left:9 3 30 19 6 left:2 3 ctrl+up:9 10",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1831,
+            "health": 60,
+            "weapon": "",
+            "ammo": 0,
+            "item": "RELIEFFIGURE",
+            "x": 8.592,
+            "y": -2.72,
+            "z": 27.452,
+            "heading": 130
+          }
+        },
+        {
+          "id": "fourth-pillar",
+          "inputs": "right:3 3 up:13 4 54 39 6 6 right:3 3 shift+ctrl+up:9 7 caps:2 4 click@572,350 caps:2 4 85 40 56 77 100 42 caps:2 4 click@572,350 caps:2 4 182 162 left:3 3 10 up:5 3 ctrl+up:10 6",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1831,
+            "health": 50,
+            "weapon": "",
+            "ammo": 0,
+            "item": "RELIEFFIGURE",
+            "x": 9.81,
+            "y": -1.733,
+            "z": 27.304,
+            "heading": 94
+          }
+        },
+        {
+          "id": "last-pillar",
+          "inputs": "left:3 3 up:21 4 43 left:2 3 ctrl+up:9 10",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1831,
+            "health": 40,
+            "weapon": "",
+            "ammo": 0,
+            "item": "RELIEFFIGURE",
+            "x": 11.841,
+            "y": -1.733,
+            "z": 27.724,
+            "heading": 139
+          }
+        },
+        {
+          "id": "landing",
+          "inputs": "right:8 3 up:16 4 34 ctrl+up:9 11 up:21 4",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1831,
+            "health": 30,
+            "weapon": "",
+            "ammo": 0,
+            "item": "RELIEFFIGURE",
+            "x": 14.006,
+            "y": -1.796,
+            "z": 28.873,
+            "heading": 67
+          }
+        },
+        {
+          "id": "panther",
+          "inputs": "caps:2 4 click@574,350 caps:2 4 up:20 4 left:16 3 shift+up:28 4 space:2 26",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1851,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "RELIEFPANTHER",
+            "x": 13.781,
+            "y": -1.49,
+            "z": 28.483,
+            "heading": -81
+          }
+        },
+        {
+          "id": "stone-room",
+          "inputs": "left:11 3 shift+up:47 4 right:4 3 up:12 4",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1661,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "RELIEFPANTHER",
+            "x": 16.66,
+            "y": -1.52,
+            "z": 34.032,
+            "heading": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "reliefs",
+      "checks": [
+        {
+          "id": "face-selected",
+          "inputs": "up:26 4 caps:2 4 click@530,144 caps:2 4",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1661,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "RELIEFFACE",
+            "x": 16.66,
+            "y": -1.52,
+            "z": 34.952,
+            "heading": 0
+          }
+        },
+        {
+          "id": "face-solved",
+          "inputs": "delete:2 24 left:4 3 up:26 4 right:12 3 up:18 4 right:4 3 up:17 4 right:7 3 up:16 4 right:11 3 up:14 4 space:2 21",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1661,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 16.456,
+            "y": -1.52,
+            "z": 35.195,
+            "heading": 90
+          }
+        },
+        {
+          "id": "panther-selected",
+          "inputs": "caps:2 5 click@479,145 caps:2 4",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1661,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "RELIEFPANTHER",
+            "x": 16.456,
+            "y": -1.52,
+            "z": 35.195,
+            "heading": 90
+          }
+        },
+        {
+          "id": "panther-solved",
+          "inputs": "delete:2 24 right:13 3 up:17 4 right:5 3 up:9 4 right:12 3 up:17 4 right:2 3 up:18 4 right:6 3 up:16 4 22",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1661,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 16.654,
+            "y": -1.52,
+            "z": 34.477,
+            "heading": 108
+          }
+        },
+        {
+          "id": "figure-selected",
+          "inputs": "right:12 3 up:16 4 caps:2 5 click@428,143 caps:2 4",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1661,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "RELIEFFIGURE",
+            "x": 16.654,
+            "y": -1.52,
+            "z": 34.997,
+            "heading": 0
+          }
+        },
+        {
+          "id": "gateway",
+          "inputs": "delete:2 25 left:8 3 up:18 4 right:9 3 up:16 4 right:7 3 up:16 4 right:4 3 up:17 4 54",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1661,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 16.116,
+            "y": -1.52,
+            "z": 35.683,
+            "heading": -108
+          }
+        },
+        {
+          "id": "refill",
+          "inputs": "left:14 3 shift+up:40 5 right:5 3 shift+up:19 4 space:2 26",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1671,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -2.178,
+            "y": 0.0,
+            "z": 32.523,
+            "heading": -43
+          }
+        },
+        {
+          "id": "idols",
+          "inputs": "left:5 3 shift+up:80 4 shift+up:38 4 left:2 3 shift+up:29 4 shift+up:172 4 shift+up:27 4",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1721,
+            "health": 70,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -1.03,
+            "y": -12.437,
+            "z": 61.246,
+            "heading": -6
+          }
+        },
+        {
+          "id": "lower-stairs-ready",
+          "inputs": "caps:2 4 click@488,347 click@70,186 caps:2 4",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1721,
+            "health": 95,
+            "weapon": "GUN01",
+            "ammo": 15,
+            "item": "",
+            "x": -1.03,
+            "y": -12.437,
+            "z": 61.246,
+            "heading": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "side-chamber",
+      "checks": [
+        {
+          "id": "invisible-frog",
+          "inputs": "caps:2 4 click@78,236 caps:2 4 right:19 3 up:15 4 up:113 4 right:2 3 alt:8 alt+up:51 15",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1694,
+            "health": 95,
+            "weapon": "GUN03",
+            "ammo": 1,
+            "item": "",
+            "x": -1.567,
+            "y": -7.785,
+            "z": 54.358,
+            "heading": 164
+          }
+        },
+        {
+          "id": "side-fight",
+          "inputs": "end:2 3 left:2 3 shift+up:45 4 right:10 3 home:2 3 up:82 4 alt:8 alt+up:13 18 home:2 4 alt:8 alt+up:25 alt+up:25 alt+up:50 12 alt:7 alt+up:197 17",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1701,
+            "health": 95,
+            "weapon": "GUN01",
+            "ammo": 1,
+            "item": "",
+            "x": 5.551,
+            "y": -2.8,
+            "z": 50.767,
+            "heading": 93
+          }
+        },
+        {
+          "id": "gold-idol",
+          "inputs": "up:23 5 space:2 25 space:2 26 caps:2 4 click@480,298 caps:2 4",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1701,
+            "health": 95,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "OLMECIDOL",
+            "x": 6.35,
+            "y": -2.8,
+            "z": 50.725,
+            "heading": 93
+          }
+        },
+        {
+          "id": "model",
+          "inputs": "right:1 3 up:34 4 space:2 26 left:2 3 up:10 4 space:2 16 click@311,215 12",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1702,
+            "health": 95,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "",
+            "x": 7.857,
+            "y": -2.8,
+            "z": 50.796,
+            "heading": 101
+          }
+        },
+        {
+          "id": "pedestals",
+          "inputs": "space:2 14 left:19 3 shift+up:34 4 right:3 3 shift+up:26 4 left:10 3 shift+up:127 4",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1721,
+            "health": 95,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "",
+            "x": -1.106,
+            "y": -13.021,
+            "z": 61.962,
+            "heading": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "stone-circle",
+      "checks": [
+        {
+          "id": "black",
+          "inputs": "right:4 3 up:58 4 left:4 3 up:36 4 space:2 26",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1721,
+            "health": 95,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "BLACKIDOL",
+            "x": -2.716,
+            "y": -12.473,
+            "z": 64.909,
+            "heading": -6
+          }
+        },
+        {
+          "id": "red",
+          "inputs": "left:10 3 up:22 3 right:10 3 space:2 26",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1721,
+            "health": 95,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "REDIDOL",
+            "x": -1.96,
+            "y": -12.473,
+            "z": 64.989,
+            "heading": -6
+          }
+        },
+        {
+          "id": "green",
+          "inputs": "left:11 3 up:21 3 right:11 3 space:2 26",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1721,
+            "health": 95,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "GREENIDOL",
+            "x": -1.241,
+            "y": -12.473,
+            "z": 64.951,
+            "heading": -6
+          }
+        },
+        {
+          "id": "white",
+          "inputs": "left:11 3 up:22 3 right:11 3 space:2 26",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1721,
+            "health": 95,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "WHITEIDOL",
+            "x": -0.482,
+            "y": -12.473,
+            "z": 64.911,
+            "heading": -6
+          }
+        },
+        {
+          "id": "blue",
+          "inputs": "left:11 3 up:22 3 right:11 3 space:2 26 up:6 4 space:2 26",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1721,
+            "health": 95,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "BLUEIDOL",
+            "x": 0.264,
+            "y": -12.473,
+            "z": 64.991,
+            "heading": -6
+          }
+        },
+        {
+          "id": "blue-placed",
+          "inputs": "right:17 3 up:60 4 delete:2 27",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1721,
+            "health": 95,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "",
+            "x": -0.553,
+            "y": -13.14,
+            "z": 62.862,
+            "heading": -159
+          }
+        },
+        {
+          "id": "red-placed",
+          "inputs": "left:19 3 up:16 4 caps:2 4 click@484,194 caps:2 4 delete:2 27",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1721,
+            "health": 95,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "",
+            "x": -0.444,
+            "y": -13.14,
+            "z": 63.371,
+            "heading": 12
+          }
+        },
+        {
+          "id": "black-placed",
+          "inputs": "right:7 3 up:26 4 caps:2 4 click@485,249 caps:2 4 delete:2 27",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1721,
+            "health": 95,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "",
+            "x": -1.159,
+            "y": -13.14,
+            "z": 63.95,
+            "heading": -51
+          }
+        },
+        {
+          "id": "green-placed",
+          "inputs": "right:8 3 up:28 4 caps:2 4 click@430,253 caps:2 4 delete:2 27",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1721,
+            "health": 95,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "",
+            "x": -1.998,
+            "y": -13.14,
+            "z": 63.405,
+            "heading": -123
+          }
+        },
+        {
+          "id": "white-placed",
+          "inputs": "right:9 3 up:28 4 caps:2 4 click@430,191 caps:2 4 delete:2 27",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1721,
+            "health": 95,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "",
+            "x": -1.591,
+            "y": -13.14,
+            "z": 62.492,
+            "heading": 156
+          }
+        }
+      ]
+    },
+    {
+      "id": "guardian",
+      "checks": [
+        {
+          "id": "lift",
+          "inputs": "right:15 3 up:23 5 138",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1741,
+            "health": 95,
+            "weapon": "GUN01",
+            "ammo": 8,
+            "item": "",
+            "x": -1.098,
+            "y": -24.244,
+            "z": 63.483,
+            "heading": 74
+          }
+        },
+        {
+          "id": "close-in",
+          "inputs": "right:9 4 end:2 3 end:2 3 shift+up:76",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1741,
+            "health": 95,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -1.339,
+            "y": -27.257,
+            "z": 65.448,
+            "heading": -7
+          }
+        },
+        {
+          "id": "counter",
+          "inputs": "alt+right:14 alt+left:14 alt+up:14 alt+left:14 alt+up:15 up:16 left:2 3 shift+up:12 alt+right:19 alt+left:16 alt+right:17 alt+left:15",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1741,
+            "health": 95,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -1.344,
+            "y": -27.257,
+            "z": 65.943,
+            "heading": 11
+          }
+        },
+        {
+          "id": "guardian-defeated",
+          "inputs": "alt+up:15 up:16 right:2 3 shift+up:12 alt+right:19 alt+left:17 alt+up:16 alt+left:18 alt+up:14 up:16 left:1 3 shift+up:13 alt+right:19 alt+left:16 up:18 alt+right:19 alt+left:13 up:16",
+          "expect": {
+            "level": "TEMPLE",
+            "shot": 1741,
+            "health": 59,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -1.315,
+            "y": -27.257,
+            "z": 67.613,
+            "heading": 2
+          }
+        },
+        {
+          "id": "return-hq",
+          "inputs": "215",
+          "expect": {
+            "level": "HQ",
+            "shot": 1013,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 2.703,
+            "y": 0.0,
+            "z": 5.918,
+            "heading": -91
+          }
+        }
+      ]
+    },
+    {
+      "id": "island-briefing",
+      "checks": [
+        {
+          "id": "assignment",
+          "inputs": "shift+up:21 4 right:10 3 shift+up:68 4 left:10 3 shift+up:35 5",
+          "expect": {
+            "level": "HQ",
+            "shot": 1071,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -1.357,
+            "y": 0.0,
+            "z": 0.077,
+            "heading": -177
+          }
+        },
+        {
+          "id": "armory-third",
+          "inputs": "click@299,210 25 caps:2 4 caps:2 3 right:3 3 shift+up:22 4 right:10 3 shift+up:70 4 left:9 3 shift+up:32 4 space:2 19",
+          "expect": {
+            "level": "HQ",
+            "shot": 1081,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 3.35,
+            "y": 0.0,
+            "z": 6.795,
+            "heading": 5
+          }
+        },
+        {
+          "id": "armed",
+          "inputs": "click@237,405 6 click@237,405 6 click@237,405 6 click@392,405 8",
+          "expect": {
+            "level": "HQ",
+            "shot": 1013,
+            "health": 100,
+            "weapon": "GUN03",
+            "ammo": 3,
+            "item": "",
+            "x": 3.35,
+            "y": 0.0,
+            "z": 6.795,
+            "heading": 5
+          }
+        },
+        {
+          "id": "transport-final",
+          "inputs": "right:11 3 shift+up:29 4 right:10 3 shift+up:77 4 home:2 4 left:10 3 shift+up:21 4 right:10 3 shift+up:59 4 left:10 3 shift+up:27 4 right:10 3 shift+up:21 4 left:7 3 up:20 4 left:3 3 shift+up:45 4 left:4 3 shift+up:29 4",
+          "expect": {
+            "level": "HQ",
+            "shot": 1062,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "",
+            "x": -6.463,
+            "y": 0.0,
+            "z": -0.039,
+            "heading": -90
+          }
+        },
+        {
+          "id": "island",
+          "inputs": "shift+up:83 8",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2801,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 20,
+            "item": "",
+            "x": -0.425,
+            "y": -4.757,
+            "z": -3.26,
+            "heading": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "cliff-lifts",
+      "checks": [
+        {
+          "id": "guard",
+          "inputs": "right:1 3 alt:7 alt+up:91 5",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2801,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 16,
+            "item": "",
+            "x": -0.425,
+            "y": -4.757,
+            "z": -3.26,
+            "heading": -3
+          }
+        },
+        {
+          "id": "first-switch",
+          "inputs": "shift+up:31 4 space:2 25 shift+up:50 5 right:10 3 up:40 4 left:9 3 up:27 4 space:2 20",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2802,
+            "health": 92,
+            "weapon": "GUN01",
+            "ammo": 16,
+            "item": "",
+            "x": -2.299,
+            "y": -4.103,
+            "z": 1.24,
+            "heading": -18
+          }
+        },
+        {
+          "id": "second-floor",
+          "inputs": "right:9 3 up:20 4 90",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2821,
+            "health": 92,
+            "weapon": "GUN01",
+            "ammo": 16,
+            "item": "",
+            "x": -2.957,
+            "y": 0.061,
+            "z": 0.994,
+            "heading": -4
+          }
+        },
+        {
+          "id": "medkit",
+          "inputs": "left:9 3 alt:7 alt+up:95 10 up:46 4 space:2 28 caps:2 4 click@487,350 caps:2 6",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2821,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 12,
+            "item": "",
+            "x": -1.281,
+            "y": 0.403,
+            "z": 1.381,
+            "heading": 77
+          }
+        },
+        {
+          "id": "second-switch",
+          "inputs": "left:7 3 up:33 4 right:6 3 space:2 10",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2821,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 12,
+            "item": "",
+            "x": -0.51,
+            "y": 0.403,
+            "z": 0.462,
+            "heading": 86
+          }
+        },
+        {
+          "id": "third-floor",
+          "inputs": "right:18 3 shift+up:32 4 64 left:10 3 alt:8 alt+up:55 10",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2811,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 9,
+            "item": "",
+            "x": -2.799,
+            "y": 4.624,
+            "z": 0.877,
+            "heading": 86
+          }
+        },
+        {
+          "id": "third-switch",
+          "inputs": "left:2 3 up:59 4 right:2 3 space:2 10",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2811,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 9,
+            "item": "",
+            "x": -0.626,
+            "y": 4.609,
+            "z": 0.335,
+            "heading": 72
+          }
+        },
+        {
+          "id": "upper-guard",
+          "inputs": "right:16 3 shift+up:31 4 62 22 left:5 3 alt:8 alt+up:58 15",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2851,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 6,
+            "item": "",
+            "x": -2.917,
+            "y": 8.704,
+            "z": 0.944,
+            "heading": 41
+          }
+        },
+        {
+          "id": "upper-landing",
+          "inputs": "up:61 4 space:2 25 caps:2 4 click@70,242 caps:2 4 left:5 3 up:46 4 left:8 3 up:45 4 right:3 3 alt:8 alt+up:47 12",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2831,
+            "health": 100,
+            "weapon": "GUN03",
+            "ammo": 1,
+            "item": "",
+            "x": 1.979,
+            "y": 10.972,
+            "z": 0.035,
+            "heading": 100
+          }
+        },
+        {
+          "id": "hidden-door",
+          "inputs": "up:77 4 right:11 3 up:129 4 space:2 36",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2831,
+            "health": 100,
+            "weapon": "GUN03",
+            "ammo": 1,
+            "item": "",
+            "x": 4.982,
+            "y": 11.311,
+            "z": 4.561,
+            "heading": -6
+          }
+        },
+        {
+          "id": "atrium",
+          "inputs": "up:36 4 home:2 3 home:2 3 end:2 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2841,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 6,
+            "item": "",
+            "x": 4.91,
+            "y": 11.304,
+            "z": 6.945,
+            "heading": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "mirror-room",
+      "checks": [
+        {
+          "id": "main-floor",
+          "inputs": "left:12 3 up:86 4 right:11 3 up:124 4 right:10 3 up:48 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2843,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 6,
+            "item": "",
+            "x": 6.634,
+            "y": 6.808,
+            "z": 11.202,
+            "heading": -87
+          }
+        },
+        {
+          "id": "probe-one",
+          "inputs": "right:5 3 12 alt:8 alt+up:28 4 left:2 3 alt:7 alt+up:11 10",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2843,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 3,
+            "item": "",
+            "x": 6.634,
+            "y": 6.808,
+            "z": 11.202,
+            "heading": -132
+          }
+        },
+        {
+          "id": "probe-two",
+          "inputs": "left:2 3 63 alt:8 alt+up:57 14",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2843,
+            "health": 100,
+            "weapon": "GUN01",
+            "ammo": 0,
+            "item": "",
+            "x": 6.634,
+            "y": 6.808,
+            "z": 11.202,
+            "heading": -114
+          }
+        },
+        {
+          "id": "probe-three",
+          "inputs": "caps:2 4 click@70,242 caps:2 4 left:15 3 alt:7 alt+up:18 16 67 end:2 4 up:21 3 alt+right:32 up:9 alt+right:23 8",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2843,
+            "health": 55,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 6.606,
+            "y": 6.808,
+            "z": 11.127,
+            "heading": 31
+          }
+        },
+        {
+          "id": "rear-plate",
+          "inputs": "caps:2 4 click@489,351 caps:2 4 13 right:10 3 up:64 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2843,
+            "health": 80,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 4.514,
+            "y": 6.808,
+            "z": 12.384,
+            "heading": -59
+          }
+        },
+        {
+          "id": "opposite-plate",
+          "inputs": "right:19 3 up:40 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2843,
+            "health": 80,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 5.648,
+            "y": 6.808,
+            "z": 11.432,
+            "heading": 130
+          }
+        },
+        {
+          "id": "third-plate",
+          "inputs": "left:16 3 up:33 4 24 right:11 3 up:8 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2843,
+            "health": 80,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 4.468,
+            "y": 6.808,
+            "z": 11.317,
+            "heading": 175
+          }
+        },
+        {
+          "id": "beam",
+          "inputs": "right:15 3 up:20 4 space:2 143",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2843,
+            "health": 80,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 4.905,
+            "y": 6.808,
+            "z": 11.838,
+            "heading": 72
+          }
+        },
+        {
+          "id": "mirror-passage",
+          "inputs": "right:8 3 up:70 4 left:2 3 up:20 4 caps:2 4 click@490,348 caps:2 3 9",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2861,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 4.882,
+            "y": 2.417,
+            "z": 17.504,
+            "heading": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "control-room",
+      "checks": [
+        {
+          "id": "island-hallway",
+          "inputs": "shift+up:94 left:1 3 shift+up:88 right:1 3 shift+up:112 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2865,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 5.28,
+            "y": 2.625,
+            "z": 40.387,
+            "heading": -2
+          }
+        },
+        {
+          "id": "island-junction",
+          "inputs": "shift+up:41 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2881,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 4.634,
+            "y": 2.399,
+            "z": 48.04,
+            "heading": -19
+          }
+        },
+        {
+          "id": "left-wing",
+          "inputs": "right:9 3 shift+up:41 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2882,
+            "health": 100,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 1.279,
+            "y": 2.399,
+            "z": 47.486,
+            "heading": -100
+          }
+        },
+        {
+          "id": "consoles",
+          "inputs": "left:5 3 up:75 4 left:5 3 shift+up:67 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2882,
+            "health": 80,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -1.458,
+            "y": 2.399,
+            "z": 53.521,
+            "heading": -10
+          }
+        },
+        {
+          "id": "spore",
+          "inputs": "left:2 3 shift+up:15 alt+left:17 alt+up:16 alt+left:17 alt+up:19 shift+up:13 right:1 3 right:4 3 shift+up:12 alt+up:14 alt+left:11 alt+right:12 shift+up:13 alt+right:17 alt+left:11 alt+up:19 alt+right:15 alt+left:11 alt+up:13 alt+right:14",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2882,
+            "health": 80,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -1.272,
+            "y": 2.399,
+            "z": 55.035,
+            "heading": -34
+          }
+        },
+        {
+          "id": "console-guard",
+          "inputs": "10 up:10 4 space:2 23 left:18 3 shift+up:12 alt+right:16 alt+left:16 alt+up:19 shift+up:13 alt+left:14 alt+right:13 alt+left:14 alt+up:15 shift+up:10 left:1 3 left:3 3 left:2 3 shift+up:12 alt+right:16 alt+left:17 shift+up:13 alt+right:16 alt+left:16 left:1 3 left:2 3 alt+left:14 left:4 3 left:4 3 shift+up:12 alt+left:14 alt+right:13 alt+left:13 up:11 alt+up:14 alt+left:11 up:16",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2882,
+            "health": 74,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -0.831,
+            "y": 2.399,
+            "z": 53.71,
+            "heading": -121
+          }
+        },
+        {
+          "id": "island-red-key",
+          "inputs": "5 up:9 4 space:2 24 space:2 24 caps:2 4 click@487,349 click@523,195 caps:2 3",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2882,
+            "health": 98,
+            "weapon": "",
+            "ammo": 0,
+            "item": "ALIENREDKEY",
+            "x": -1.105,
+            "y": 2.399,
+            "z": 53.546,
+            "heading": -121
+          }
+        },
+        {
+          "id": "recovered-ammo",
+          "inputs": "left:12 3 up:46 4 space:2 23 space:2 23 caps:2 4 click@65,185 caps:2 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2882,
+            "health": 99,
+            "weapon": "GUN01",
+            "ammo": 7,
+            "item": "ALIENREDKEY",
+            "x": -1.492,
+            "y": 2.399,
+            "z": 55.222,
+            "heading": -13
+          }
+        },
+        {
+          "id": "right-wing",
+          "inputs": "right:19 3 shift+up:60 4 right:4 3 up:83 4 right:6 3 shift+up:83 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2971,
+            "health": 99,
+            "weapon": "GUN01",
+            "ammo": 7,
+            "item": "ALIENREDKEY",
+            "x": 8.266,
+            "y": 2.399,
+            "z": 47.916,
+            "heading": 80
+          }
+        }
+      ]
+    },
+    {
+      "id": "red-lock",
+      "checks": [
+        {
+          "id": "upper-balcony",
+          "inputs": "up:21 4 right:4 3 up:50 4 right:3 3 up:55 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2971,
+            "health": 99,
+            "weapon": "GUN01",
+            "ammo": 7,
+            "item": "ALIENREDKEY",
+            "x": 10.889,
+            "y": 2.399,
+            "z": 51.383,
+            "heading": 17
+          }
+        },
+        {
+          "id": "first-newt",
+          "inputs": "right:2 3 end:2 3 end:2 3 shift+up:30 left:5 3 alt+right:16 alt+up:16 shift+up:13 alt+right:16",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2971,
+            "health": 99,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 11.036,
+            "y": 2.399,
+            "z": 53.119,
+            "heading": 40
+          }
+        },
+        {
+          "id": "walkway",
+          "inputs": "13 right:5 3 shift+up:67 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2972,
+            "health": 99,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 10.534,
+            "y": 2.399,
+            "z": 58.857,
+            "heading": -5
+          }
+        },
+        {
+          "id": "door-guard",
+          "inputs": "right:6 3 shift+up:32 4 right:3 3 shift+up:23 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2981,
+            "health": 99,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 7.076,
+            "y": 2.399,
+            "z": 60.15,
+            "heading": -85
+          }
+        },
+        {
+          "id": "second-newt",
+          "inputs": "right:1 3 shift+up:28 alt+up:18 shift+up:13 alt+up:14 shift+up:13 up:14 alt+down:12 alt+up:18 alt+down:12 up:16 alt+right:13 alt+up:13 shift+up:13 alt+right:16 5",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2981,
+            "health": 85,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 4.296,
+            "y": 2.238,
+            "z": 60.031,
+            "heading": -83
+          }
+        },
+        {
+          "id": "second-spore",
+          "inputs": "12 left:8 3 up:30 4 shift+up:27 alt+right:13 alt+left:11 alt+right:11 alt+up:16 alt+left:13 up:18 alt+left:18 alt+right:12 alt+left:16 alt+right:11 alt+up:15 alt+left:13 up:18 alt+left:18 alt+right:14",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2981,
+            "health": 75,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 3.743,
+            "y": 2.961,
+            "z": 63.291,
+            "heading": -5
+          }
+        },
+        {
+          "id": "ammo",
+          "inputs": "12 up:15 4 space:2 26 caps:2 4 click@65,188 click@523,195 caps:2 5 caps:2 3 caps:2 4 right:4 3 space:2 23",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2981,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 14,
+            "item": "",
+            "x": 3.701,
+            "y": 2.961,
+            "z": 63.77,
+            "heading": -5
+          }
+        },
+        {
+          "id": "key-ready",
+          "inputs": "caps:2 5 click@523,195 4 caps:2 4 left:4 3",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2981,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 14,
+            "item": "ALIENREDKEY",
+            "x": 3.701,
+            "y": 2.961,
+            "z": 63.77,
+            "heading": 31
+          }
+        },
+        {
+          "id": "unlocked",
+          "inputs": "space:2 45",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2981,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 14,
+            "item": "ALIENREDKEY",
+            "x": 3.701,
+            "y": 2.961,
+            "z": 63.77,
+            "heading": 31
+          }
+        }
+      ]
+    },
+    {
+      "id": "locks",
+      "checks": [
+        {
+          "id": "lower-probe",
+          "inputs": "end:2 3 end:2 3 up:41 3 right:8 3 alt+right:14",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2901,
+            "health": 75,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 5.065,
+            "y": 2.961,
+            "z": 67.129,
+            "heading": -92
+          }
+        },
+        {
+          "id": "first-arrow",
+          "inputs": "5 alt+left:14 alt+right:16 alt+left:17 alt+right:13 alt+left:17 9 right:14 3 up:20 4 space:2 22",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2901,
+            "health": 75,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 5.636,
+            "y": 2.961,
+            "z": 66.758,
+            "heading": 123
+          }
+        },
+        {
+          "id": "rearm",
+          "inputs": "right:15 3 up:26 4 space:2 23 caps:2 4 click@70,191 caps:2 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2901,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 21,
+            "item": "",
+            "x": 5.444,
+            "y": 2.961,
+            "z": 67.658,
+            "heading": -12
+          }
+        },
+        {
+          "id": "second-corridor",
+          "inputs": "up:28 5 right:1 3 alt:7 alt+up:58 9 shift+up:58 4 right:20 3 alt:8 alt+up:37 12",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2903,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 16,
+            "item": "",
+            "x": 4.152,
+            "y": 2.961,
+            "z": 73.252,
+            "heading": 159
+          }
+        },
+        {
+          "id": "second-arrow",
+          "inputs": "right:10 3 up:39 4 space:2 18",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2903,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 16,
+            "item": "",
+            "x": 5.497,
+            "y": 2.961,
+            "z": 73.768,
+            "heading": 41
+          }
+        },
+        {
+          "id": "first-door",
+          "inputs": "right:11 3 up:23 4 space:2 30",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2911,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 16,
+            "item": "",
+            "x": 3.797,
+            "y": 2.961,
+            "z": 75.29,
+            "heading": -36
+          }
+        },
+        {
+          "id": "first-guard",
+          "inputs": "right:2 3 alt:7 alt+up:92 14",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2911,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 12,
+            "item": "",
+            "x": 3.797,
+            "y": 2.961,
+            "z": 75.29,
+            "heading": -54
+          }
+        },
+        {
+          "id": "third-arrow",
+          "inputs": "left:12 3 up:26 4 space:2 25",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2911,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 12,
+            "item": "",
+            "x": 4.541,
+            "y": 2.961,
+            "z": 75.831,
+            "heading": 70
+          }
+        },
+        {
+          "id": "crossing",
+          "inputs": "right:15 3 up:66 4 space:2 25 right:4 3 up:6 4 space:2 28 left:8 3 up:22 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2912,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 19,
+            "item": "",
+            "x": 1.771,
+            "y": 2.961,
+            "z": 77.538,
+            "heading": -29
+          }
+        },
+        {
+          "id": "second-guard",
+          "inputs": "alt:7 alt+up:91 12",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2912,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 15,
+            "item": "",
+            "x": 1.771,
+            "y": 2.961,
+            "z": 77.538,
+            "heading": -29
+          }
+        },
+        {
+          "id": "guard-ammo",
+          "inputs": "right:3 3 up:62 4 space:2 25 caps:2 3 caps:2 4 left:8 3 up:44 4 space:2 24",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2912,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 22,
+            "item": "",
+            "x": 0.285,
+            "y": 2.961,
+            "z": 80.449,
+            "heading": 16
+          }
+        },
+        {
+          "id": "fourth-arrow",
+          "inputs": "right:5 3 up:19 4 space:2 25",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2912,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 22,
+            "item": "",
+            "x": -0.025,
+            "y": 2.961,
+            "z": 81.009,
+            "heading": -2
+          }
+        },
+        {
+          "id": "second-door",
+          "inputs": "right:10 3 up:26 4 space:2 40",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2931,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 22,
+            "item": "",
+            "x": -2.078,
+            "y": 2.961,
+            "z": 81.24,
+            "heading": -76
+          }
+        },
+        {
+          "id": "stocked",
+          "inputs": "left:1 3 up:114 4 space:2 26 space:2 24 caps:2 5 caps:2 5",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2931,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 29,
+            "item": "",
+            "x": -6.165,
+            "y": 2.961,
+            "z": 82.975,
+            "heading": -67
+          }
+        }
+      ]
+    },
+    {
+      "id": "lasers",
+      "checks": [
+        {
+          "id": "grey",
+          "inputs": "left:2 3 alt:7 alt+up:145 12",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2931,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 22,
+            "item": "",
+            "x": -6.165,
+            "y": 2.961,
+            "z": 82.975,
+            "heading": -49
+          }
+        },
+        {
+          "id": "last-guard",
+          "inputs": "up:43 4 alt:7 alt+up:73 10",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2932,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 18,
+            "item": "",
+            "x": -7.466,
+            "y": 2.961,
+            "z": 83.623,
+            "heading": -49
+          }
+        },
+        {
+          "id": "last-ammo",
+          "inputs": "up:28 4 left:10 3 up:14 4 space:2 23 right:15 3 up:17 4 left:10 3 up:20 4 left:10 3 up:19 4 space:2 27 left:3 3 up:6 4 space:2 25",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2932,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 25,
+            "item": "",
+            "x": -8.115,
+            "y": 2.961,
+            "z": 84.846,
+            "heading": 113
+          }
+        },
+        {
+          "id": "top",
+          "inputs": "right:18 3 up:80 4 space:2 24 caps:2 4 caps:2 4 left:18 3 up:91 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2933,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 25,
+            "item": "",
+            "x": -7.226,
+            "y": 2.961,
+            "z": 85.517,
+            "heading": 113
+          }
+        },
+        {
+          "id": "first-laser",
+          "inputs": "right:14 3 alt:7 alt+up:32 15",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2933,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 23,
+            "item": "",
+            "x": -7.226,
+            "y": 2.961,
+            "z": 85.517,
+            "heading": -13
+          }
+        },
+        {
+          "id": "second-laser",
+          "inputs": "left:1 3 alt:7 alt+up:35 11",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2933,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 21,
+            "item": "",
+            "x": -7.226,
+            "y": 2.961,
+            "z": 85.517,
+            "heading": -4
+          }
+        },
+        {
+          "id": "middle-lasers",
+          "inputs": "alt:7 alt+up:126 13",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2933,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 15,
+            "item": "",
+            "x": -7.226,
+            "y": 2.961,
+            "z": 85.517,
+            "heading": -4
+          }
+        },
+        {
+          "id": "final-laser",
+          "inputs": "left:4 3 up:31 4 right:4 3 up:153 4 left:1 3 alt:7 alt+up:33 13",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2933,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 13,
+            "item": "",
+            "x": -7.051,
+            "y": 1.181,
+            "z": 92.452,
+            "heading": 5
+          }
+        },
+        {
+          "id": "bottom",
+          "inputs": "right:2 3 up:49 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2933,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 13,
+            "item": "",
+            "x": -7.464,
+            "y": 0.602,
+            "z": 94.245,
+            "heading": -13
+          }
+        }
+      ]
+    },
+    {
+      "id": "transformation",
+      "checks": [
+        {
+          "id": "lower-floor",
+          "inputs": "up:25 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2941,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 13,
+            "item": "",
+            "x": -6.012,
+            "y": 2.463,
+            "z": 97.937,
+            "heading": 0
+          }
+        },
+        {
+          "id": "first-form",
+          "inputs": "right:4 3 alt:7 alt+up:141 12",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2941,
+            "health": 75,
+            "weapon": "GUN01",
+            "ammo": 6,
+            "item": "",
+            "x": -6.012,
+            "y": 2.463,
+            "z": 97.937,
+            "heading": -36
+          }
+        },
+        {
+          "id": "transformed",
+          "inputs": "end:2 3 end:2 3 shift+up:50 4 16 alt+right:16",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2942,
+            "health": 75,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -8.445,
+            "y": 2.463,
+            "z": 101.286,
+            "heading": -36
+          }
+        },
+        {
+          "id": "melee",
+          "inputs": "alt+left:17 alt+right:13 alt+left:14 alt+up:18 alt+left:18 alt+up:19 alt+left:11 up:18 alt+left:18 alt+up:18 up:16 left:2 3 alt+right:19 alt+left:12 alt+up:12 alt+left:18 alt+up:19 up:16",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2942,
+            "health": 55,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -8.84,
+            "y": 2.463,
+            "z": 101.962,
+            "heading": -18
+          }
+        },
+        {
+          "id": "final-form",
+          "inputs": "left:2 3 5 shift+up:11 caps:2 4 click@575,351 caps:2 5 alt+right:11 5 5 up:10 caps:2 4 click@575,351 caps:2 5 alt+up:18 5 shift+up:13 up:16 left:2 3 alt+right:19 alt+left:13 alt+up:13 up:16 alt+left:15 up:16 left:2 3 shift+up:12 alt+right:16 alt+left:12 up:16",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2942,
+            "health": 60,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -8.449,
+            "y": 2.463,
+            "z": 102.988,
+            "heading": 36
+          }
+        },
+        {
+          "id": "stairs",
+          "inputs": "20 right:10 3 up:97 4",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2943,
+            "health": 60,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -11.444,
+            "y": 2.463,
+            "z": 105.263,
+            "heading": -54
+          }
+        },
+        {
+          "id": "arena",
+          "inputs": "left:6 3 up:8 4 space:2 83",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2961,
+            "health": 60,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 0.604,
+            "y": 0.0,
+            "z": -2.335,
+            "heading": 3
+          }
+        },
+        {
+          "id": "speech",
+          "inputs": "120 300",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2962,
+            "health": 60,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 0.604,
+            "y": 0.0,
+            "z": -2.335,
+            "heading": 3
+          }
+        },
+        {
+          "id": "facing",
+          "inputs": "6",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2962,
+            "health": 60,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 0.604,
+            "y": 0.0,
+            "z": -2.335,
+            "heading": 3,
+            "boss_health": 100
+          },
+          "wait": "duel-facing"
+        }
+      ]
+    },
+    {
+      "id": "final-duel",
+      "checks": [
+        {
+          "id": "first-hit",
+          "inputs": "right:5 3 shift+up:15 alt+right:16 alt+left:12",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2962,
+            "health": 60,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": 0.122,
+            "y": 0.0,
+            "z": -1.8,
+            "heading": -45,
+            "boss_health": 93
+          }
+        },
+        {
+          "id": "counterattack",
+          "inputs": "alt+down:12 alt+left:18 shift+up:13 alt+right:19 alt+down:12 alt+left:18",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2962,
+            "health": 50,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -0.052,
+            "y": 0.0,
+            "z": -1.621,
+            "heading": -45,
+            "boss_health": 83
+          }
+        },
+        {
+          "id": "second-exchange",
+          "inputs": "caps:2 4 click@575,351 caps:2 5 alt+left:16 shift+up:13 5 up:11 shift+up:13 alt+right:19",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2962,
+            "health": 45,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -0.351,
+            "y": 0.0,
+            "z": -1.318,
+            "heading": -46,
+            "boss_health": 76
+          }
+        },
+        {
+          "id": "close-combat",
+          "inputs": "caps:2 4 click@575,351 caps:2 5 alt+right:12 alt+up:18 5 up:18 up:16 alt+right:17 shift+up:13 alt+right:19 alt+down:12 alt+left:18",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2962,
+            "health": 76,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -1.0,
+            "y": 0.0,
+            "z": -0.695,
+            "heading": -47,
+            "boss_health": 63
+          }
+        },
+        {
+          "id": "halfway",
+          "inputs": "shift+up:13 alt+right:19 alt+down:12 alt+left:18 5 up:18 alt+right:19 shift+up:13 alt+right:19",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2962,
+            "health": 52,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -1.649,
+            "y": 0.0,
+            "z": -0.085,
+            "heading": -48,
+            "boss_health": 48
+          }
+        },
+        {
+          "id": "closing",
+          "inputs": "alt+left:17 alt+left:18 shift+up:13 alt+right:19 alt+down:12 shift+up:13 alt+left:18 shift+up:13 5 alt+right:12 alt+left:18 alt+right:16 alt+left:15 alt+right:17 alt+left:13 alt+right:16",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2962,
+            "health": 11,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -2.271,
+            "y": 0.0,
+            "z": 0.479,
+            "heading": -35,
+            "boss_health": 10
+          }
+        },
+        {
+          "id": "last-hit-ready",
+          "inputs": "alt+up:17 alt+left:18 shift+up:13 alt+right:19",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2962,
+            "health": 11,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -2.402,
+            "y": 0.0,
+            "z": 0.715,
+            "heading": -25,
+            "boss_health": 1
+          }
+        },
+        {
+          "id": "victory",
+          "inputs": "alt+left:15 up:16",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2962,
+            "health": 11,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -2.468,
+            "y": 0.0,
+            "z": 0.945,
+            "heading": -16,
+            "boss_health": 0
+          }
+        },
+        {
+          "id": "ending",
+          "inputs": "150",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2962,
+            "health": 11,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -2.49,
+            "y": 0.0,
+            "z": 1.022,
+            "heading": -16,
+            "mode": 2,
+            "boss_health": 0,
+            "finale": 1
+          }
+        },
+        {
+          "id": "credits",
+          "inputs": "click@164,333 31",
+          "expect": {
+            "level": "FRALES",
+            "shot": 2962,
+            "health": 11,
+            "weapon": "",
+            "ammo": 0,
+            "item": "",
+            "x": -2.49,
+            "y": 0.0,
+            "z": 1.022,
+            "heading": -16,
+            "mode": 2,
+            "boss_health": 0,
+            "finale": 1,
+            "credits": 1
+          }
+        }
+      ]
+    }
+  ]
+}

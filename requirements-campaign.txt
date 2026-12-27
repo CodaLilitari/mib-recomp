@@ -1,0 +1,2 @@
+# Optional stdio server and client only. The offline runner uses the standard library.
+mcp==1.30.0

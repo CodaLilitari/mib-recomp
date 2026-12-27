@@ -8,7 +8,9 @@ mib-recomp is developed by Andrei Kiralv with AI collaborators, credited by name
     host (AVI playback, scaling, SDL2 gamepad), Windows 32-bit native32 host,
     multi-edition tooling, verification checks, repository setup, and documentation
   Coda (Codex, OpenAI) added the recomp.board manifest, reviewed the recompilation
-    and fixed edition checks, host behavior and verification coverage.
+    and fixed edition checks, host behavior and verification coverage. Coda
+    added the x64 campaign test hosts, MCP controls, route, secondary entry
+    checks and movie timing tests.
 
 These credits are attribution notices under Section 4(d) of the Apache License,
 Version 2.0, and are covered by the mib-recomp AI Attribution Addendum

@@ -23,7 +23,8 @@ def movie(name, frames):
 DONE = ("[mib-host] Script completed after 9.00s: flips=72 (8.0 avg FPS), "
         "audio=500/900 nonzero frames (peak=40 @ 44100Hz)\n")
 TIMEOUT = DONE.replace("Script completed", "Watchdog timeout")
-DEMO = "[mib-host] Booting C:\\MIBDEMO.EXE\n" + snap("menu") + read("NewYork.mib") + snap("ny")
+DEMO = ("[mib-host] Config: setup=3 movies=absent scale=1x\n[mib-host] Booting C:\\MIBDEMO.EXE\n"
+        + snap("menu") + read("NewYork.mib") + snap("ny"))
 INTRO = movie("/movies/Intro.avi", 30)
 CREDITS = movie(r"D:\Movies\Credits.AVI", 18)
 
@@ -33,13 +34,49 @@ class SmokeTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.work = Path(tmp.name)
-        self.args = (Path("unused"), self.work, None, self.work)
+        disc = self.work / "disc"
+        (disc / "Movies").mkdir(parents=True)
+        (disc / "Movies/Gigawatt.avi").write_bytes(b"sample")
+        self.args = (Path("unused"), self.work, disc, self.work)
 
     def check_media(self, demo=DEMO, avi=INTRO + CREDITS, stop=DONE):
         logs = [(0, demo + stop, 1.0), (0, avi + stop, 1.0)]
-        with patch.object(smoke, "run_host", side_effect=logs), \
-             patch.object(smoke, "has_movies_dir", return_value=True):
+        with patch.object(smoke, "run_host", side_effect=logs):
             return smoke.check_demo_and_avi(*self.args, False)
+
+    def test_full_install_really_hides_movies_for_the_first_check_only(self):
+        game = self.work / "install"
+        for name in ("Movies", "Data", "Audio", "Art", "SAVES"):
+            (game / name).mkdir(parents=True)
+        for name in ("Movies/Gigawatt.avi", "SAVES/Save0000.MiB", "MiB.exe", "MIB.bin",
+                     "RWL21.DLL", "RWDL8D21.DLL"):
+            (game / name).write_bytes(b"sample")
+        seen = []
+
+        def inspect(binary, args, **kwargs):
+            root = Path(args[args.index("--game-dir") + 1])
+            seen.append(root)
+            if "--demo" in args:
+                self.assertNotIn("--skip-movies", args)
+                self.assertFalse((root / "Movies").exists())
+                self.assertFalse((root / "SAVES").exists())
+                self.assertTrue((root / "MiB.exe").is_file())
+                return 0, DEMO + DONE, 1.0
+            self.assertEqual(root, game)
+            self.assertTrue(smoke.has_movies_dir(root))
+            return 0, INTRO + CREDITS + DONE, 1.0
+
+        with patch.object(smoke, "run_host", side_effect=inspect):
+            checks = smoke.check_demo_and_avi(Path("unused"), game, game, self.work, False)
+        self.assertEqual(len(checks), 2)
+        self.assertTrue(all(c["ok"] for c in checks))
+        self.assertFalse(seen[0].exists())
+        self.assertEqual((game / "SAVES/Save0000.MiB").read_bytes(), b"sample")
+
+    def test_demo_requires_evidence_of_absent_movies(self):
+        for log in (DEMO.replace("movies=absent", "movies=game-dir"),
+                    DEMO.replace("movies=absent", ""), DEMO + INTRO):
+            self.assertFalse(self.check_media(demo=log)[0]["ok"])
 
     def test_expected_stop_required_even_on_successful_exit(self):
         for stop in ("", TIMEOUT, TIMEOUT + DONE, DONE.replace("Script completed", "Guest ExitProcess(0)")):

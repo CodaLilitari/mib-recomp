@@ -111,10 +111,23 @@ Measured on the `retail-it-1.00` installation (`MiB.exe` + `RWL21.DLL` + `RWDL8D
 | **Combined** (+`recomp_funcs.h` / `recomp_dispatch.c`: `17,907` lines) | — | **`8,948`** | — | **`5,428` / `3,520`** (`+0` added) | **`0`** | `1` | **`0`** | **`24` chunks (`25` TUs) / `921,019` lines** (`16.7s`) | **`25/25` `flat32` + `25/25` `based64` OK** | **`133 / 140`** exact, `7` known CRT/div0, **`0` unexpected** |
 
 Additional verification receipts:
-- **`retail-en-1.00` parity**: `MIB.exe` catalogs `4,868` funcs (`95.6%` `.text`, `1,295` EH funclets), lifts with **`0` errors, `0` no-terminator, `0` unimplemented** (`8,941` combined 3-module dispatch entries), compiles cleanly (`14/14` EXE / `25/25` 3-module under both `flat32` and `based64`), and passes Unicorn difftest (`59/60` default, **`393/419` exhaustive**, `23` VA-shifted identical CRT/harness diffs, **`0` unexpected**).
+- **`retail-en-1.00` parity**: `MIB.exe` catalogs `4,868` funcs (`95.6%` `.text`, `1,295` EH funclets), lifts with **`0` errors, `0` no-terminator, `0` unimplemented** (`8,941` combined 3-module dispatch entries), compiles cleanly (`14/14` EXE / `25/25` 3-module under both `flat32` and `based64`), and matches 59 of 60 EXE functions in the default Unicorn comparison. See the extended results below.
 - **Rebase address choice**: `RWL21.DLL`'s stock `0x10000000` collides with `difftest.py`'s Unicorn scratch mapping; rebasing `RWL21.DLL` to `0x10400000` and `RWDL8D21.DLL` to `0x11000000` keeps all three modules collision-free in `difftest.py`, Linux `win32hle`, and Windows `native32`.
 - **Critical entry check (`run_lift.py`)**: verifies `MiB.exe` `EntryPoint`, `RWL21.DLL` `DllMain` (`0x10445BB0`) + all 84 ordinal exports imported by `MiB.exe`, and `RWDL8D21.DLL` `DllMain` (`0x110597F0`) + `_rwdev` (`0x110044C0`).
-- **Historical exhaustive `MiB.exe` leaf sweep (`419` eligible leaves × `50` vectors, seed `7`)**: **`393 / 419`** exact match, `23` documented CRT/harness diffs and three unreported. The current checker flags incomplete coverage even if all reported differences are classified. All `29` documented diffs across the 3 modules are itemized in [data/baseline.json](../data/baseline.json).
+
+### Secondary entries
+
+The historical 419-function EXE comparison returned 393 matches and 23 differences. Three addresses were absent. PCRecomp emits these as single-line entries that select a path in an enclosing function. The ordinary test driver looks for standalone bodies.
+
+`python3 tools/check_lift.py --game-dir "$GAME" --arch both --count 419 --check-baseline` now uses a second, local driver. It reads the actual generated entry and its owner, runs the original entry in Unicorn and compares completed cases to that path in the lifted C. The toolkit remains unchanged. Missing results, unknown owners, inconsistent skip counts and a run with no completed cases fail. A CPU fault or hang does not establish equivalence.
+
+| UK entry → owner | Italian entry → owner | Vectors matched / completed per edition | CPU faults or hangs per edition |
+| --- | --- | ---: | ---: |
+| `00401BF8` → `00401A60` | `00401BF8` → `00401A60` | 3 / 3 | 47 |
+| `0044449B` → `00444440` | `0044457B` → `00444520` | 3 / 3 | 47 |
+| `0044BEAF` → `0044BEAD` | `0044C01F` → `0044C01D` | 10 / 10 | 40 |
+
+In the fresh 27 December sweep each edition reported all 419 EXE addresses. 393 ordinary entries had no reported differences, 23 had documented differences and the three secondary entries matched their 16 completed comparisons with 134 skips. The checker groups the 393 and three as 396 matches. This does not imply 50 successful comparisons per address. Both DLLs reported their full samples, 36 of 40 matches for RWL21 and 38 of 40 for RWDL8D21. Both editions matched their own baselines and compiled all 25 units for both memory models. See the [baseline](../data/baseline.json) for the 23 EXE and six DLL differences and the UK address mapping. The one missing terminator in the RWL21 lift remains separately recorded.
 
 ## Native Linux host bring-up
 
@@ -141,6 +154,8 @@ All four `./build-linux.sh` matrix configurations (`LIFT_OPT=-O0/-O1` × `WITH_F
 | Real FFmpeg AVI run (`--cd-dir ... --max-movie-sec 2.0 --auto-play --max-sec 22`) | — | `14 MB` | After 3 intro AVIs | After `NY_IJ.AVI` | `175` DD flips into Level 1 3D walking | `640,212 / 969,728` nonzero stereo frames (`peak=32768`) | Decoded `PUB.AVI`, `TDL.AVI`, `GIGAWATT.AVI`, `NY_IJ.AVI` |
 
 ## Stage 3: All 8 levels, agents, combat, save/load, and smoke suite
+
+**Campaign on 27 December 2026.** The [new campaign runner](campaign.md) plays from the title through the final opponent and ending request using game controls, including 32 saves and reloads. Its 222 checks are independent of the level selection tests below. The [movie audit](campaign.md#movie-checks) covers the 44 local AVIs per edition separately.
 
 **Retest on 26 December 2026.** Both Linux builds passed all seven checks with FFmpeg and the dummy SDL drivers. The revised scripts observed K, L, X and J configurations in their swap windows and frame changes. Both hosts restored saves without a New York read. The first English trial missed the save write and failed. Wider intervals between the save-dialog inputs were followed by a complete passing run for each edition. The scripted routes use warps and the gamepad check is synthetic. The earlier results below describe the original suite.
 
@@ -181,7 +196,7 @@ All 8 retail levels, all playable agents (plus secret dev `AgentX`), combat/inve
 
 ### MinGW-w64 `win32hle` check
 
-Cross-compilation testing with `x86_64-w64-mingw32-gcc` compiled **`25 / 25` lifted C files** and `24 / 28` `win32hle` + `win/posix.c` runtime files with `0` code errors (only the `4` SDL2-dependent files — `dsound.c`, `gdidc.c`, `present.c`, `screen.c` — require MinGW `SDL2` and `SDL2_ttf` dev libraries). The `WIN32 AND MINGW` target is wired in `CMakeLists.txt`.
+On Windows, x64 GCC and Ninja linked both retail editions with SDL2, SDL2_ttf and FFmpeg from a local SDK. The [normal player and dedicated campaign tester](building.md#option-2-windows-64-bit-win32hle-mingw-w64--sdl2) are separate builds. Only the latter uses the test clock. The MSVC x86 results above cover a different host.
 
 ## Stage 5: Modern comfort, gamepad, and 16-bit/hi-res RenderWare evaluation
 

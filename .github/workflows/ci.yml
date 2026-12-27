@@ -28,10 +28,19 @@ jobs:
             run_lift.py \
             tools/catalog.py \
             tools/check_lift.py \
+            tools/check_aliases.py \
+            tools/check_movies.py \
             tools/fingerprint_build.py \
             tools/smoke_levels.py \
+            tools/campaign.py \
+            tools/check_campaign_mcp.py \
+            tools/check_player_ending.py \
+            tests/test_campaign.py \
+            tests/test_campaign_host.py \
+            tests/test_player_ending.py \
             tests/test_repo.py
           bash -n build-linux.sh
+          bash -n tools/build_campaign.sh
       - name: Run repository hygiene tests
         run: python -B -m unittest discover -s tests -v
       - name: Checkout pinned pcrecomp toolkit

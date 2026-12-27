@@ -30,8 +30,9 @@ git config user.email "328574047+CodaLilitari@users.noreply.github.com"
 ## Mandatory checks before every commit or push
 
 ```sh
-python3 -B -m py_compile run_lift.py tools/catalog.py tools/check_lift.py tools/fingerprint_build.py tools/smoke_levels.py tests/test_repo.py
+python3 -B -m py_compile run_lift.py tools/catalog.py tools/check_lift.py tools/fingerprint_build.py tools/smoke_levels.py tools/check_aliases.py tools/campaign.py tools/check_campaign_mcp.py tools/check_movies.py tools/check_player_ending.py tests/test_campaign.py tests/test_campaign_host.py tests/test_player_ending.py tests/test_repo.py
 bash -n build-linux.sh
+bash -n tools/build_campaign.sh
 python3 -B -m unittest discover -s tests -v
 python3 "${PCRECOMP:-../pcrecomp}/tools/audit_repo.py" .
 git status --short
