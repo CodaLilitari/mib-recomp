@@ -32,30 +32,27 @@ else()
 endif()
 message(STATUS "MinGW-w64 AVI support: ${MIB_FFMPEG_ENABLED}")
 
-# On the pinned toolkit realpath() uses a drive prefix, but the overlay
-# normalizer expects a leading slash. Adapt that one function in the build
-# directory, retaining the original normalization of the rest of the path.
-# This matches OpenMIB's Windows player. The user's toolkit stays untouched.
-function(mib_windows_overlay sources)
-  set(source "${PCRECOMP}/runtime/win32hle/hle_path.c")
-  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${source}")
-  file(READ "${source}" code)
-  string(SHA256 sha "${code}")
-  if(NOT sha STREQUAL "74d6e04498fd94b5d68186517ec4e7621cb278c1d7b27ef5d1deb24338295de7")
-    message(FATAL_ERROR "Unknown save overlay implementation. Use the pcrecomp pin in data/toolkit.json.")
-  endif()
-  set(start "static int normalize_absolute(const char *path, char *out, size_t n) {")
-  string(REPLACE "${start}" "${start}
-    if (path && path[0] && path[1] == ':' && path[2] == '/' && n > 2) {
-        out[0] = path[0];
-        out[1] = ':';
-        out += 2;
-        path += 2;
-        n -= 2;
-    }" adjusted "${code}")
-  set(local "${CMAKE_CURRENT_BINARY_DIR}/mib_overlay.c")
-  file(CONFIGURE OUTPUT "${local}" CONTENT "${adjusted}" @ONLY NEWLINE_STYLE LF)
-  list(REMOVE_ITEM ${sources} "${source}")
-  list(APPEND ${sources} "${local}")
-  set(${sources} "${${sources}}" PARENT_SCOPE)
+# The current pin handles drive letters itself. Refuse to build against the
+# old implementation, which could leak writes into the user's installation.
+set(overlay "${PCRECOMP}/runtime/win32hle/hle_path.c")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${overlay}")
+file(READ "${overlay}" overlay_source)
+string(REPLACE "\r\n" "\n" overlay_source "${overlay_source}")
+string(SHA256 overlay_sha "${overlay_source}")
+if(NOT overlay_sha STREQUAL "cbcd28b8355badeaa0fff0e9a297a3139448a8b44d3e84a2a7a5e53996454837")
+  message(FATAL_ERROR "Unknown save overlay implementation. Use the pcrecomp pin in data/toolkit.json.")
+endif()
+
+# windres hands absolute include paths to a second shell without quoting
+# them. Keep all preprocessor arguments relative, including in spaced paths.
+function(mib_windows_manifest target)
+  configure_file(cmake/utf8.rc utf8.rc COPYONLY)
+  configure_file(cmake/utf8.manifest utf8.manifest COPYONLY)
+  add_custom_command(
+    OUTPUT utf8.o
+    COMMAND "${CMAKE_RC_COMPILER}" --preprocessor=gcc --preprocessor-arg=-E
+            --preprocessor-arg=-xc -i utf8.rc -o utf8.o -O coff
+    DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/utf8.rc" "${CMAKE_CURRENT_BINARY_DIR}/utf8.manifest"
+    VERBATIM)
+  target_sources("${target}" PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/utf8.o")
 endfunction()

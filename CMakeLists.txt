@@ -174,7 +174,7 @@ elseif(WIN32 AND MINGW)
 
   file(GLOB WIN32HLE_SOURCES CONFIGURE_DEPENDS "${PCRECOMP}/runtime/win32hle/*.c")
   list(FILTER WIN32HLE_SOURCES EXCLUDE REGEX "(_selftest|/host|/d3d_vulkan)\\.c$")
-  mib_windows_overlay(WIN32HLE_SOURCES)
+  enable_language(RC)
   file(GLOB WIN32HLE_WIN_SOURCES CONFIGURE_DEPENDS "${PCRECOMP}/runtime/win32hle/win/*.c")
 
   add_executable(mib-recomp
@@ -183,6 +183,7 @@ elseif(WIN32 AND MINGW)
     ${WIN32HLE_SOURCES}
     ${WIN32HLE_WIN_SOURCES}
   )
+  mib_windows_manifest(mib-recomp)
 
   pcrecomp_gen_sources(mib-recomp DIR "${MIB_GEN_DIR}")
 

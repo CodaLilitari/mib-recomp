@@ -25,6 +25,7 @@ jobs:
       - name: Syntax-check all Python scripts and Linux build script
         run: |
           python -B -m py_compile \
+            Play.pyw launcher/*.py tools/package_launcher.py tests/test_launcher.py \
             run_lift.py \
             tools/catalog.py \
             tools/check_lift.py \
@@ -60,3 +61,25 @@ jobs:
           python "$RUNNER_TEMP/pcrecomp/tools/disasm/test_loader_tables.py"
       - name: Audit repository for game files and lifted code
         run: python "$RUNNER_TEMP/pcrecomp/tools/audit_repo.py" .
+
+  launcher:
+    name: Package and check the Windows x64 launcher
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          architecture: x64
+      - name: Test the launcher without game files
+        run: python -B -m unittest discover -s tests -p test_launcher.py -v
+      - name: Install packaging tools
+        run: python -m pip install pyinstaller==6.22.3
+      - name: Build, inspect and exercise the game-free package
+        run: python -B tools/package_launcher.py --output "$env:RUNNER_TEMP/MIB-Recomp-Windows-x64"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MIB-Recomp-Windows-x64
+          path: ${{ runner.temp }}/MIB-Recomp-Windows-x64/
+          if-no-files-found: error

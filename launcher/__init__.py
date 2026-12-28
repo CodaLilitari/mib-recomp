@@ -1,0 +1,1 @@
+"""MIB Recomp desktop launcher."""

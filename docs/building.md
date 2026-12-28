@@ -1,5 +1,7 @@
 # Building
 
+For guided x64 setup, follow the [launcher guide](launcher.md). The launcher can also register the x64 players built below.
+
 This repository lifts `MiB.exe` (or `MIB.exe` / `MIBDEMO.EXE`), `RWL21.DLL`, and `RWDL8D21.DLL` to C and builds native playable executables on:
 
 - **64-bit Linux** (`win32hle`, `HLE_BASED`) via `./build-linux.sh` or `CMake + Ninja`
@@ -173,7 +175,7 @@ Environment overrides & CMake options for `build.cmd`:
 
 ### Option 2: Windows 64-bit `win32hle` (MinGW-w64 + SDL2)
 
-The x64 MinGW-w64 target uses the same `win32hle` runtime as Linux. Use SDL2 and SDL2_ttf development libraries with `pkg-config`, or pass `-DMIB_MEDIA_SDK=...` pointing to a directory with `sdl`, `fonts` and `ffmpeg` subfolders. Each contains `include`, `lib` and `bin` for its package. Disable FFmpeg explicitly with `-DMIB_WITH_FFMPEG=OFF` when omitting it. Make the matching runtime DLLs available on `PATH`. CMake adapts drive-prefixed paths in a private build copy of the toolkit's path resolver.
+The x64 MinGW-w64 target uses the same `win32hle` runtime as Linux. Use SDL2 and SDL2_ttf development libraries with `pkg-config`, or pass `-DMIB_MEDIA_SDK=...` pointing to a directory with `sdl`, `fonts` and `ffmpeg` subfolders. Each contains `include`, `lib` and `bin` for its package. Disable FFmpeg explicitly with `-DMIB_WITH_FFMPEG=OFF` when omitting it. Make the matching runtime DLLs available on `PATH`. The pinned toolkit handles Windows drive prefixes directly. CMake checks the save overlay source and builds a UTF-8 manifest with windres. Keep MinGW gcc on PATH.
 
 ```sh
 cmake -S . -B build-win64 -G Ninja -DPCRECOMP=../pcrecomp

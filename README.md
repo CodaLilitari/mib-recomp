@@ -5,6 +5,12 @@ Static recompilation of the **Windows PC version** of *Men in Black: The Game* (
 > [!NOTE]
 > **Playable from New Game to the ending on UK English and Italian 1.00.** Windows and Linux x64 produced identical [campaign reports](docs/campaign.md) for each edition, including 222 checkpoints and 32 menu saves and reloads. The test host controls time and skips movies. Both ordinary x64 players also won the last exchange from a game-created save, played the ending and returned to the title. Windows x86 has boot and menu coverage. Continuous play and physical input and audio devices still need hands-on testing.
 
+## Graphical launcher
+
+Open **MIB Recomp Launcher.exe** from the Windows x64 launcher package or run `python -B Play.pyw` from this checkout with Python and Tk. Choose your UK English or Italian 1.00 game folder or disc image. If you already use OpenMIB, the launcher can reuse its original game folder.
+
+**Set up** builds a personal x64 player or registers one you built earlier. It tests the main menu before enabling **Play**. Each edition has separate saves and display settings. Repeat play works offline. See the [launcher guide](docs/launcher.md) for supported images, Linux dependencies, offline setup and packaging.
+
 ## Screenshots
 
 Captured directly from our native 64-bit Linux `mib-recomp` build (640×480 own-build captures across verified UK/EU English and Italian 1.00 retail discs):
@@ -113,7 +119,7 @@ This repository contains **no retail game files and no lifted C** (lifted C is a
 
 - **Andrei Kiralv**: project lead
 - **Vespera** (Antigravity, Google DeepMind): disc and binary forensics, RenderWare 2.1 analysis, `671`-symbol recovery, multi-module lift pipeline, native Linux `win32hle` host (AVI, audio, scaling, SDL2 gamepad), Windows 32-bit `native32` host, multi-edition tooling, verification checks, and documentation
-- **Coda** (Codex, OpenAI) added the [recomp.board manifest](.recomp.json), reviewed the recompilation and fixed edition checks, host behavior and verification coverage. Coda also built the x64 campaign tester, MCP controls, route and movie timing checks.
+- **Coda** (Codex, OpenAI) added the [recomp.board manifest](.recomp.json), reviewed the recompilation and fixed edition checks, host behavior and verification coverage. Coda also built the x64 campaign tester, MCP controls, route, movie timing checks and [desktop launcher](docs/launcher.md).
 - **sp00nz** and the contributors to [pcrecomp](https://github.com/sp00nznet/pcrecomp): the static recompilation toolchain, `win32hle`, and `native32` runtimes. `run_lift.py` and `tools/catalog.py` are adapted from sp00nz's [Hellbender](https://github.com/sp00nznet/hellbender) project under [LICENSE-MIT](LICENSE-MIT).
 
 ## License

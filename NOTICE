@@ -10,7 +10,8 @@ mib-recomp is developed by Andrei Kiralv with AI collaborators, credited by name
   Coda (Codex, OpenAI) added the recomp.board manifest, reviewed the recompilation
     and fixed edition checks, host behavior and verification coverage. Coda
     added the x64 campaign test hosts, MCP controls, route, secondary entry
-    checks and movie timing tests.
+    checks, movie timing tests and desktop launcher. The launcher adapts the
+    OpenMIB disc reader and package metadata by Andrei Kiralv and Coda.
 
 These credits are attribution notices under Section 4(d) of the Apache License,
 Version 2.0, and are covered by the mib-recomp AI Attribution Addendum

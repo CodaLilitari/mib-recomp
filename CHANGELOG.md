@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added a [desktop launcher](docs/launcher.md) for UK English and Italian 1.00 on Windows and Linux x64. It can use installed game files or import supported disc images. Each edition has its own settings and saves. Setup checks the menu before replacing a profile.
+- Fixed the MinGW build's outdated save overlay check and added a UTF-8 manifest. The pinned toolkit now handles drive letters directly.
+
 - Pinned the [PCRecomp integration commit](data/toolkit.json) and refreshed the [two edition baselines](docs/bringup.md#integration-checkpoint). Both Linux builds passed all seven smoke checks.
 - Separate completed, differing and skipped comparisons. Check fixed sample counts, differing addresses and entries with no completed inputs. Added `--strict` and removed five obsolete exceptions.
 
