@@ -54,6 +54,14 @@
   ],
   "links": [
     {
+      "label": "Windows x64 launcher",
+      "url": "https://github.com/CodaLilitari/mib-recomp/releases/latest"
+    },
+    {
+      "label": "Launcher setup",
+      "url": "https://github.com/CodaLilitari/mib-recomp/blob/main/docs/launcher.md"
+    },
+    {
       "label": "Build guide",
       "url": "https://github.com/CodaLilitari/mib-recomp/blob/main/docs/building.md"
     },

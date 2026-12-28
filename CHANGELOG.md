@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [0.4.0] - 2026-12-28
 
 - Added a [desktop launcher](docs/launcher.md) for UK English and Italian 1.00 on Windows and Linux x64. It can use installed game files or import supported disc images. Each edition has its own settings and saves. Setup checks the menu before replacing a profile.
 - Fixed the MinGW build's outdated save overlay check and added a UTF-8 manifest. The pinned toolkit now handles drive letters directly.
@@ -18,7 +18,7 @@
 - Fixed case-sensitive Windows file discovery, interactive native DirectDraw cursor forwarding and relative Linux capture paths. Capture I/O failures now stop the run.
 - Verified both editions with Linux scripted routes, Windows headless menu captures and deliberate cross-edition startup failures. Physical input still needs a hands-on check.
 - Completed a 33-section automated campaign on UK and Italian retail 1.00. The optional x64 tester and stdio MCP support controlled input, observations, optional frames and verifiable progress. See the [replay and movie checks](docs/campaign.md).
-- Added the MinGW-w64 media SDK path and isolated the Windows drive-path adaptation in the build directory. Both CMake builds can use external translations.
+- Added the MinGW-w64 media SDK path. Both CMake builds can use external translations.
 - Restored the last held picture intervals in the FFmpeg player. Tested all 88 movies on both discs combined, including skip and timeout handling.
 - Added a UK baseline and checked the three secondary EXE entries that previously disappeared from the extended comparison. Faulting or timed-out CPU cases are counted separately for those entries.
 

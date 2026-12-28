@@ -7,7 +7,9 @@ Static recompilation of the **Windows PC version** of *Men in Black: The Game* (
 
 ## Graphical launcher
 
-Open **MIB Recomp Launcher.exe** from the Windows x64 launcher package or run `python -B Play.pyw` from this checkout with Python and Tk. Choose your UK English or Italian 1.00 game folder or disc image. If you already use OpenMIB, the launcher can reuse its original game folder.
+**[Download the Windows x64 launcher](https://github.com/CodaLilitari/mib-recomp/releases/latest/download/MIB-Recomp-Windows-x64.zip)** · [SHA-256](https://github.com/CodaLilitari/mib-recomp/releases/latest/download/MIB-Recomp-Windows-x64.zip.sha256) · [Release notes](https://github.com/CodaLilitari/mib-recomp/releases/latest)
+
+Extract the ZIP and open **MIB Recomp Launcher.exe**. On Linux, run `python3 -B Play.pyw` from this checkout with Python and Tk. Choose your own UK English or Italian 1.00 game folder or disc image. If you already use OpenMIB, the launcher can reuse its original game folder.
 
 **Set up** builds a personal x64 player or registers one you built earlier. It tests the main menu before enabling **Play**. Each edition has separate saves and display settings. Repeat play works offline. See the [launcher guide](docs/launcher.md) for supported images, Linux dependencies, offline setup and packaging.
 
@@ -108,7 +110,7 @@ build-win32\mib-recomp.exe --game-dir game --lang en
 - [docs/editions.md](docs/editions.md): verified `retail-en-1.00` & `retail-it-1.00` comparison, 3-day executable lineage, VA shift table, 5-language `RT_STRING` audit, `--lang`, `MIBDEMO.EXE`, and build fingerprinting
 - [docs/dev-leftovers.md](docs/dev-leftovers.md): clean-room retail disc forensic audit (`AgentX`, `733` uncompiled plain-text scripts, leftover `Data/MiBd.exe` & `Data/MiB.exe`, `.RWX`/`.RWV`/`.RWH` sources, `Audio/BBBBBB.wav`, `RWDL6DHW.DLL` NB09 overlay, and EN vs IT diff)
 - [ROADMAP.md](ROADMAP.md): five completed bring-up stages and open polish items
-- [CHANGELOG.md](CHANGELOG.md): release history (`0.3.0`, `0.2.0`, `0.1.0`)
+- [CHANGELOG.md](CHANGELOG.md): release history and verification milestones
 - [AGENTS.md](AGENTS.md): contributor and AI agent rules
 
 ## Bring your own copy (zero game files)
