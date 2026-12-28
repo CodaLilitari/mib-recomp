@@ -5,6 +5,8 @@ Static recompilation of the **Windows PC version** of *Men in Black: The Game* (
 > [!NOTE]
 > **Playable from New Game to the ending on UK English and Italian 1.00.** Windows and Linux x64 produced identical [campaign reports](docs/campaign.md) for each edition, including 222 checkpoints and 32 menu saves and reloads. The test host controls time and skips movies. Both ordinary x64 players also won the last exchange from a game-created save, played the ending and returned to the title. Windows x86 has boot and menu coverage. Continuous play and physical input and audio devices still need hands-on testing.
 
+**Play with [OpenMIB](https://github.com/CodaLilitari/OpenMIB).** Its [Windows launcher](https://github.com/CodaLilitari/OpenMIB/releases/latest) lets you choose **Original** or **Enhanced** during setup. It builds a hybrid player from your UK English or Italian 1.00 disc, with optional HD graphics and restored audio.
+
 ## Graphical launcher
 
 **[Download the Windows x64 launcher](https://github.com/CodaLilitari/mib-recomp/releases/latest/download/MIB-Recomp-Windows-x64.zip)** · [SHA-256](https://github.com/CodaLilitari/mib-recomp/releases/latest/download/MIB-Recomp-Windows-x64.zip.sha256) · [Release notes](https://github.com/CodaLilitari/mib-recomp/releases/latest)
