@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Pinned the [PCRecomp integration commit](data/toolkit.json) and refreshed the [two edition baselines](docs/bringup.md#integration-checkpoint). Both Linux builds passed all seven smoke checks.
+- Separate completed, differing and skipped comparisons. Check fixed sample counts, differing addresses and entries with no completed inputs. Added `--strict` and removed five obsolete exceptions.
+
 - Added a [normal-player ending test](docs/campaign.md#check-the-ordinary-player) that carries a verified victory save into the FFmpeg player. Added Linux tests of the C input and picture bridge with synthetic data.
 
 - Fixed Italian HUD and saved text when a full installation lacks the disc language marker and the process locale gives no preference. The campaign verifies every section against the selected language.

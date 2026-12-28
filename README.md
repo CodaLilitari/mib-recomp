@@ -1,6 +1,6 @@
 # Men in Black: The Game — Static Recompilation
 
-Static recompilation of the **Windows PC version** of *Men in Black: The Game* (Gigawatt Studios / Gremlin Interactive / SouthPeak Interactive, 1997) from its shipping 32-bit binaries (`MiB.exe` / `MIB.exe` + Criterion RenderWare 2.1 `RWL21.DLL` + `RWDL8D21.DLL`) to C, running natively on **64-bit Linux and Windows** (`win32hle`, `HLE_BASED`) and **32-bit Windows** (`native32`, MSVC x86) via sp00nz's unmodified [pcrecomp](https://github.com/sp00nznet/pcrecomp) (`0498c7f`) runtimes. This is an independent project, not affiliated with or endorsed by sp00nz or the original copyright holders.
+Static recompilation of the **Windows PC version** of *Men in Black: The Game* (Gigawatt Studios / Gremlin Interactive / SouthPeak Interactive, 1997) from its shipping 32-bit binaries (`MiB.exe` / `MIB.exe` + Criterion RenderWare 2.1 `RWL21.DLL` + `RWDL8D21.DLL`) to C, running natively on **64-bit Linux and Windows** (`win32hle`, `HLE_BASED`) and **32-bit Windows** (`native32`, MSVC x86) using sp00nz's [PCRecomp](https://github.com/sp00nznet/pcrecomp) runtimes. The [toolkit manifest](data/toolkit.json) pins our [integration build](https://github.com/CodaLilitari/pcrecomp/blob/1e52b912c765e875af082d49f9aef6f91f95cbce/docs/INTEGRATION.md). This is an independent project, not affiliated with or endorsed by sp00nz or the original copyright holders.
 
 > [!NOTE]
 > **Playable from New Game to the ending on UK English and Italian 1.00.** Windows and Linux x64 produced identical [campaign reports](docs/campaign.md) for each edition, including 222 checkpoints and 32 menu saves and reloads. The test host controls time and skips movies. Both ordinary x64 players also won the last exchange from a game-created save, played the ending and returned to the title. Windows x86 has boot and menu coverage. Continuous play and physical input and audio devices still need hands-on testing.
@@ -28,11 +28,11 @@ Additional Italian 1.00 edition 640×480 captures in `docs/screenshots/`: [01-ma
 | Stage | Measured receipt |
 | --- | --- |
 | Verified retail builds | **Two Gremlin Interactive EU 1.00 discs** fingerprinted in [data/known-builds.json](data/known-builds.json): **`retail-en-1.00`** (UK/EU English, `MIB.exe`, `1997-10-28 17:49:39 UTC`, `498,688` B, SHA-256 `165b799b...117aa7`) and **`retail-it-1.00`** (Italian, `MiB.exe`, `1997-10-30 16:23:59 UTC`, `499,200` B, SHA-256 `d13a6f64...6e9731`). Both share 100% SHA-256 byte-identical RenderWare 2.1 DLLs (`RWL21.DLL` + `RWDL8D21.DLL`, `2.1.06 FCS`), intact `.reloc`, and no DRM (`tools/fingerprint_build.py`, `--any-build`). |
-| 3-module catalog & lift | `retail-it-1.00` baseline: `MiB.exe` (`0x00400000`, `4,875` funcs) + `RWL21.DLL` (`0x10400000`, `2,304` funcs) + `RWDL8D21.DLL` (`0x11000000`, `1,769` funcs) = **`8,948` dispatch entries**, **`0` errors**, **`0` unimplemented**, `24` chunks (`921,019` lines in `16.7s`). `retail-en-1.00`: `4,868` EXE / **`8,941` combined dispatch entries**, **`0` errors**, **`0` unimplemented**. |
-| Dual-arch compile and Unicorn comparison | All 25 generated C units build in both `flat32` and `based64` on both editions. The default comparison covers 140 functions, with 133 matches and seven classified differences. The [extended check](docs/bringup.md#3-module-lift-compile-and-differential-verification) now accounts for three secondary entry points omitted by the original 419-function report. |
-| Campaign on x64 `win32hle` | [Build the optional test host and use the MCP or CLI](docs/campaign.md). The route reaches the final fight, checks the ending and title, then selects Credits independently. The controls are absent from normal player builds. |
-| Native Linux host (`win32hle`) | **Playable (64-bit `HLE_BASED`)** with zero modifications to `pcrecomp`: `./build-linux.sh` (`LIFT_OPT=-O1` `14 MB`, `0` warnings) & `CMake + Ninja` (`56/56`, `0` warnings). In-memory PE32 `.reloc` loading (`373` bound imports, `0` unresolved), all 8 levels + agents `J`/`K`/`L`/`X`, combat/inventory, `--save-dir` `Save%04d.MiB` save/load round-trip, FFmpeg MS Video 1 AVIs + `CREDITS.AVI`, DirectSound + WinMM PCM audio, `--lang <auto|en|it|de|fr|ru>`, SDL2 GameController + WINMM joystick (`--test-gamepad` PASS), and modern display scaling (`--scale`, `--integer-scale`, `--scale-mode`, `--aspect`, `--bars`). Automated regression suite `tools/smoke_levels.py`: **`7/7` PASS** ([bring-up](docs/bringup.md#stage-3-all-8-levels-agents-combat-saveload-and-smoke-suite)). |
-| Native Windows host (`native32`) | **Built & live-booted (32-bit MSVC x86)** via `build.cmd` (`amd64_x86` + Ninja, `31/31` targets, `0` warnings, MSVC 19.51 on Windows 11). Live headless boot: **`BOOT_RC=0`**, `0` unresolved across `373` IAT slots, `82` flips, **`307,200 / 307,200` pixel parity (`0` diffs)** against Linux `win32hle`. Built-in 8-bit `softdd` + `--native-ddraw`, lifted or `--native-rw` RenderWare, private `reg32`, `--lang`, and `--demo`. ([bring-up](docs/bringup.md#stage-4-windows-32-bit-native32-host-and-mingw-check)). |
+| 3-module catalog & lift | The Italian and UK English executables have 4,866 and 4,859 catalog entries respectively. The two shared DLLs add 2,304 and 1,769. Both lifts have 24 chunks, zero errors, zero unimplemented instructions and one recorded missing terminator in `RWL21.DLL`. |
+| Dual-arch compile and Unicorn comparison | Both editions compile 25/25 units in each memory model. The 140-function sample per edition has 51 full matches, 58 partial matches, 25 functions with no completed inputs and six known differences. [Current and historical checks](docs/bringup.md#3-module-lift-compile-and-differential-verification) include a separate sweep of all 418 eligible EXE entries. |
+| Campaign on x64 `win32hle` (previous pin) | [Build the optional test host and use the MCP or CLI](docs/campaign.md). The route reaches the final fight, checks the ending and title, then selects Credits independently. The controls are absent from normal player builds. |
+| Native Linux host (`win32hle`) | Both editions pass all seven smoke checks at the current pin. Earlier build results follow. **Playable (64-bit `HLE_BASED`)** with zero modifications to `pcrecomp`: `./build-linux.sh` (`LIFT_OPT=-O1` `14 MB`, `0` warnings) & `CMake + Ninja` (`56/56`, `0` warnings). In-memory PE32 `.reloc` loading (`373` bound imports, `0` unresolved), all 8 levels + agents `J`/`K`/`L`/`X`, combat/inventory, `--save-dir` `Save%04d.MiB` save/load round-trip, FFmpeg MS Video 1 AVIs + `CREDITS.AVI`, DirectSound + WinMM PCM audio, `--lang <auto|en|it|de|fr|ru>`, SDL2 GameController + WINMM joystick (`--test-gamepad` PASS), and modern display scaling (`--scale`, `--integer-scale`, `--scale-mode`, `--aspect`, `--bars`). Automated regression suite `tools/smoke_levels.py`: **`7/7` PASS** ([bring-up](docs/bringup.md#stage-3-all-8-levels-agents-combat-saveload-and-smoke-suite)). |
+| Native Windows host (`native32`, previous pin) | **Built & live-booted (32-bit MSVC x86)** via `build.cmd` (`amd64_x86` + Ninja, `31/31` targets, `0` warnings, MSVC 19.51 on Windows 11). Live headless boot: **`BOOT_RC=0`**, `0` unresolved across `373` IAT slots, `82` flips, **`307,200 / 307,200` pixel parity (`0` diffs)** against Linux `win32hle`. Built-in 8-bit `softdd` + `--native-ddraw`, lifted or `--native-rw` RenderWare, private `reg32`, `--lang`, and `--demo`. ([bring-up](docs/bringup.md#stage-4-windows-32-bit-native32-host-and-mingw-check)). |
 | Verified symbols | **`671`** verified symbols each in [symbols/mib-en-1.00.csv](symbols/mib-en-1.00.csv) and [symbols/mib-it-1.00.csv](symbols/mib-it-1.00.csv) (`454` functions, `98` vtables, `90` thunks incl. all `84` resolved `RWL21.DLL` ordinal imports, `29` globals; `670` `confirmed`, `1` `high`), recovered via retail leftover `Data/MiBd.exe`. |
 
 ## Supported builds
@@ -49,8 +49,8 @@ Every verified executable embeds a 5-language `RT_STRING` resource table (`de`, 
 ## Quickstart (Linux)
 
 ```sh
-git clone https://github.com/sp00nznet/pcrecomp pcrecomp
-git -C pcrecomp checkout 0498c7fa5c2ddfbdca7243185c75f9be851d62bd
+git clone --branch integration https://github.com/CodaLilitari/pcrecomp pcrecomp
+git -C pcrecomp checkout 1e52b912c765e875af082d49f9aef6f91f95cbce
 git clone https://github.com/CodaLilitari/mib-recomp
 cd mib-recomp
 python3 -m pip install -r requirements.txt
@@ -77,8 +77,8 @@ python3 tools/smoke_levels.py --game-dir ./game --cd-dir /path/to/disc
 Requires Visual Studio 2022/2026 (or Build Tools) with **C++ x86/x64 build tools**, CMake, Ninja, and Python 3.10+:
 
 ```bat
-git clone https://github.com/sp00nznet/pcrecomp pcrecomp
-git -C pcrecomp checkout 0498c7fa5c2ddfbdca7243185c75f9be851d62bd
+git clone --branch integration https://github.com/CodaLilitari/pcrecomp pcrecomp
+git -C pcrecomp checkout 1e52b912c765e875af082d49f9aef6f91f95cbce
 git clone https://github.com/CodaLilitari/mib-recomp
 cd mib-recomp
 py -3 -m pip install -r requirements.txt

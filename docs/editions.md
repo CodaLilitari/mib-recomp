@@ -12,8 +12,8 @@ Both verified retail PC CD-ROM releases share the **exact same 10 Criterion Rend
 
 | Build ID | Edition / Publisher | SKU / `setup.lid` | Executable | Size | PE Timestamp (UTC) | EntryPoint / `WinMain` | SHA-256 | Lift & Difftest Status |
 | --- | --- | --- | --- | ---: | --- | --- | --- | --- |
-| `retail-en-1.00` | English UK/EU PC CD-ROM (Gremlin Interactive) | `MIW1P2A0AAA2` / `0009` | `MIB.exe` | `498,688` B | `1997-10-28 17:49:39` | `0x00445390` / `0x00403020` | `165b799badb9ee48a9d6454cd2471deb92860656d4b0e410f93bd5fcfe117aa7` | `4,868` EXE / `8,941` 3-module dispatch entries, `0` errors, `0` unimpl, `25/25` 3-module `flat32` + `based64`, `393/419` exhaustive (`0` unexpected diffs), live Linux boot verified |
-| `retail-it-1.00` | Italian EU PC CD-ROM (Gremlin Interactive) | `MIW1P2F0AAA2` / `0010` | `MiB.exe` | `499,200` B | `1997-10-30 16:23:59` | `0x00445480` / `0x00403020` | `d13a6f64a8a670c5e38af49f33cdbf58a32e8a791a2e827b758b4df5f66e9731` | `4,875` EXE / `8,948` 3-module dispatch entries, `0` errors, `0` unimpl, `25/25` 3-module `flat32` + `based64`, `393/419` exhaustive (`0` unexpected diffs; baseline) |
+| `retail-en-1.00` | English UK/EU PC CD-ROM (Gremlin Interactive) | `MIW1P2A0AAA2` / `0009` | `MIB.exe` | `498,688` B | `1997-10-28 17:49:39` | `0x00445390` / `0x00403020` | `165b799badb9ee48a9d6454cd2471deb92860656d4b0e410f93bd5fcfe117aa7` | `4,859` EXE / `8,932` 3-module dispatch entries, `0` errors, `0` unimpl, `25/25` 3-module `flat32` + `based64`, 418 EXE entries reported (`0` unexpected diffs), live Linux boot verified |
+| `retail-it-1.00` | Italian EU PC CD-ROM (Gremlin Interactive) | `MIW1P2F0AAA2` / `0010` | `MiB.exe` | `499,200` B | `1997-10-30 16:23:59` | `0x00445480` / `0x00403020` | `d13a6f64a8a670c5e38af49f33cdbf58a32e8a791a2e827b758b4df5f66e9731` | `4,866` EXE / `8,939` 3-module dispatch entries, `0` errors, `0` unimpl, `25/25` 3-module `flat32` + `based64`, 418 EXE entries reported (`0` unexpected diffs; baseline) |
 
 ### Three-Day Executable Lineage (`1997-10-28` → `1997-10-30`)
 

@@ -122,6 +122,8 @@ def load_known_diffs(mod, summary):
     raw = base['known_difftest_diffs']
     if build not in (base['build'], 'retail-en-1.00'):
         return {}
+    if mid == 'mib' and digest != summary['exe_sha256']:
+        return {}
     if build == 'retail-en-1.00' and mid == 'mib':
         return {int(en, 16): raw[it] for en, it in base['english_mib_difftest_map'].items()}
     if digest != base['modules'][mid]['source_sha256']:
@@ -129,30 +131,92 @@ def load_known_diffs(mod, summary):
     return {int(k, 16): v for k, v in raw.items() if int(k, 16) >> 20 == mod['base'] >> 20}
 
 
-def parse_results(run, picked, cases, aliases=None):
-    """The pinned difftest exits 1 for differences and silently omits missing bodies."""
-    seen, same, differ = set(), [], []
+def parse_results(run, picked, cases, aliases=None, *, coverage=None):
+    """Validate every row and keep reference skips separate from matches."""
+    rows, same, differ = {}, [], []
     valid = bool(picked) and cases > 0
     for line in run.stdout.splitlines():
-        if not line.startswith(('ok ', 'DIFF')):
+        if not line.startswith(('ok ', 'DIFF', 'PART', 'SKIP', 'MISS', 'UNSUPPORTED')):
             continue
-        match = re.fullmatch(r'(ok|DIFF)\s+sub_([0-9a-fA-F]{8})\s+(\d+)/(\d+) cases match'
-                             r'(?: \(owner ([0-9A-F]{8}), (\d+) CPU fault/hang skips\))?', line)
+        match = re.fullmatch(
+            r'(ok|DIFF|PART|SKIP)\s+sub_([0-9a-fA-F]{8})\s+(\d+)/(\d+) cases match'
+            r'(?:, (\d+) differ, (\d+) skipped| \(owner ([0-9A-F]{8}), (\d+) CPU fault/hang skips\))?',
+            line)
         if not match:
             valid = False
             continue
-        outcome, address, n, total, owner, skips = match.groups()
-        va = int(address, 16)
-        expected = (aliases or {}).get(va)
-        if (va in seen or int(total) + int(skips or 0) != cases or not 0 < int(total) <= cases
-                or (int(owner, 16) if owner else None) != expected or int(n) > int(total)
-                or (outcome == 'ok') != (int(n) == int(total))):
+        outcome, address, n, total, bad, skipped, owner, alias_skips = match.groups()
+        va, n, total = int(address, 16), int(n), int(total)
+        if va in rows or (int(owner, 16) if owner else None) != (aliases or {}).get(va):
             valid = False
-        seen.add(va)
-        (same if outcome == 'ok' else differ).append(line)
-    valid = (valid and len(seen) == len(picked) and seen == set(picked)
+            continue
+        # The local alias driver uses completed inputs as its denominator.
+        # PCRecomp uses all requested inputs, even with a partial result.
+        if owner:
+            skip = int(alias_skips)
+            errors = total - n
+            label = 'DIFF' if errors else 'ok'
+            valid &= 0 < total <= cases and total + skip == cases
+        else:
+            skip = int(skipped or 0)
+            errors = int(bad) if bad is not None else total - n
+            if errors:
+                label = 'DIFF'
+            elif skip:
+                label = 'PART' if n else 'SKIP'
+            else:
+                label = 'ok'
+            valid &= total == cases and (skipped is None or skip > 0)
+        if errors < 0 or n + errors + skip != cases or outcome != label:
+            valid = False
+            continue
+        rows[va] = (n, errors, skip)
+        if errors:
+            differ.append(line)
+        elif not skip:
+            same.append(line)
+    if coverage is not None:
+        coverage.update(rows)
+    valid = (valid and len(rows) == len(picked) and set(rows) == set(picked)
+             and any(n + bad for n, bad, _ in rows.values())
              and run.returncode == int(bool(differ)))
-    return same, differ, len(set(picked) - seen), valid
+    return same, differ, len(set(picked) - rows.keys()), valid
+
+
+def coverage_counts(rows):
+    """A partial comparison can show a difference, never a full pass."""
+    skipped = [f'0x{va:08X}' for va, (n, bad, _) in sorted(rows.items()) if not n + bad]
+    return {
+        'matched': sum(not bad and not skip for _, bad, skip in rows.values()),
+        'partial': sum(n > 0 and not bad and skip > 0 for n, bad, skip in rows.values()),
+        'skipped': len(skipped),
+        'differed': sum(bad > 0 for _, bad, _ in rows.values()),
+        'vectors_matched': sum(n for n, _, _ in rows.values()),
+        'vectors_differed': sum(bad for _, bad, _ in rows.values()),
+        'vectors_skipped': sum(skip for _, _, skip in rows.values()),
+        'no_completed_inputs': skipped,
+        'differing_entries': [f'0x{va:08X}' for va, (_, bad, _) in sorted(rows.items()) if bad],
+    }
+
+
+def coverage_matches(expected, actual):
+    """Check the fixed sample, including functions with no comparable inputs."""
+    required = coverage_counts({}).keys() | {
+        'seed', 'cases', 'picked', 'eligible_leaves', 'not_reported', 'unexpected_diffs',
+    }
+    return required <= expected.keys() and all(actual.get(k) == v for k, v in expected.items())
+
+
+def expected_sample(base, mid, actual):
+    """Return the fixed sample to compare, or None for a custom run."""
+    expected = base['difftest_default_seed7'][mid]
+    if mid == 'mib' and actual['picked'] == actual['eligible_leaves']:
+        expected = base['difftest_exhaustive_mib_all_leaves']
+    elif actual['picked'] != expected['picked']:
+        return None
+    if any(actual[k] != expected[k] for k in ('seed', 'cases')):
+        return None
+    return expected
 
 
 def compare_module_leaves(mod, pe_path, count, seed, cases, summary):
@@ -163,7 +227,7 @@ def compare_module_leaves(mod, pe_path, count, seed, cases, summary):
     if not os.path.exists(pe_path):
         sys.exit('no PE at %s' % pe_path)
 
-    functions = json.load(open(cat_path, encoding='utf-8'))['functions']
+    functions = json.loads(Path(cat_path).read_bytes())['functions']
     leaves = [
         f['address']
         for f in functions
@@ -180,7 +244,7 @@ def compare_module_leaves(mod, pe_path, count, seed, cases, summary):
         ([str(Path(__file__).with_name('check_aliases.py')), '--toolkit', PCR], list(aliases)),
     ]
     same, differ, unreported, complete = [], [], 0, bool(picked)
-    outputs = []
+    outputs, coverage = [], {}
     for driver, addresses in groups:
         if not addresses:
             continue
@@ -188,14 +252,11 @@ def compare_module_leaves(mod, pe_path, count, seed, cases, summary):
                '--pe', pe_path, '--gen', str(gen), *('%08X' % a for a in addresses)]
         run = subprocess.run(cmd, capture_output=True, text=True, timeout=max(120, 20 * len(addresses)))
         outputs.append(run)
-        passed, failed, missing, valid = parse_results(run, addresses, cases, aliases)
+        passed, failed, missing, valid = parse_results(run, addresses, cases, aliases, coverage=coverage)
         same.extend(passed)
         differ.extend(failed)
         unreported += missing
         complete = complete and valid
-        for line in passed:
-            if 'CPU fault/hang skips' in line:
-                print('  [%s] %s' % (mid, line))
         if not valid:
             print('[difftest:%s] invalid or incomplete child report (exit %d)' % (mid, run.returncode))
     known_map = load_known_diffs(mod, summary)
@@ -210,22 +271,16 @@ def compare_module_leaves(mod, pe_path, count, seed, cases, summary):
         else:
             unexpected_diffs.append(x)
             print('  [%s] %s  [UNEXPECTED]' % (mid, x))
-    print(
-        '[difftest:%s] %d leaf functions picked (%d eligible, seed=%d, cases=%d): '
-        '%d match, %d known differ, %d unexpected differ, %d not reported'
-        % (
-            mid,
-            len(picked),
-            len(leaves),
-            seed,
-            cases,
-            len(same),
-            len(known_diffs),
-            len(unexpected_diffs),
-            unreported,
-        )
-    )
-    if not same or unexpected_diffs or not complete:
+    counts = coverage_counts(coverage)
+    print(f'[difftest:{mid}] {len(picked)} leaves ({len(leaves)} eligible, seed={seed}, cases={cases}): '
+          f"{counts['matched']} full matches, {counts['partial']} partial, "
+          f"{counts['skipped']} without completed inputs, {len(known_diffs)} known differences, "
+          f'{len(unexpected_diffs)} unexpected differences, {unreported} missing reports')
+    print(f"[vectors:{mid}] {counts['vectors_matched']} match, {counts['vectors_differed']} differ, "
+          f"{counts['vectors_skipped']} skipped")
+    if counts['no_completed_inputs']:
+        print(f"[unverified:{mid}] {', '.join(counts['no_completed_inputs'])}")
+    if not (same or counts['partial']) or unexpected_diffs or not complete:
         for run in outputs:
             tail = (run.stdout[-800:] + '\n' + run.stderr[-800:]).strip()
             if tail:
@@ -236,8 +291,7 @@ def compare_module_leaves(mod, pe_path, count, seed, cases, summary):
         'picked': len(picked),
         'seed': seed,
         'cases': cases,
-        'matched': len(same),
-        'differed': len(differ),
+        **counts,
         'known_diffs': len(known_diffs),
         'unexpected_diffs': len(unexpected_diffs),
         'not_reported': unreported,
@@ -258,12 +312,13 @@ def baseline_for(summary):
         return None
     mib = dict(base['modules']['mib'], **variant['mib'], source_sha256=digest)
     base['modules']['mib'] = mib
-    base.update({k: v for k, v in variant.items() if k != 'mib'})
+    base['difftest_default_seed7'].update(variant.get('difftest_default_seed7', {}))
+    base.update({k: v for k, v in variant.items() if k not in ('mib', 'difftest_default_seed7')})
     base['build'] = summary['build']
     return base
 
 
-def check_baseline(selected, summary):
+def check_baseline(selected, summary, differential=None):
     base_path = os.path.join(DATA, 'baseline.json')
     if not os.path.exists(base_path):
         print('[baseline] missing data/baseline.json')
@@ -281,14 +336,21 @@ def check_baseline(selected, summary):
         cat_path = os.path.join(WORK, mid + '.functions.json')
         if not os.path.exists(stats_path) or not os.path.exists(cat_path):
             sys.exit('missing lift/catalog artifacts for %s in work/' % mid)
-        st = json.load(open(stats_path, encoding='utf-8'))
-        funcs = json.load(open(cat_path, encoding='utf-8'))['functions']
+        st = json.loads(Path(stats_path).read_bytes())
+        catalog = json.loads(Path(cat_path).read_bytes())
+        funcs = catalog['functions']
+        stats = catalog['stats']
         actual = {
             'source_sha256': st['source_sha256'],
             'catalog_functions': len(funcs),
             'catalog_starts': sum(1 for f in funcs if f.get('entry_kind') != 'alias'),
             'catalog_aliases': sum(1 for f in funcs if f.get('entry_kind') == 'alias'),
             'catalog_thunks': sum(1 for f in funcs if f.get('is_thunk')),
+            'catalog_leaves': stats['leaves'],
+            'catalog_instructions': stats['instructions'],
+            'catalog_byte_coverage': stats['covered_bytes'],
+            'catalog_code_bytes': stats['code_bytes'],
+            'catalog_coverage_pct': stats['coverage_pct'],
             'dispatch_entries': st['dispatch_entries'],
             'lifted_bodies': st['lifted'],
             'alias_stubs': st['alias_stubs'],
@@ -302,8 +364,8 @@ def check_baseline(selected, summary):
         }
         want_mod = mods_base.get(mid, {})
         for k, v in actual.items():
-            if k in want_mod and want_mod[k] != v:
-                moved.append(('%s.%s' % (mid, k), want_mod[k], v))
+            if want_mod.get(k) != v:
+                moved.append(('%s.%s' % (mid, k), want_mod.get(k), v))
 
     if [m['id'] for m in selected] == ['mib', 'rwl21', 'rwdl8d21']:
         for k in ('dispatch_entries', 'lifted_bodies', 'alias_stubs', 'added_outside_catalog',
@@ -311,6 +373,16 @@ def check_baseline(selected, summary):
                   'chunks', 'compiled_units', 'generated_lines', 'wrapper_lines'):
             if base[k] != summary.get(k):
                 moved.append((k, base[k], summary.get(k)))
+
+    for mid, actual in (differential or {}).items():
+        expected = expected_sample(base, mid, actual)
+        if expected is None:
+            print(f'[baseline:{mid}] custom differential sample, checking lift counters only')
+            continue
+        if not coverage_matches(expected, actual):
+            changes = [(f'{mid}.difftest.{k}', v, actual.get(k))
+                       for k, v in expected.items() if actual.get(k) != v]
+            moved.extend(changes or [(f'{mid}.difftest', 'complete baseline', 'missing fields')])
 
     for k, old, new in moved:
         print('baseline moved: %s was %r, now %r' % (k, old, new))
@@ -333,11 +405,14 @@ def main(argv=None):
     ap.add_argument('--dll-count', type=int, default=40, help='leaf functions to test per RenderWare DLL')
     ap.add_argument('--cases', type=int, default=50, help='random input vectors per function')
     ap.add_argument('--seed', type=int, default=7)
+    ap.add_argument('--strict', action='store_true', help='fail if the reference skipped any input')
     ap.add_argument('--skip-difftest', action='store_true')
     ap.add_argument('--check-baseline', action='store_true')
     a = ap.parse_args(argv)
     if a.jobs is not None and a.jobs < 1:
         ap.error('--jobs must be positive')
+    if a.strict and a.skip_difftest:
+        ap.error('--strict requires differential checks')
     if not a.skip_difftest and min(a.count, a.dll_count, a.cases) < 1:
         ap.error('function and vector counts must be positive')
 
@@ -356,16 +431,19 @@ def main(argv=None):
         _, _, m_ok = compile_all(selected, mode, cc=a.cc, jobs=a.jobs)
         ok = ok and m_ok
 
+    differential = {}
     if not a.skip_difftest:
         for mod in selected:
             mid = mod['id']
             pe_path = os.path.join(REBASED, mod['file'])
             n = a.count if mid == 'mib' else a.dll_count
             res = compare_module_leaves(mod, pe_path, n, a.seed, a.cases, summary)
-            ok = ok and res['complete'] and res['matched'] > 0 and res['unexpected_diffs'] == 0
+            differential[mid] = res
+            ok = (ok and res['complete'] and res['matched'] + res['partial'] > 0
+                  and res['unexpected_diffs'] == 0 and not (a.strict and res['vectors_skipped']))
 
     if a.check_baseline:
-        ok = ok and check_baseline(selected, summary)
+        ok = check_baseline(selected, summary, differential) and ok
 
     return 0 if ok else 1
 

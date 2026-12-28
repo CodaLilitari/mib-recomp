@@ -74,5 +74,5 @@
       "url": "https://github.com/CodaLilitari/mib-recomp/blob/main/ROADMAP.md"
     }
   ],
-  "notes": "Build locally using your own UK English or Italian 1.00 disc. Linux and Windows x64 reached the ending with matching reports for each edition, using controlled timing, 222 checkpoints and 32 menu saves and reloads. Both regular players also won the final exchange and played the ending. Windows x86 has menu coverage. Continuous play and device testing remain open."
+  "notes": "Build locally using your own UK English or Italian 1.00 disc. With PCRecomp 0498c7f, Linux and Windows x64 reached the ending with matching reports for each edition, using controlled timing, 222 checkpoints and 32 menu saves and reloads. Both regular players also won the final exchange and played the ending. Windows x86 has menu coverage. At 1e52b91 both editions pass the Linux smoke suite. Continuous play and device testing remain open."
 }

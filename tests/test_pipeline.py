@@ -112,7 +112,7 @@ class DifferentialTests(unittest.TestCase):
         for digest, build in builds.items():
             summary = {'exe_sha256': digest, 'build': build['name']}
             base = check.baseline_for(summary)
-            self.assertEqual(base['dispatch_entries'], 8941 if build['name'] == 'retail-en-1.00' else 8948)
+            self.assertEqual(base['dispatch_entries'], 8932 if build['name'] == 'retail-en-1.00' else 8939)
             self.assertEqual(base['modules']['mib']['source_sha256'], digest)
             for field in ('dispatch_entries', 'lifted_bodies', 'alias_stubs'):
                 self.assertEqual(base[field], sum(m[field] for m in base['modules'].values()))
@@ -130,14 +130,108 @@ class DifferentialTests(unittest.TestCase):
                 'rwl21': {'inputs': {'sha256': build['companion_dlls'][rwl['file']]['sha256']}},
             }}
             known = check.load_known_diffs(mib, summary)
-            self.assertEqual(len(known), 23)
+            self.assertEqual(len(known), 19)
             self.assertEqual(0x44879E in known, english)
             self.assertEqual(0x44888E in known, not english)
-            self.assertEqual(len(check.load_known_diffs(rwl, summary)), 4)
+            self.assertEqual(len(check.load_known_diffs(rwl, summary)), 3)
             summary['catalogs']['rwl21']['inputs']['sha256'] = 'changed'
             self.assertFalse(check.load_known_diffs(rwl, summary))
+            summary['catalogs']['mib']['inputs']['sha256'] = 'changed'
+            self.assertFalse(check.load_known_diffs(mib, summary))
             summary['exe_sha256'] = 'unknown'
             self.assertFalse(check.load_known_diffs(mib, summary))
+
+    def test_partial_skipped_and_differing_inputs(self):
+        def parse(lines, rc=0):
+            run = subprocess.CompletedProcess([], rc, stdout='\n'.join(lines))
+            coverage = {}
+            same, diff, missing, valid = check.parse_results(
+                run, range(1, len(lines) + 1), 50, coverage=coverage)
+            return same, diff, missing, valid, coverage
+
+        partial = 'PART sub_00000001 3/50 cases match, 0 differ, 47 skipped'
+        skipped = 'SKIP sub_00000002 0/50 cases match, 0 differ, 50 skipped'
+        difference = 'DIFF sub_00000003 1/50 cases match, 4 differ, 45 skipped'
+        passed = 'ok   sub_00000004 50/50 cases match'
+        same, diff, missing, valid, rows = parse([partial, skipped, difference, passed], 1)
+        self.assertTrue(valid)
+        self.assertEqual((same, diff, missing), ([passed], [difference], 0))
+        self.assertEqual(rows, {1: (3, 0, 47), 2: (0, 0, 50), 3: (1, 4, 45), 4: (50, 0, 0)})
+        self.assertEqual(check.coverage_counts(rows), {
+            'matched': 1, 'partial': 1, 'skipped': 1, 'differed': 1,
+            'vectors_matched': 54, 'vectors_differed': 4, 'vectors_skipped': 142,
+            'no_completed_inputs': ['0x00000002'], 'differing_entries': ['0x00000003'],
+        })
+        self.assertTrue(parse([partial, skipped])[3])
+        self.assertFalse(parse([skipped.replace('00000002', '00000001')])[3])
+        self.assertFalse(parse([partial, skipped, difference], 0)[3])
+        for line in (partial.replace('47 skipped', '46 skipped'),
+                     partial.replace('PART', 'ok'), partial.replace('PART', 'SKIP'),
+                     partial.replace('PART', 'DIFF'), partial.replace('3/50', '3/49'),
+                     partial.replace('3/50', '0/50').replace('47 skipped', '50 skipped'),
+                     partial.replace('3/50', '50/50').replace('47 skipped', '0 skipped'),
+                     partial.replace('3/50', '2/50').replace('0 differ', '1 differ')):
+            with self.subTest(line=line):
+                self.assertFalse(parse([line])[3])
+        self.assertFalse(parse([partial, 'MISS sub_00000002 missing from --gen'])[3])
+        self.assertFalse(parse([partial, 'UNSUPPORTED sub_00000002 (missing)'])[3])
+
+    def test_coverage_baseline_checks_the_skipped_addresses(self):
+        row = dict(check.coverage_counts({1: (1, 0, 49), 2: (0, 0, 50)}),
+                   seed=7, cases=50, picked=2, eligible_leaves=4,
+                   unexpected_diffs=0, not_reported=0)
+        self.assertTrue(check.coverage_matches(row, row))
+        self.assertFalse(check.coverage_matches({'picked': 2}, row))
+        for changes in (dict(vectors_matched=0), dict(vectors_skipped=100),
+                        dict(no_completed_inputs=['0x00000001']), dict(unexpected_diffs=1)):
+            with self.subTest(changes=changes):
+                self.assertFalse(check.coverage_matches(row, dict(row, **changes)))
+
+    def test_full_sample_and_default_baselines_are_distinct(self):
+        base = json.loads(Path(check.DATA, 'baseline.json').read_bytes())
+        full = base['difftest_exhaustive_mib_all_leaves']
+        sample = base['difftest_default_seed7']['mib']
+        self.assertEqual(check.expected_sample(base, 'mib', sample), sample)
+        self.assertEqual(check.expected_sample(base, 'mib', full), full)
+        self.assertIsNone(check.expected_sample(base, 'mib', dict(full, seed=4)))
+        self.assertIsNone(check.expected_sample(base, 'mib', dict(full, cases=4)))
+        self.assertIsNone(check.expected_sample(base, 'mib', dict(sample, picked=5)))
+        changed = full['eligible_leaves'] - 1
+        self.assertEqual(check.expected_sample(base, 'mib', dict(
+            full, eligible_leaves=changed, picked=changed)), full)
+        self.assertFalse(check.coverage_matches(full, dict(full, picked=changed)))
+
+    def test_measurements_balance_for_both_editions(self):
+        builds = json.loads(Path(check.DATA, 'known-builds.json').read_bytes())
+        for digest, build in builds.items():
+            base = check.baseline_for({'exe_sha256': digest, 'build': build['name']})
+            full = base['difftest_exhaustive_mib_all_leaves']
+            default = base['difftest_default_seed7']
+            self.assertEqual(full['picked'], full['eligible_leaves'])
+            self.assertEqual(full['picked'], default['mib']['eligible_leaves'])
+            self.assertEqual(set(default), {'mib', 'rwl21', 'rwdl8d21'})
+            for sample in [full, *default.values()]:
+                self.assertEqual(sample['picked'], sum(sample[k] for k in
+                                 ('matched', 'partial', 'skipped', 'differed')))
+                self.assertEqual(sample['picked'] * sample['cases'], sum(sample[k] for k in
+                                 ('vectors_matched', 'vectors_differed', 'vectors_skipped')))
+                self.assertEqual(sample['skipped'], len(set(sample['no_completed_inputs'])))
+                self.assertEqual(sample['differed'], len(set(sample['differing_entries'])))
+                self.assertEqual(sample['not_reported'], 0)
+                self.assertEqual(sample['unexpected_diffs'], 0)
+
+    def test_strict_rejects_partial_comparisons(self):
+        report = dict(complete=True, matched=0, partial=1, unexpected_diffs=0, vectors_skipped=1)
+        with patch.object(check, 'verify_inputs', return_value={}), \
+                patch.object(check, 'compile_all', return_value=(1, 1, True)), \
+                patch.object(check, 'compare_module_leaves', return_value=report):
+            args = ['--arch', 'based64', '--exe-only']
+            self.assertEqual(check.main(args), 0)
+            self.assertEqual(check.main([*args, '--strict']), 1)
+            report.update(matched=1, partial=0, vectors_skipped=0)
+            self.assertEqual(check.main([*args, '--strict']), 0)
+            report.update(unexpected_diffs=1)
+            self.assertEqual(check.main(args), 1)
 
     def test_child_protocol(self):
         def result(lines, rc):

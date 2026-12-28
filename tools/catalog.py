@@ -10,7 +10,7 @@ Fixed virtual address layout (matching src/runtime/ multi-module host):
     python tools/catalog.py --game-dir game --exe-only # MiB.exe only
     python tools/catalog.py --force                    # regenerate catalogs
 
-The toolkit is ../pcrecomp (sp00nznet/pcrecomp, main), or $PCRECOMP.
+Use the revision in data/toolkit.json at ../pcrecomp or $PCRECOMP.
 
 Adapted from sp00nz's Hellbender project (LICENSE-MIT).
 """

@@ -6,7 +6,7 @@ This repository lifts `MiB.exe` (or `MIB.exe` / `MIBDEMO.EXE`), `RWL21.DLL`, and
 - **32-bit Windows** (`native32`, MSVC x86) via `build.cmd` (`vswhere.exe` + `vcvarsall.bat amd64_x86` + `CMake + Ninja`)
 - **64-bit Windows MinGW-w64** (`win32hle`, `HLE_BASED`) via `CMake + Ninja` (requires MinGW `SDL2` + `SDL2_ttf` dev packages)
 
-All hosts build against sp00nz's external, unmodified [pcrecomp](https://github.com/sp00nznet/pcrecomp) checkout pinned in [data/toolkit.json](../data/toolkit.json).
+The hosts use sp00nz's [PCRecomp](https://github.com/sp00nznet/pcrecomp) through our [integration fork](https://github.com/CodaLilitari/pcrecomp/tree/integration). Keep the toolchain external and use the exact [pinned revision](../data/toolkit.json).
 
 ## Prerequisites
 
@@ -35,10 +35,10 @@ All hosts build against sp00nz's external, unmodified [pcrecomp](https://github.
     ```
 - **For building the Windows 32-bit `native32` host (`build.cmd`)**:
   - Visual Studio 2022/2026 (or Visual Studio Build Tools) with **C++ x86/x64 build tools** (`Microsoft.VisualStudio.Component.VC.Tools.x86.x64`), `cmake`, and `ninja`. `build.cmd` automatically selects the 64-bit-hosted x86 cross compiler (`vcvarsall.bat amd64_x86`) so 400-function lifted C chunks never hit 32-bit `cl.exe` heap exhaustion (`C1002`).
-- **`pcrecomp`** cloned beside this repository (`../pcrecomp`), or anywhere else with `PCRECOMP` pointing to it. Checkout the exact commit pinned in [data/toolkit.json](../data/toolkit.json):
+- **`pcrecomp`** cloned beside this repository (`../pcrecomp`), or anywhere else with `PCRECOMP` pointing to it. Check out the exact commit pinned in [data/toolkit.json](../data/toolkit.json):
   ```sh
-  git clone https://github.com/sp00nznet/pcrecomp ../pcrecomp
-  git -C ../pcrecomp checkout 0498c7fa5c2ddfbdca7243185c75f9be851d62bd
+  git clone --branch integration https://github.com/CodaLilitari/pcrecomp ../pcrecomp
+  git -C ../pcrecomp checkout 1e52b912c765e875af082d49f9aef6f91f95cbce
   ```
 
 ## Preparing the `game/` folder
@@ -96,9 +96,9 @@ python3 tools/check_lift.py --game-dir ./game --check-baseline # 25/25 flat32 + 
 
 Run the catalog, lift and checker in order after upgrading or switching editions. The first scan rebuilds legacy caches. Each module receipt binds the source digest, load address, toolkit revision, scanner files and seed mode to both cached products. The lift verifies those receipts, records generated file hashes and writes `mib_build.h`. Both hosts check the installed executable and active lifted DLLs before running. Rebuild the host after changing the lift. Use separate external build trees when retaining multiple editions.
 
-The checker requires one complete result per requested address, the requested vector count and a consistent child exit status. Known differences are scoped by executable and module. The English address table maps the 23 recorded EXE exceptions to their [Italian counterparts](editions.md). A known difference still counts as a difference. A previously reported 419-function run omitted three results and fails the current completeness rule.
+The checker requires one result per requested address, consistent vector counts and the expected child exit status. Reference faults and hangs are counted as skipped inputs. A partial match has at least one completed comparison and no differences. Functions without completed inputs are listed separately. A wholly skipped batch fails. Use `--strict` to fail on any skipped input. The [edition map](../data/baseline.json) scopes exceptions to the verified executable and module. Known differences still count as differences.
 
-Use `--check-baseline` with either verified retail 1.00 edition. The checker selects the measured values using the executable SHA-256 and also checks the libraries. For the extended sweep add `--arch both --count 419`. This selects 419 EXE addresses plus the usual 40 per DLL. [Secondary entries](bringup.md#secondary-entries) with skipped CPU vectors have limited coverage.
+Use `--check-baseline` with either verified retail edition. With seed 7 and 50 cases the checker also compares the default sample and the full EXE sweep, including the addresses with differences or no completed inputs. Add `--count 418` for all eligible EXE entries plus the usual 40 per DLL. Custom samples still check the lift counters and report unexpected differences. [Secondary entries](bringup.md#secondary-entries) with skipped CPU vectors have limited coverage.
 
 ### Pipeline CLI flags
 
@@ -108,9 +108,9 @@ All three pipeline scripts honor `$PCRECOMP` and `$MIB_GAME_DIR`.
 | --- | --- |
 | `tools/catalog.py` | `--game-dir <dir>`, `--exe <path>`, `--modules <mib,rwl21,rwdl8d21\|all>` (default `all`), `--exe-only` (shorthand for `--modules mib`), `--force` (rebuild rebased PEs & catalogs), `--padded-seeds` (force padded-pointer seeds on `MiB.exe`) |
 | `run_lift.py` | `--game-dir <dir>`, `--exe <path>`, `--modules <list\|all>` (default `all`), `--exe-only`, `--any-build` (bypass `data/known-builds.json` SHA-256 check), `--split <N>` (functions per `.c` chunk, default `400`) |
-| `tools/check_lift.py` | `--game-dir <dir>`, `--exe <path>`, `--modules <list\|all>`, `--exe-only`, `--arch {flat32,based64,both}` (default `both`), `--cc <compiler>` (default `gcc`), `--count <N>` (default `60` for `MiB.exe`), `--dll-count <N>` (default `40` per DLL), `--cases <N>` (default `50`), `--seed <N>` (default `7`), `--skip-difftest`, `--check-baseline` |
+| `tools/check_lift.py` | `--game-dir <dir>`, `--exe <path>`, `--modules <list\|all>`, `--exe-only`, `--arch {flat32,based64,both}` (default `both`), `--cc <compiler>` (default `gcc`), `--count <N>` (default `60` for `MiB.exe`), `--dll-count <N>` (default `40` per DLL), `--cases <N>` (default `50`), `--seed <N>` (default `7`), `--skip-difftest`, `--strict`, `--check-baseline` |
 
-On `retail-it-1.00`, `tools/check_lift.py --check-baseline` compiles `25 of 25` files cleanly in both `flat32` and `based64`, matches `59/60` (`mib`), `36/40` (`rwl21`), and `38/40` (`rwdl8d21`) with `0` unexpected diffs, and prints `[baseline] matches`.
+Both verified editions compiled 25 of 25 units in each memory model. The default sample per edition had 3,309 matching inputs, 57 differing inputs and 3,634 skipped inputs. See [measurements and limitations](bringup.md#3-module-lift-compile-and-differential-verification). A baseline match means the measured counts and address lists agree with the recorded sample.
 
 ## Step 2A: Building on Linux (`win32hle`, 64-bit)
 
@@ -144,7 +144,7 @@ CMake options on Linux:
 
 | Option | Default | Purpose |
 | --- | --- | --- |
-| `-DPCRECOMP=<path>` | `../pcrecomp` | Path to pinned `sp00nznet/pcrecomp` checkout |
+| `-DPCRECOMP=<path>` | `../pcrecomp` | Path to the pinned PCRecomp checkout |
 | `-DCMAKE_BUILD_TYPE=<type>` | `RelWithDebInfo` | CMake build configuration |
 | `-DMIB_WITH_FFMPEG=ON\|OFF` | `ON` | Auto-detect FFmpeg dev packages for MS Video 1 AVI cutscene playback |
 | `-DPCRECOMP_GEN_OPT=ON\|OFF` | `OFF` | Enable optimization of generated lifted C inside `pcrecomp_gen.cmake` |

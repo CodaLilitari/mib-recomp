@@ -1,4 +1,4 @@
-"""Test generated secondary entries omitted by the pinned standalone-body scanner.
+"""Independently check the owner and return path of each selected secondary entry.
 
 The published toolkit is used as installed. Only ephemeral, locally lifted input
 can supply a wrapper or a containing function. No expected CPU result is used

@@ -28,7 +28,7 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE RelWithDebInfo)
 endif()
 
-set(PCRECOMP "${CMAKE_CURRENT_SOURCE_DIR}/../pcrecomp" CACHE PATH "Path to sp00nznet/pcrecomp checkout")
+set(PCRECOMP "${CMAKE_CURRENT_SOURCE_DIR}/../pcrecomp" CACHE PATH "Path to the PCRecomp revision in data/toolkit.json")
 if(NOT EXISTS "${PCRECOMP}/cmake/pcrecomp_gen.cmake")
   message(FATAL_ERROR
     "pcrecomp checkout not found at ${PCRECOMP}. "

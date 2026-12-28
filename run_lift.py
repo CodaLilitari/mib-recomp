@@ -13,7 +13,7 @@ work/lift_summary.json. Pass --exe-only (or --modules mib) for a single-EXE lift
     python tools/catalog.py --game-dir game
     python run_lift.py --game-dir game
 
-The toolkit is ../pcrecomp (sp00nznet/pcrecomp, main), or $PCRECOMP.
+Use the revision in data/toolkit.json at ../pcrecomp or $PCRECOMP.
 
 Adapted from sp00nz's Hellbender project (LICENSE-MIT).
 """
@@ -127,8 +127,8 @@ def main(argv=None):
     if not os.path.exists(os.path.join(PCR, 'tools', 'lift', 'drive32.py')):
         sys.exit(
             'pcrecomp not found at %s, or too old (no tools/lift/drive32.py):\n'
-            '  git clone https://github.com/sp00nznet/pcrecomp %s\n'
-            'or set PCRECOMP to a checkout of it.' % (PCR, os.path.join(HERE, '..', 'pcrecomp'))
+            '  git clone --branch integration https://github.com/CodaLilitari/pcrecomp %s\n'
+            'Check out the commit in data/toolkit.json or point PCRECOMP at that checkout.' % (PCR, os.path.join(HERE, '..', 'pcrecomp'))
         )
 
     toolkit = load_data('toolkit.json')

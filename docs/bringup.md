@@ -99,16 +99,43 @@ Lifting `MiB.exe` + `RWL21.DLL` + `RWDL8D21.DLL` together satisfies all 84 `RWL2
 
 ## 3-module lift, compile, and differential verification
 
-On 26 December 2026 both retail editions compiled all 25 units under each memory model. With seed 7, 133 of 140 sampled functions matched exactly on 50 vectors each. Seven differences per edition matched the documented addresses. Every selected function reported. The Italian baseline matched. A separate Italian to English to Italian run regenerated the same lift summaries and generated-file hashes as clean builds, rejecting stale artifacts at each switch.
+### Integration checkpoint
 
-Measured on the `retail-it-1.00` installation (`MiB.exe` + `RWL21.DLL` + `RWDL8D21.DLL`) with `pcrecomp` `0498c7fa5c2ddfbdca7243185c75f9be851d62bd` and pinned in [data/baseline.json](../data/baseline.json):
+With [PCRecomp `1e52b91`](https://github.com/CodaLilitari/pcrecomp/commit/1e52b912c765e875af082d49f9aef6f91f95cbce), each retail edition compiles 25/25 C units under both `flat32` and `based64`. Both Linux x64 builds with FFmpeg passed all seven smoke checks. The previous campaign, ending and Windows x86 results below remain tied to their original toolchain.
+
+| Edition | EXE entries | Total entries | Bodies | Alias stubs | Generated lines | Errors | Unimplemented |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Italian | 4,866 | 8,939 | 5,426 | 3,513 | 922,605 | 0 | 0 |
+| UK English | 4,859 | 8,932 | 5,424 | 3,508 | 922,380 | 0 | 0 |
+
+Each EXE lost nine dispatch entries relative to `0498c7f`. All nine addresses remain instruction sites inside other generated functions. One was eligible for the previous leaf sweep, the secondary entry at Italian `0044457B` or UK `0044449B`. Neither DLL changed its entry count. Both editions have eight catch functions and the existing missing terminator in `RWL21.DLL`.
+
+The [baseline](../data/baseline.json) records seed 7 with 50 requested inputs per function. Each edition gave the following results. The last row is an independent sweep that includes the 60 EXE functions in the default sample.
+
+| Sample per edition | Full matches | Partial matches | No completed inputs | Known differences | Inputs matched | Inputs differed | Inputs skipped |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| EXE (60) | 34 | 23 | 2 | 1 | 2,005 | 22 | 973 |
+| RWL21 (40) | 12 | 19 | 6 | 3 | 843 | 11 | 1,146 |
+| RWDL8D21 (40) | 5 | 16 | 17 | 2 | 461 | 24 | 1,515 |
+| Default (140) | 51 | 58 | 25 | 6 | 3,309 | 57 | 3,634 |
+| EXE (418) | 185 | 181 | 33 | 19 | 12,100 | 246 | 8,554 |
+
+Every address reported. No unexpected differences appeared. A difference on any completed input places the function in the differences column. A fault or hang on the reference side leaves that input unverified. The full EXE sweep includes two secondary entries per edition. They matched 13 completed inputs and skipped 87.
+
+For a controlled Italian comparison, the same verifier ran the same 140 addresses on the previous and current generated code. The match, difference and skip totals per function stayed equal at 139 addresses. At `1044C710` all three completed inputs changed from differing to matching. The other 47 still skipped. This removes one DLL exception. The full sweep also retired four EXE exceptions from both edition lists. Only one of those four completed all 50 inputs.
+
+### Historical measurements at `0498c7f`
+
+On 26 December 2026 both retail editions compiled all 25 units under each memory model. With seed 7, the earlier verifier reported no differences for 133 of 140 sampled functions. Its totals included skipped inputs. Seven differences per edition matched the documented addresses. Every selected function reported. The Italian baseline matched. A separate Italian to English to Italian run regenerated the same lift summaries and generated-file hashes as clean builds, rejecting stale artifacts at each switch.
+
+Measured on the `retail-it-1.00` installation (`MiB.exe` + `RWL21.DLL` + `RWDL8D21.DLL`) with `pcrecomp` `0498c7fa5c2ddfbdca7243185c75f9be851d62bd` and recorded in the [historical baseline](https://github.com/CodaLilitari/mib-recomp/blob/17945e3c667bf4ae18430f633f257d3b98e6c47c/data/baseline.json).
 
 | Module | Fixed base | Catalog funcs | Code coverage | Lifted / alias | Lift errors | No-term | Unimpl ops | Chunks / lines | `flat32` & `based64` | Unicorn difftest (`seed 7`, `50` cases/fn) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | `mib` (`MiB.exe`) | `0x00400000` | `4,875` (`2,176` starts, `2,699` aliases incl. `1,295` EH funclets, `88` thunks) | `95.5%` (`321,388 / 336,384` B) | `3,441` / `1,434` | `0` | `0` | `0` | `13` / `240,689` | OK | `59 / 60` (`1` known CRT `0x0044888E`, `0` unexpected) |
 | `rwl21` (`RWL21.DLL`) | `0x10400000` | `2,304` (`1,324` starts, `980` aliases; `660` export+padded seeds) | `95.5%` (`314,939 / 329,728` B) | `1,283` / `1,021` | `0` | `1` | `0` | `6` / `228,275` | OK | `36 / 40` (`4` known CRT, `0` unexpected) |
 | `rwdl8d21` (`RWDL8D21.DLL`) | `0x11000000` | `1,769` (`733` starts, `1,036` aliases incl. `291` in `cseg`; `186` seeds) | `97.6%` (`457,439 / 468,480` B) | `704` / `1,065` | `0` | `0` | `0` | `5` / `434,148` | OK | `38 / 40` (`2` known, `0` unexpected) |
-| **Combined** (+`recomp_funcs.h` / `recomp_dispatch.c`: `17,907` lines) | — | **`8,948`** | — | **`5,428` / `3,520`** (`+0` added) | **`0`** | `1` | **`0`** | **`24` chunks (`25` TUs) / `921,019` lines** (`16.7s`) | **`25/25` `flat32` + `25/25` `based64` OK** | **`133 / 140`** exact, `7` known CRT/div0, **`0` unexpected** |
+| **Combined** (+`recomp_funcs.h` / `recomp_dispatch.c`: `17,907` lines) | — | **`8,948`** | — | **`5,428` / `3,520`** (`+0` added) | **`0`** | `1` | **`0`** | **`24` chunks (`25` TUs) / `921,019` lines** (`16.7s`) | **`25/25` `flat32` + `25/25` `based64` OK** | **`133 / 140`** without reported differences, `7` known CRT/div0, **`0` unexpected** |
 
 Additional verification receipts:
 - **`retail-en-1.00` parity**: `MIB.exe` catalogs `4,868` funcs (`95.6%` `.text`, `1,295` EH funclets), lifts with **`0` errors, `0` no-terminator, `0` unimplemented** (`8,941` combined 3-module dispatch entries), compiles cleanly (`14/14` EXE / `25/25` 3-module under both `flat32` and `based64`), and matches 59 of 60 EXE functions in the default Unicorn comparison. See the extended results below.
@@ -119,7 +146,7 @@ Additional verification receipts:
 
 The historical 419-function EXE comparison returned 393 matches and 23 differences. Three addresses were absent. PCRecomp emits these as single-line entries that select a path in an enclosing function. The ordinary test driver looks for standalone bodies.
 
-`python3 tools/check_lift.py --game-dir "$GAME" --arch both --count 419 --check-baseline` now uses a second, local driver. It reads the actual generated entry and its owner, runs the original entry in Unicorn and compares completed cases to that path in the lifted C. The toolkit remains unchanged. Missing results, unknown owners, inconsistent skip counts and a run with no completed cases fail. A CPU fault or hang does not establish equivalence.
+The `--count 419` run at `0498c7f` used a second, local driver for the entries below. The current `--count 418` run uses it for the first and third rows. It reads the actual generated entry and its owner, runs the original entry in Unicorn and compares completed cases to that path in the lifted C. The toolkit remains unchanged. Missing results, unknown owners, inconsistent skip counts and a run with no completed cases fail. A CPU fault or hang does not establish equivalence.
 
 | UK entry → owner | Italian entry → owner | Vectors matched / completed per edition | CPU faults or hangs per edition |
 | --- | --- | ---: | ---: |
@@ -127,7 +154,7 @@ The historical 419-function EXE comparison returned 393 matches and 23 differenc
 | `0044449B` → `00444440` | `0044457B` → `00444520` | 3 / 3 | 47 |
 | `0044BEAF` → `0044BEAD` | `0044C01F` → `0044C01D` | 10 / 10 | 40 |
 
-In the fresh 27 December sweep each edition reported all 419 EXE addresses. 393 ordinary entries had no reported differences, 23 had documented differences and the three secondary entries matched their 16 completed comparisons with 134 skips. The checker groups the 393 and three as 396 matches. This does not imply 50 successful comparisons per address. Both DLLs reported their full samples, 36 of 40 matches for RWL21 and 38 of 40 for RWDL8D21. Both editions matched their own baselines and compiled all 25 units for both memory models. See the [baseline](../data/baseline.json) for the 23 EXE and six DLL differences and the UK address mapping. The one missing terminator in the RWL21 lift remains separately recorded.
+In the 27 December run each edition reported 419 EXE addresses. The old checker combined 393 ordinary entries with no reported differences and the three secondary entries above into 396 matches. There were 23 documented differences. The old DLL samples had 36 of 40 and 38 of 40 entries without reported differences. The current checker separates incomplete cases.
 
 ## Native Linux host bring-up
 
